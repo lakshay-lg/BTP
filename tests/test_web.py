@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 
-def test_landing_handoff_includes_complete_prompt_and_keeps_workbench_accessible():
+def test_research_handoff_includes_complete_prompt_and_keeps_workbench_accessible(monkeypatch):
     class Page(HTMLParser):
         def __init__(self):
             super().__init__()
@@ -29,8 +29,10 @@ def test_landing_handoff_includes_complete_prompt_and_keeps_workbench_accessible
             if self.in_prompt:
                 self.prompt += data
 
+    monkeypatch.setenv("BUILDFLOW_RESEARCH_MODE", "1")
     client = create_app().test_client()
-    for url in ['/', '/normalize']:
+    assert b"BOQ activity handoff" in client.get('/').data
+    for url in ['/normalize']:
         page = Page()
         page.feed(client.get(url).get_data(as_text=True))
         expected = (Path(__file__).parents[1] / 'docs/normalization/CHAT_NORMALIZER_PROMPT.md').read_text()

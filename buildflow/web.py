@@ -1,14 +1,18 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+import json
+import os
 from pathlib import Path
 from threading import Lock
 
-from flask import Flask, jsonify, render_template, request, send_file
+from flask import Flask, abort, jsonify, render_template, request, send_file
 from io import BytesIO
 
 from .agent import ProjectAgent
 from .exporter import export_xlsx
+from .handoff import build_handoff, handoff_csv, scheduler_handoff
+from .handoff_schedule import schedule_handoff
 from .ingestion import read_boq
 from .models import AnalysisResult, config_from_dict
 from .normalization import review_document
@@ -50,23 +54,100 @@ def create_app() -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
     store = ResultStore()
     agent = ProjectAgent()
+    research_mode = os.getenv("BUILDFLOW_RESEARCH_MODE", "").lower() in {"1", "true", "yes", "on"}
+
+    def handoff_request():
+        upload = request.files.get("file")
+        if not upload or not upload.filename:
+            raise ValueError("Upload a CSV or Excel BOQ")
+        try:
+            decisions = json.loads(request.form.get("decisions", "[]"))
+        except json.JSONDecodeError as exc:
+            raise ValueError("Decisions must be valid JSON") from exc
+        if not isinstance(decisions, list):
+            raise ValueError("Decisions must be a list")
+        result = build_handoff(upload.read(), upload.filename, request.form.get("project_type", ""), decisions=decisions)
+        expected_hash = request.form.get("source_sha256")
+        if expected_hash and expected_hash != result["source_sha256"]:
+            raise ValueError("Uploaded source changed since review; read the BOQ again")
+        return result
+
+    @app.post("/api/handoff/preview")
+    def handoff_preview():
+        try:
+            return jsonify(handoff_request())
+        except (ValueError, TypeError) as exc:
+            return jsonify(error=str(exc)), 400
+
+    @app.post("/api/handoff/schedule")
+    def handoff_schedule():
+        try:
+            document = handoff_request()
+            if document["status"] != "ready":
+                return jsonify(error="Resolve review issues before scheduling", issues=document["issues"]), 422
+            overrides = json.loads(request.form.get("duration_overrides", "[]"))
+            if not isinstance(overrides, list):
+                raise ValueError("Duration overrides must be a list")
+            schedule = schedule_handoff(
+                document,
+                start_date=request.form.get("start_date", ""),
+                workweek_days=int(request.form.get("workweek_days", "6")),
+                duration_overrides=overrides,
+            )
+            return jsonify(schedule)
+        except (ValueError, TypeError) as exc:
+            return jsonify(error=str(exc)), 400
+
+    @app.post("/api/handoff/export.<format>")
+    def handoff_export(format: str):
+        if format not in {"json", "csv", "teammate.json"}:
+            abort(404)
+        try:
+            result = handoff_request()
+        except (ValueError, TypeError) as exc:
+            return jsonify(error=str(exc)), 400
+        if result["status"] != "ready":
+            return jsonify(error="Resolve review issues before export", issues=result["issues"]), 422
+        if format in {"json", "teammate.json"}:
+            try:
+                document = scheduler_handoff(result) if format == "teammate.json" else result
+            except ValueError as exc:
+                return jsonify(error=str(exc)), 422
+            payload = (json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            mime = "application/json"
+        else:
+            payload = handoff_csv(result).encode("utf-8-sig")
+            mime = "text/csv"
+        return send_file(BytesIO(payload), mimetype=mime, as_attachment=True,
+                         download_name=(f"buildflow-{result['project_type'].lower()}-teammate.json"
+                                        if format == "teammate.json" else
+                                        f"buildflow-{result['project_type'].lower()}-activities.{format}"))
 
     @app.get("/workbench")
     def index():
-        return render_template("index.html")
+        return render_template("index.html", research_mode=research_mode)
 
     @app.get('/')
+    def handoff_page():
+        return render_template("handoff.html", research_mode=research_mode)
+
     @app.get('/normalize')
     def normalize_page():
+        if not research_mode:
+            abort(404)
         prompt=(ROOT/'docs'/'normalization'/'CHAT_NORMALIZER_PROMPT.md').read_text(encoding='utf-8')
         return render_template('normalize.html',normalizer_prompt=prompt)
 
     @app.get('/api/normalization/prompt')
     def normalization_prompt():
+        if not research_mode:
+            abort(404)
         return send_file(ROOT/'docs'/'normalization'/'CHAT_NORMALIZER_PROMPT.md',as_attachment=True)
 
     @app.get('/api/normalization/schema')
     def normalization_schema():
+        if not research_mode:
+            abort(404)
         return jsonify(SCHEMA)
 
     def uploaded_review():
@@ -83,6 +164,8 @@ def create_app() -> Flask:
 
     @app.post('/api/normalization/review')
     def normalization_review():
+        if not research_mode:
+            abort(404)
         try:
             return jsonify(uploaded_review())
         except (ValueError, TypeError) as exc:
@@ -90,6 +173,8 @@ def create_app() -> Flask:
 
     @app.post('/api/normalization/save')
     def normalization_save():
+        if not research_mode:
+            abort(404)
         try:
             return jsonify(uploaded_review()['reviewed_document'])
         except (ValueError, TypeError) as exc:
@@ -97,6 +182,8 @@ def create_app() -> Flask:
 
     @app.post('/api/normalization/analyze')
     def normalization_analyze():
+        if not research_mode:
+            abort(404)
         try:
             result=analyze_reviewed(uploaded_review(),request.form.to_dict())
             store.put(result)
@@ -118,6 +205,8 @@ def create_app() -> Flask:
     def analyze():
         try:
             form = request.form.to_dict()
+            if not research_mode:
+                form["use_llm_fallback"] = False
             sample_id = form.pop("sample_id", "")
             if sample_id:
                 if sample_id not in SAMPLES:

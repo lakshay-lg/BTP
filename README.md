@@ -1,6 +1,8 @@
 # BuildFlow
 
-BuildFlow is a working BTP prototype for converting a priced construction BOQ into:
+BuildFlow's primary mid-semester workflow converts an Excel/CSV BOQ into a reviewed, item-level activity handoff. For RWH, it exports the compact JSON contract consumed by the partner's scheduling and cash-flow model. A local CPM preview is available to check the generated dependency graph. The project type is selected explicitly: STP, linear MEP or RWH. It runs locally without an external AI service.
+
+The separate planning workbench also converts a priced construction BOQ into:
 
 - classified, standardised BOQ rows with confidence and evidence;
 - a typology-aware, deterministic CPM schedule;
@@ -9,7 +11,7 @@ BuildFlow is a working BTP prototype for converting a priced construction BOQ in
 - risk findings, cost reconciliation and a step-by-step agent trace; and
 - an Excel workbook suitable for planner review.
 
-It implements the useful combination from the project decision trail: **AI/retrieval reads; established engineering logic plans; deterministic arithmetic totals.** The “agent” orchestrates tools and records its decisions. It never calculates dates or costs in free-form model text.
+The handoff uses source-preserving extraction, local classification, and project-specific dependency rules. The partner JSON is the intended boundary between BOQ preprocessing and downstream scheduling/cash flow. The separate planning workbench retains its aggregate schedules and cash calculations.
 
 ## Run it
 
@@ -19,7 +21,19 @@ The environment needs Python 3.11+ and the dependencies in `pyproject.toml` (inc
 python3 app.py
 ```
 
-Open <http://127.0.0.1:5050> for the chat-normalization launcher and file review. The [standard workbench](http://127.0.0.1:5050/workbench) retains the STP, linear MEP and RWH demonstrations and legacy CSV/Excel upload.
+Open <http://127.0.0.1:5050> for the BOQ activity handoff. Select a project type, upload the original BOQ and recheck any corrections. For RWH, **Download teammate JSON** produces the partner scheduling/cash-flow input. **Calculate schedule** is a local validation preview for dates, float and critical activities. The [planning workbench](http://127.0.0.1:5050/workbench) retains the STP, linear MEP and RWH demonstrations.
+
+The same handoff works without the browser:
+
+```bash
+python3 -m buildflow.cli handoff data/samples/rwh_boq.csv \
+  --project-type RWH --output rwh_activities.json
+python3 -m buildflow.cli schedule-handoff rwh_activities.json \
+  --start 2026-09-28 --output rwh_schedule.json
+```
+
+See [handoff contract and review rules](docs/HANDOFF.md) for fields, endpoints and limitations.
+See [implementation record and planned improvements](Implementations.md) for the presentation narrative and real-BOQ pilot results.
 
 Run the core without the browser:
 
@@ -40,7 +54,7 @@ pytest
 python3 -m buildflow.benchmark
 ```
 
-## What is implemented
+## Planning workbench
 
 ```text
 CSV/XLSX BOQ
@@ -67,11 +81,13 @@ The three scheduler templates encode different construction structures:
 
 The browser also allows a planner to edit durations. Replanning re-runs cycle detection, forward/backward CPM passes and the linked cash curve. The override is labelled in the exported assumptions/trace.
 
-## Optional AI reader
+## AI research mode
+
+The chat normalization launcher and Groq fallback are retained for research comparisons. Start the app with `BUILDFLOW_RESEARCH_MODE=1` to enable `/normalize` and its endpoints; the workbench then exposes the optional AI fallback. Without that setting, external AI calls are disabled.
 
 ### Use your existing chat subscription manually
 
-Open <http://127.0.0.1:5050> (also available at `/normalize`). Choose ChatGPT, Claude or Gemini: the button copies the full prompt and opens the provider in a new tab. Paste it and attach your **original BOQ** yourself, then save the normalized JSON. Upload the JSON and the same original workbook(s) in the adjacent panel. If clipboard access is denied, a selectable prompt is revealed; a prompt download is also available. No workbook data is included in provider links, and this does not set a privileged system prompt.
+Open `/normalize` in research mode. Choose ChatGPT, Claude or Gemini: the button copies the full prompt and opens the provider in a new tab. Paste it and attach your **original BOQ** yourself, then save the normalized JSON. Upload the JSON and the same original workbook(s) in the adjacent panel. If clipboard access is denied, a selectable prompt is revealed; a prompt download is also available. No workbook data is included in provider links, and this does not set a privileged system prompt.
 
 The app checks source cells, quantities, prices, inventory and operation/unit compatibility locally. A named reviewer must confirm the descriptions and project-total scope before calculation. Missing prices remain unavailable; unsupported work blocks generation rather than receiving a generic duration. This path makes no AI API calls, and preserves approved labels instead of rerunning keyword classification.
 
@@ -127,6 +143,7 @@ The system architecture and decisions are documented in the [System design docum
 
 ## Repository map
 
+- `buildflow/handoff.py` — source-preserving item-level activity handoff
 - `buildflow/ingestion.py` — CSV/Excel standardisation
 - `buildflow/taxonomy.py` — rules, local retrieval, typology inference
 - `buildflow/llm.py` — optional structured AI classification

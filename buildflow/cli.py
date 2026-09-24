@@ -2,15 +2,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
 from pathlib import Path
 
 from .agent import ProjectAgent
 from .exporter import export_xlsx
+from .handoff import build_handoff, handoff_csv, scheduler_handoff
+from .handoff_schedule import schedule_handoff
 from .ingestion import read_boq
 from .models import ProjectConfig
 
 
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == "schedule-handoff":
+        schedule_handoff_main(sys.argv[2:])
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "handoff":
+        handoff_main(sys.argv[2:])
+        return
     parser = argparse.ArgumentParser(prog="buildflow", description="Auditable BOQ-to-schedule/cash-flow prototype")
     parser.add_argument("boq", help="Path to .csv or .xlsx BOQ")
     parser.add_argument("--name", default="BOQ analysis")
@@ -24,6 +34,8 @@ def main() -> None:
     parser.add_argument("--output", default="buildflow_analysis.xlsx")
     parser.add_argument("--json", action="store_true", help="Also print result JSON")
     args = parser.parse_args()
+    if args.llm and os.getenv("BUILDFLOW_RESEARCH_MODE", "").lower() not in {"1", "true", "yes", "on"}:
+        parser.error("External AI requires BUILDFLOW_RESEARCH_MODE=1")
     config = ProjectConfig(
         name=args.name,
         typology=args.typology,
@@ -39,6 +51,58 @@ def main() -> None:
     if args.json:
         print(json.dumps(result.to_dict(), indent=2))
     print(f"Created {args.output}: {result.metrics['item_count']} BOQ rows, {result.metrics['duration_working_days']} working days")
+
+
+def handoff_main(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(prog="buildflow handoff", description="Export item-level activities for CPM handoff")
+    parser.add_argument("boq", help="Original .csv, .xlsx or .xlsm BOQ")
+    parser.add_argument("--project-type", choices=["STP", "MEP", "RWH"], required=True)
+    parser.add_argument("--decisions", help="JSON array of reviewed item decisions")
+    parser.add_argument("--teammate-format", action="store_true", help="Export RWH activities in the scheduler teammate's JSON shape")
+    parser.add_argument("--output", default="activities.json", help="Output .json or .csv path")
+    args = parser.parse_args(argv)
+    source = Path(args.boq)
+    decisions = json.loads(Path(args.decisions).read_text(encoding="utf-8")) if args.decisions else []
+    result = build_handoff(source.read_bytes(), source.name, args.project_type, decisions=decisions)
+    if result["status"] != "ready":
+        for issue in result["issues"]:
+            print(f"{issue['activity_id']}: {issue['code']}: {issue['message']}", file=sys.stderr)
+        parser.exit(2, "Resolve review issues before exporting\n")
+    output = Path(args.output)
+    if output.suffix.lower() == ".json":
+        try:
+            payload = scheduler_handoff(result) if args.teammate_format else result
+        except ValueError as exc:
+            parser.error(str(exc))
+        output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    elif output.suffix.lower() == ".csv":
+        if args.teammate_format:
+            parser.error("Teammate format requires a .json output")
+        output.write_text(handoff_csv(result), encoding="utf-8-sig")
+    else:
+        parser.error("Output must end in .json or .csv")
+    print(f"Created {output}: {len(result['activities'])} BOQ item activities")
+
+
+def schedule_handoff_main(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(prog="buildflow schedule-handoff",
+                                     description="Calculate item-level CPM from a reviewed BuildFlow handoff JSON")
+    parser.add_argument("handoff", help="Primary activities.json from the handoff workflow")
+    parser.add_argument("--start", required=True, help="Project start date, YYYY-MM-DD")
+    parser.add_argument("--workweek-days", type=int, default=6)
+    parser.add_argument("--duration-overrides", help="JSON array of reviewed duration overrides")
+    parser.add_argument("--output", default="schedule.json")
+    args = parser.parse_args(argv)
+    try:
+        document = json.loads(Path(args.handoff).read_text(encoding="utf-8-sig"))
+        overrides = (json.loads(Path(args.duration_overrides).read_text(encoding="utf-8"))
+                     if args.duration_overrides else [])
+        result = schedule_handoff(document, start_date=args.start,
+                                  workweek_days=args.workweek_days, duration_overrides=overrides)
+    except (OSError, ValueError, TypeError) as exc:
+        parser.error(str(exc))
+    Path(args.output).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Created {args.output}: {result['duration_working_days']} working days, finish {result['finish_date']}")
 
 
 if __name__ == "__main__":

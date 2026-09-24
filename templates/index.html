@@ -19,14 +19,14 @@
         <span>BuildFlow</span>
         <small>research prototype</small>
       </a>
-      <div class="topbar-note"><span></span> AI reads · engineering methods plan</div>
+      <div class="topbar-note"><span></span> Local rules · engineering methods plan</div>
     </header>
 
     <main>
       <section class="hero">
         <div class="eyebrow">IIT Delhi · Civil Engineering · CVD 411</div>
         <h1>A first-draft plan you can<br /><em>inspect, challenge and revise.</em></h1>
-        <p>Turn a priced BOQ into a typology-aware CPM network and two monthly cash-flow views—without letting an LLM invent the arithmetic.</p>
+        <p>Turn a priced BOQ into a typology-aware CPM network and two monthly cash-flow views with inspectable rules and arithmetic.</p>
         <div class="method-strip" aria-label="Method pipeline">
           <span><b>01</b> Parse</span><i></i><span><b>02</b> Classify</span><i></i><span><b>03</b> CPM</span><i></i><span><b>04</b> Cash flow</span><i></i><span><b>05</b> Audit</span>
         </div>
@@ -47,7 +47,8 @@
                 <button type="button" class="sample" data-sample="rwh"><span>RWH</span><small>Tanks + borewell</small></button>
               </div>
               <p class="demo-note">Built-in rows are sanitised demonstrations—not validation evidence.</p>
-              <p class="demo-note"><a href="/normalize">Using your own chat model? Review a normalised BOQ</a></p>
+              <p class="demo-note"><a href="/">Prepare an item-level activity handoff</a></p>
+              {% if research_mode %}<p class="demo-note"><a href="/normalize">AI normalization research mode</a></p>{% endif %}
               <input type="hidden" name="sample_id" id="sampleId" value="stp" />
               <label class="upload" id="uploadLabel">
                 <input id="boqFile" name="file" type="file" accept=".csv,.xlsx,.xlsm" />
@@ -91,14 +92,14 @@
                 <label>Retention %<input name="retention_pct" type="number" min="0" max="100" step="0.5" value="5" /></label>
                 <label>Pay lag<input name="payment_lag_months" type="number" min="0" max="12" value="1" /></label>
               </div>
-              <label class="toggle-row">
+              {% if research_mode %}<label class="toggle-row">
                 <span><b>AI fallback</b><small>Send only ambiguous descriptions to Groq (free tier; needs GROQ_API_KEY)</small></span>
                 <input type="checkbox" name="use_llm_fallback" value="true" /><i></i>
-              </label>
+              </label>{% endif %}
             </fieldset>
 
             <button class="run-button" type="submit"><span>Generate auditable draft</span><b>→</b></button>
-            <p class="privacy-note">AI fallback is off by default. No uploaded BOQ leaves this machine unless you explicitly enable it.</p>
+            <p class="privacy-note">Local rules and calculations run without an external AI service.</p>
           </form>
         </aside>
 
