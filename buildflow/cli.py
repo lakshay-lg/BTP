@@ -9,9 +9,9 @@ from pathlib import Path
 from .agent import ProjectAgent
 from .exporter import export_xlsx
 from .handoff import build_handoff, handoff_csv, scheduler_handoff
-from .handoff_schedule import schedule_handoff
 from .ingestion import read_boq
 from .models import ProjectConfig
+from .pipeline import run_pipeline
 
 
 def main() -> None:
@@ -86,23 +86,29 @@ def handoff_main(argv: list[str]) -> None:
 
 def schedule_handoff_main(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(prog="buildflow schedule-handoff",
-                                     description="Calculate item-level CPM from a reviewed BuildFlow handoff JSON")
+                                     description="Run scheduling and cash flow from a reviewed RWH handoff JSON")
     parser.add_argument("handoff", help="Primary activities.json from the handoff workflow")
     parser.add_argument("--start", required=True, help="Project start date, YYYY-MM-DD")
     parser.add_argument("--workweek-days", type=int, default=6)
-    parser.add_argument("--duration-overrides", help="JSON array of reviewed duration overrides")
+    parser.add_argument("--overrides", help="Partner pipeline gang/fixed-day override JSON")
+    parser.add_argument("--cashflow", help="Cash-flow settings JSON object")
     parser.add_argument("--output", default="schedule.json")
     args = parser.parse_args(argv)
     try:
         document = json.loads(Path(args.handoff).read_text(encoding="utf-8-sig"))
-        overrides = (json.loads(Path(args.duration_overrides).read_text(encoding="utf-8"))
-                     if args.duration_overrides else [])
-        result = schedule_handoff(document, start_date=args.start,
-                                  workweek_days=args.workweek_days, duration_overrides=overrides)
+        compact = scheduler_handoff(document)
+        overrides = (json.loads(Path(args.overrides).read_text(encoding="utf-8"))
+                     if args.overrides else {})
+        cashflow = json.loads(args.cashflow) if args.cashflow else None
+        result, reports = run_pipeline(compact, args.start, overrides=overrides,
+                                       workweek_days=args.workweek_days, cashflow=cashflow)
+        result["_reports"] = reports
+        result["_handoff"] = {key: document.get(key) for key in (
+            "schema_version", "rule_version", "source_sha256", "decisions")}
     except (OSError, ValueError, TypeError) as exc:
         parser.error(str(exc))
     Path(args.output).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Created {args.output}: {result['duration_working_days']} working days, finish {result['finish_date']}")
+    print(f"Created {args.output}: {result['project_duration_days']} working days, finish {result['project_end_date']}")
 
 
 if __name__ == "__main__":

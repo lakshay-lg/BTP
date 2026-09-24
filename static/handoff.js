@@ -3,13 +3,7 @@ const body = document.getElementById('activityRows');
 const issuesBox = document.getElementById('issues');
 const errorBox = document.getElementById('error');
 let baseline = null;
-let scheduleDocument = null;
-let proposedDurations = null;
-const scheduleBox = document.getElementById('scheduleResult');
-const calculateButton = document.getElementById('calculateSchedule');
-const downloadScheduleButton = document.getElementById('downloadSchedule');
-const now = new Date();
-document.getElementById('scheduleStart').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+const continueScheduleButton = document.getElementById('continueSchedule');
 
 function showError(message) {
   errorBox.textContent = message;
@@ -32,10 +26,6 @@ function cell(row, child) {
 
 function render(handoff) {
   if (!baseline) baseline = handoff;
-  scheduleDocument = null;
-  proposedDurations = null;
-  scheduleBox.hidden = true;
-  calculateButton.disabled = handoff.status !== 'ready';
   document.getElementById('resultPanel').hidden = false;
   document.getElementById('summary').textContent = `${handoff.activities.length} source items · ${handoff.project_type} · rules ${handoff.rule_version}`;
   const status = document.getElementById('status');
@@ -44,6 +34,7 @@ function render(handoff) {
   document.getElementById('jsonExport').disabled = handoff.status !== 'ready';
   document.getElementById('csvExport').disabled = handoff.status !== 'ready';
   document.getElementById('teammateExport').disabled = handoff.status !== 'ready' || handoff.project_type !== 'RWH';
+  continueScheduleButton.disabled = handoff.status !== 'ready' || handoff.project_type !== 'RWH';
   issuesBox.replaceChildren();
   for (const [id, values] of [['activityClasses', handoff.allowed_classes], ['activityLocations', handoff.allowed_locations]]) {
     const list = document.getElementById(id);
@@ -80,54 +71,6 @@ function render(handoff) {
     cell(row, predecessors);
     body.append(row);
   }
-}
-
-function renderSchedule(schedule) {
-  scheduleDocument = schedule;
-  if (!proposedDurations) proposedDurations = new Map(schedule.activities.map(row => [row.activity_id, row.duration_days]));
-  scheduleBox.hidden = false;
-  downloadScheduleButton.disabled = false;
-  document.getElementById('scheduleSummary').textContent = `${schedule.duration_working_days} working days · ${schedule.start_date} to ${schedule.finish_date} · ${schedule.activities.filter(row => row.schedulable).length} scheduled activities`;
-  const rows = document.getElementById('scheduleRows');
-  rows.replaceChildren();
-  for (const activity of schedule.activities) {
-    if (!activity.schedulable) continue;
-    const row = document.createElement('tr');
-    if (activity.critical) row.classList.add('critical');
-    row.dataset.id = activity.activity_id;
-    cell(row, `${activity.activity_id} · ${activity.boq_item_id}`);
-    cell(row, activity.normalized_description);
-    cell(row, activity.predecessors.join(', ') || '—');
-    cell(row, `${activity.quantity} ${activity.unit}`);
-    cell(row, String(activity.productivity_per_day));
-    const duration = field(activity.duration_days);
-    duration.type = 'number';
-    duration.min = '1';
-    duration.step = '1';
-    duration.dataset.duration = activity.activity_id;
-    duration.setAttribute('aria-label', `${activity.activity_id} duration in working days`);
-    cell(row, duration);
-    cell(row, activity.start_date);
-    cell(row, activity.finish_date);
-    cell(row, String(activity.total_float_days));
-    cell(row, activity.critical ? 'Yes' : 'No');
-    rows.append(row);
-  }
-}
-
-function durationOverrides() {
-  if (!proposedDurations) return [];
-  const reviewer = document.getElementById('reviewer').value.trim();
-  const changes = [];
-  for (const input of document.querySelectorAll('[data-duration]')) {
-    const value = Number(input.value);
-    if (!Number.isInteger(value) || value <= 0) throw new Error('Durations must be positive whole working days.');
-    if (value !== proposedDurations.get(input.dataset.duration)) {
-      changes.push({activity_id: input.dataset.duration, duration_days: value, reviewer});
-    }
-  }
-  if (changes.length && !reviewer) throw new Error('Enter a reviewer name for duration changes.');
-  return changes;
 }
 
 function decisions() {
@@ -175,38 +118,15 @@ document.getElementById('recheck').addEventListener('click', async () => {
   catch (error) { showError(error.message); }
 });
 
-calculateButton.addEventListener('click', async () => {
+continueScheduleButton.addEventListener('click', async () => {
   showError('');
   try {
-    const start = document.getElementById('scheduleStart').value;
-    if (!start) throw new Error('Choose a schedule start date.');
-    const payload = new FormData(form);
-    payload.set('decisions', JSON.stringify(decisions()));
-    payload.set('source_sha256', baseline.source_sha256);
-    payload.set('start_date', start);
-    payload.set('workweek_days', document.getElementById('scheduleWorkweek').value);
-    payload.set('duration_overrides', JSON.stringify(durationOverrides()));
-    const response = await fetch('/api/handoff/schedule', {method: 'POST', body: payload});
+    const response = await requestHandoff('/api/handoff/export.teammate.json');
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Could not calculate the schedule');
-    renderSchedule(data);
+    sessionStorage.setItem('buildflow.scheduleInput.v1', JSON.stringify(data));
+    window.location.assign('/schedule');
   } catch (error) { showError(error.message); }
 });
-
-downloadScheduleButton.addEventListener('click', () => {
-  if (!scheduleDocument) return;
-  const blob = new Blob([`${JSON.stringify(scheduleDocument, null, 2)}\n`], {type: 'application/json'});
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = `buildflow-${scheduleDocument.project_type.toLowerCase()}-schedule.json`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-});
-
-document.getElementById('scheduleRows').addEventListener('input', () => { downloadScheduleButton.disabled = true; });
-for (const id of ['scheduleStart', 'scheduleWorkweek']) {
-  document.getElementById(id).addEventListener('change', () => { downloadScheduleButton.disabled = true; });
-}
 
 for (const format of ['json', 'csv', 'teammate']) {
   document.getElementById(`${format}Export`).addEventListener('click', async () => {
@@ -228,10 +148,7 @@ body.addEventListener('input', () => {
   document.getElementById('jsonExport').disabled = true;
   document.getElementById('csvExport').disabled = true;
   document.getElementById('teammateExport').disabled = true;
-  calculateButton.disabled = true;
-  scheduleBox.hidden = true;
-  scheduleDocument = null;
-  proposedDurations = null;
+  continueScheduleButton.disabled = true;
   document.getElementById('status').textContent = 'Changes need recheck';
 });
 
@@ -239,8 +156,6 @@ for (const id of ['projectType', 'boqFile']) {
   document.getElementById(id).addEventListener('change', () => {
     baseline = null;
     document.getElementById('resultPanel').hidden = true;
-    scheduleDocument = null;
-    proposedDurations = null;
     showError('');
   });
 }

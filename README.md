@@ -1,6 +1,6 @@
 # BuildFlow
 
-BuildFlow's primary mid-semester workflow converts an Excel/CSV BOQ into a reviewed, item-level activity handoff. For RWH, it exports the compact JSON contract consumed by the partner's scheduling and cash-flow model. A local CPM preview is available to check the generated dependency graph. The project type is selected explicitly: STP, linear MEP or RWH. It runs locally without an external AI service.
+BuildFlow's primary mid-semester workflow converts an Excel/CSV BOQ into a reviewed, item-level activity handoff. For RWH, the reviewed contract flows directly into the productivity, duration, CPM, calendar-date, monthly-cost and cash-flow pipeline. The project type is selected explicitly: STP, linear MEP or RWH. It runs locally without an external AI service.
 
 The separate planning workbench also converts a priced construction BOQ into:
 
@@ -21,7 +21,7 @@ The environment needs Python 3.11+ and the dependencies in `pyproject.toml` (inc
 python3 app.py
 ```
 
-Open <http://127.0.0.1:5050> for the BOQ activity handoff. Select a project type, upload the original BOQ and recheck any corrections. For RWH, **Download teammate JSON** produces the partner scheduling/cash-flow input. **Calculate schedule** is a local validation preview for dates, float and critical activities. The [planning workbench](http://127.0.0.1:5050/workbench) retains the STP, linear MEP and RWH demonstrations.
+Open <http://127.0.0.1:5050> for the BOQ activity handoff. Select a project type, upload the original BOQ and recheck any corrections. For RWH, **Continue to schedule & cash flow** passes the reviewed compact JSON into the combined scheduling page without another upload. **Download scheduler input JSON** keeps the integration file available for inspection. The [planning workbench](http://127.0.0.1:5050/workbench) retains the earlier STP, linear MEP and RWH demonstrations.
 
 The same handoff works without the browser:
 
@@ -144,6 +144,9 @@ The system architecture and decisions are documented in the [System design docum
 ## Repository map
 
 - `buildflow/handoff.py` — source-preserving item-level activity handoff
+- `buildflow/productivity.py`, `durations.py`, `cpm.py`, `dates.py` — RWH scheduling pipeline
+- `buildflow/costs.py` — schedule-linked monthly allocation and cash flow
+- `buildflow/pipeline.py` — combined handoff consumer and CLI pipeline
 - `buildflow/ingestion.py` — CSV/Excel standardisation
 - `buildflow/taxonomy.py` — rules, local retrieval, typology inference
 - `buildflow/llm.py` — optional structured AI classification

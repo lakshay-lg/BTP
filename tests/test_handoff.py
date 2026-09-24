@@ -532,7 +532,7 @@ def test_web_export_requires_ready_handoff():
 
 def test_web_scheduler_export_matches_teammate_shape():
     client = create_app().test_client()
-    assert b"Download teammate JSON" in client.get("/").data
+    assert b"Download scheduler input JSON" in client.get("/").data
     content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
                "1,Earth work excavation by mechanical means,cum,10,,\n"
                "2,Providing PCC 1:4:8,cum,2,5,10\n").encode()
@@ -546,6 +546,30 @@ def test_web_scheduler_export_matches_teammate_shape():
     assert [row["activity_class"] for row in document["activities"]] == [
         "EXCAVATION_MECHANICAL", "PCC_LEAN"]
     assert document["activities"][0]["rate"] is None
+
+
+def test_reviewed_rwh_boq_runs_partner_schedule_and_cashflow_pipeline():
+    client = create_app().test_client()
+    page = client.get("/")
+    assert b"Continue to schedule &amp; cash flow" in page.data
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               "1,Earth work excavation by mechanical means,cum,10,2,20\n"
+               "2,Providing PCC 1:4:8,cum,2,5,10\n").encode()
+    response = client.post("/api/handoff/schedule", data={
+        "project_type": "RWH", "file": (io.BytesIO(content), "rwh.csv"),
+        "start_date": "2026-09-28", "workweek_days": "6",
+        "cashflow": json.dumps({"retention_pct": 5, "payment_lag_months": 1}),
+    })
+    assert response.status_code == 200, response.get_json()
+    result = response.get_json()
+    assert result["project_type"] == "RAIN_WATER_HARVESTING"
+    assert [row["activity_class"] for row in result["activities"]] == [
+        "EXCAVATION_MECHANICAL", "PCC_LEAN"]
+    assert result["activities"][1]["predecessors"] == ["A01"]
+    assert result["cost_summary"]["total_work_value"] == 30
+    assert result["monthly"]
+    assert result["_handoff"]["source_sha256"]
+    assert result["_reports"]["costs"]["priced"] == 2
 
 
 def test_review_decision_is_bound_to_uploaded_source_hash():

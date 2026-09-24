@@ -4,7 +4,7 @@
 
 Select `STP`, `MEP` or `RWH`; upload `.csv`, `.xlsx` or `.xlsm`; review extracted rows; export item-level activities for the scheduling teammate. One BOQ item becomes one record, including cost-only and zero-quantity items. A `schedulable: false` record remains in the inventory but must not receive a physical duration.
 
-The intended integration boundary is the compact partner JSON used by the downstream RWH scheduling and cash-flow model. BuildFlow also provides a local CPM preview to validate the predecessor graph, but this preview is not a replacement for the partner's second-half model. The older aggregate planning workbench remains available at `/workbench`. Chat normalization and external AI fallback require `BUILDFLOW_RESEARCH_MODE=1` and are outside this main workflow.
+The compact partner JSON is the integration boundary between reviewed BOQ preprocessing and the RWH scheduling/cash-flow pipeline. Both halves now run in the same application: the handoff creates the execution contract, then the pipeline attaches productivity, computes durations and CPM, assigns calendar dates, and allocates priced work into monthly cash flow. The older aggregate planning workbench remains available at `/workbench`. Chat normalization and external AI fallback require `BUILDFLOW_RESEARCH_MODE=1` and are outside this main workflow.
 
 ## Contract
 
@@ -32,7 +32,7 @@ The dependency rules encode typical order within each supported typology. MEP se
 
 ## Use
 
-Browser: `GET /`, then choose project type, upload, edit if necessary, **Recheck changes**, choose a start date and workweek, and click **Calculate schedule**. The table shows duration, dates, float and critical status. Edit a duration and calculate again to record a named planner override. Download the schedule JSON, or the primary activity JSON/CSV for handoff. The page re-sends the original file and source hash on recheck; changed source bytes require a fresh review.
+Browser: `GET /`, then choose project type, upload, edit if necessary, and click **Recheck changes**. For a ready RWH handoff, **Continue to schedule & cash flow** transfers the compact contract to `/schedule`, where the start date, workweek and cash-flow settings can be changed. The Gantt, monthly allocation, S-curve, cash-flow charts and activity table are recalculated together. The page re-sends the original file and source hash on recheck; changed source bytes require a fresh review.
 
 CLI:
 
@@ -40,18 +40,16 @@ CLI:
 python3 -m buildflow.cli handoff data/samples/mep_boq.csv --project-type MEP --output mep_activities.json
 python3 -m buildflow.cli handoff data/samples/mep_boq.csv --project-type MEP --output mep_activities.csv
 python3 -m buildflow.cli handoff /path/to/rwh.xlsx --project-type RWH --teammate-format --output rwh_teammate.json
-python3 -m buildflow.cli schedule-handoff mep_activities.json --start 2026-09-28 --workweek-days 6 --output mep_schedule.json
+python3 -m buildflow.cli schedule-handoff rwh_activities.json --start 2026-09-28 --workweek-days 6 --output rwh_schedule.json
 ```
 
 For reviewed CLI input, pass `--decisions decisions.json`, containing an array of objects with `activity_id`, `reviewer`, and one or more effective fields (`activity_class`, `location`, `normalized_description`, `quantity`, `unit`, `rate`, `amount`, `predecessors`). A predecessor edit is a JSON array of activity IDs. Missing IDs and cycles are rejected. A handoff with blockers exits without writing an output and lists issues on stderr.
 
-`schedule-handoff` consumes the **primary BuildFlow JSON** from `handoff`, not the CSV or companion Arpit JSON. The schedule JSON retains every original BOQ item and its source evidence. `schedulable: false` items have `null` duration/date fields and do not enter CPM; an absent rate or amount stays `null` and does not block scheduling. The schedule records `schema_version: buildflow.item-schedule.v1`, source hash, rule version, start date, working days per week, total working duration and finish date.
+`schedule-handoff` consumes the **primary reviewed RWH JSON** from `handoff`, translates it to the compact class vocabulary, and runs the partner pipeline. The output contains productivity evidence, duration basis, CPM offsets and float, dates, activity costs, monthly allocation, S-curve and cash-flow rows. Audit linkage is retained under `_handoff`. Optional `--overrides overrides.json` accepts the partner pipeline's `defaults`, `by_class` and `by_activity` gang/fixed-day settings; `--cashflow` accepts a JSON object with retention, payment lag, mobilisation advance and indirect percentages.
 
-Core activity rates reuse the older workbench's `PRODUCTIVITY` table. New classes and units have explicit pilot rates in `buildflow/handoff_schedule.py` (for example filter media 8 m3/day and borewell completion 8 h/day). These are assumptions, not CPWD productivity norms or a contractor commitment. Review crew sizes, construction method, split activities and curing/hold periods before approving a baseline. A missing class/unit rate raises an error rather than quietly applying a generic default. To override durations through the CLI, pass `--duration-overrides overrides.json` with entries such as `[{"activity_id":"A002","duration_days":4,"reviewer":"Lakshay","reason":"Site crew"}]`; CPM is recalculated and the override is recorded.
+HTTP endpoints use multipart form fields `project_type`, `file`, optional JSON array `decisions`, and optional `source_sha256`: `POST /api/handoff/preview` returns a draft or ready document; `POST /api/handoff/export.json` and `/api/handoff/export.csv` return attachments only when ready. `POST /api/handoff/schedule` takes the same fields plus `start_date`, `workweek_days`, and optional JSON objects `overrides` and `cashflow`; it runs the compact RWH contract through the combined partner pipeline and returns chart-ready schedule/cash-flow JSON.
 
-HTTP endpoints use multipart form fields `project_type`, `file`, optional JSON array `decisions`, and optional `source_sha256`: `POST /api/handoff/preview` returns a draft or ready document; `POST /api/handoff/export.json` and `/api/handoff/export.csv` return attachments only when ready. `POST /api/handoff/schedule` takes the same fields plus `start_date`, `workweek_days` and optional JSON array `duration_overrides`; it returns the schedule for a ready handoff and rejects unresolved review issues.
-
-For a ready RWH handoff, `POST /api/handoff/export.teammate.json` or the browser's **Download teammate JSON** button translates to the execution contract used by `/home/lakshay/Downloads/rwh_activities.json`: project name, `RAIN_WATER_HARVESTING`, `A01`-style IDs, detailed activity classes, descriptions, quantities, partner units, source rates and predecessor IDs. This compact file is the input to the partner's scheduling and cash-flow half. It omits the primary file's audit metadata, which remains available in the primary JSON. Unsupported RWH activity classes block this export.
+For a ready RWH handoff, `POST /api/handoff/export.teammate.json` or the browser's **Download scheduler input JSON** button translates to the execution contract used by `/home/lakshay/Downloads/rwh_activities.json`: project name, `RAIN_WATER_HARVESTING`, `A01`-style IDs, detailed activity classes, descriptions, quantities, partner units, source rates and predecessor IDs. This compact file is the input to the scheduling and cash-flow half. It omits the primary file's audit metadata, which remains available in the primary JSON. Unsupported RWH activity classes block this export.
 
 Against the DSR 2021 pilot workbook, the compact export matches the reference on all 18 activity IDs, classes, quantities, units and predecessor lists. Rates intentionally follow the uploaded source rather than the reference file's DAR 2023 values. `A11`, `A16`, `A17` and `A18` have `rate: null` in the DSR export. The partner can still schedule those activities if duration logic depends on class and quantity, but complete cash flow requires reviewed numeric rates for all four.
 

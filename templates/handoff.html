@@ -12,15 +12,15 @@
   <header class="masthead">
     <a class="wordmark" href="/">BuildFlow</a>
     <span>BOQ activity handoff</span>
-    <nav><a href="/workbench">Planning workbench</a>{% if research_mode %}<a href="/normalize">AI research mode</a>{% endif %}</nav>
+    <nav><a href="/schedule">Schedule &amp; cash flow</a><a href="/workbench">Planning workbench</a>{% if research_mode %}<a href="/normalize">AI research mode</a>{% endif %}</nav>
   </header>
   <main>
     <section class="intro">
       <p class="section-number">Mid-semester workflow</p>
       <h1>From BOQ rows to schedulable activities.</h1>
-      <p>Select a project type and upload the original BOQ. Review the extracted items, then calculate an item-level CPM schedule from the same activity file.</p>
+      <p>Select a project type and upload the original BOQ. Review the extracted items, then send the standardized activity contract into scheduling and cash flow.</p>
       <ol class="flow" aria-label="Handoff steps">
-        <li>Read source</li><li>Check items</li><li>Apply rules</li><li>Calculate CPM</li>
+        <li>Read source</li><li>Check items</li><li>Apply rules</li><li>Schedule &amp; cash flow</li>
       </ol>
     </section>
     <section class="workspace" aria-labelledby="sourceTitle">
@@ -54,25 +54,10 @@
           <thead><tr><th>ID / source</th><th>Original BOQ description</th><th>Normalized description</th><th>Activity class</th><th>Location</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Amount</th><th>Predecessors</th></tr></thead>
           <tbody id="activityRows"></tbody>
         </table></div>
-        <div class="actions"><button id="recheck" type="button">Recheck changes</button><button id="jsonExport" class="primary" type="button" disabled>Download JSON</button><button id="csvExport" type="button" disabled>Download CSV</button><button id="teammateExport" type="button" disabled>Download teammate JSON</button></div>
-        <section class="schedule-panel" aria-labelledby="scheduleTitle">
-          <h2 id="scheduleTitle">Schedule from reviewed activities</h2>
-          <p>Durations use pilot productivity rates. Check the crew and construction method before treating the dates as a baseline.</p>
-          <div class="schedule-controls">
-            <label>Start date <input id="scheduleStart" type="date" required></label>
-            <label>Working days per week <select id="scheduleWorkweek"><option value="6">6 days</option><option value="5">5 days</option><option value="7">7 days</option></select></label>
-            <button id="calculateSchedule" class="primary" type="button" disabled>Calculate schedule</button>
-          </div>
-          <div id="scheduleResult" hidden>
-            <p id="scheduleSummary" class="schedule-summary"></p>
-            <p class="edit-hint">Edit a duration and calculate again to record a planner override. Enter the reviewer name above for edits.</p>
-            <div class="table-scroll"><table class="schedule-table"><thead><tr><th>ID / BOQ item</th><th>Activity</th><th>Predecessors</th><th>Quantity</th><th>Rate per day</th><th>Duration (days)</th><th>Start</th><th>Finish</th><th>Float</th><th>Critical</th></tr></thead><tbody id="scheduleRows"></tbody></table></div>
-            <div class="actions"><button id="downloadSchedule" type="button">Download schedule JSON</button></div>
-          </div>
-        </section>
+        <div class="actions"><button id="recheck" type="button">Recheck changes</button><button id="jsonExport" type="button" disabled>Download audit JSON</button><button id="csvExport" type="button" disabled>Download CSV</button><button id="teammateExport" type="button" disabled>Download scheduler input JSON</button><button id="continueSchedule" class="primary" type="button" disabled>Continue to schedule &amp; cash flow</button></div>
       </div>
     </section>
-    <section class="contract-note"><h2>What the file contains</h2><p>Each source item has one stable activity ID, a class, location, quantity, unit, price fields and predecessor IDs. Cost-only items remain visible with <code>schedulable: false</code>. Missing prices remain <code>null</code>. The schedule adds duration, dates, float, and critical path while preserving source cells.</p></section>
+    <section class="contract-note"><h2>What happens next</h2><p>The audit JSON preserves source cells and reviewer decisions. The scheduler input translates reviewed RWH activities into the detailed class and ID contract used by the duration, CPM, dates, monthly allocation and cash-flow pipeline. Missing prices remain visible and make the financial result partial.</p></section>
   </main>
 </body>
 </html>

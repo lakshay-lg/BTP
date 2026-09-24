@@ -10,14 +10,16 @@ from flask import Flask, abort, jsonify, render_template, request, send_file
 from io import BytesIO
 
 from .agent import ProjectAgent
+from .costs import CostError
+from .cpm import CpmError
 from .exporter import export_xlsx
 from .handoff import build_handoff, handoff_csv, scheduler_handoff
-from .handoff_schedule import schedule_handoff
 from .ingestion import read_boq
 from .models import AnalysisResult, config_from_dict
 from .normalization import review_document
 from .normalization_schema import SCHEMA, MAX_JSON_BYTES
 from .normalized_analysis import ReviewBlocked, analyze_reviewed
+from .pipeline import run_pipeline
 from .resolutions import review_input
 from .review_schema import MAX_REVIEW_BYTES
 
@@ -72,6 +74,16 @@ def create_app() -> Flask:
             raise ValueError("Uploaded source changed since review; read the BOQ again")
         return result
 
+    def pipeline_document(data, settings):
+        result, report = run_pipeline(
+            data, settings.get("start_date") or "2026-10-01",
+            overrides=settings.get("overrides") or {},
+            workweek_days=int(settings.get("workweek_days") or 6),
+            holidays=settings.get("holidays") or [],
+            cashflow=settings.get("cashflow") or None)
+        result["_reports"] = report
+        return result
+
     @app.post("/api/handoff/preview")
     def handoff_preview():
         try:
@@ -85,17 +97,25 @@ def create_app() -> Flask:
             document = handoff_request()
             if document["status"] != "ready":
                 return jsonify(error="Resolve review issues before scheduling", issues=document["issues"]), 422
-            overrides = json.loads(request.form.get("duration_overrides", "[]"))
-            if not isinstance(overrides, list):
-                raise ValueError("Duration overrides must be a list")
-            schedule = schedule_handoff(
-                document,
-                start_date=request.form.get("start_date", ""),
-                workweek_days=int(request.form.get("workweek_days", "6")),
-                duration_overrides=overrides,
-            )
+            compact = scheduler_handoff(document)
+            cashflow = json.loads(request.form.get("cashflow", "{}"))
+            overrides = json.loads(request.form.get("overrides", "{}"))
+            if not isinstance(cashflow, dict) or not isinstance(overrides, dict):
+                raise ValueError("Cash-flow settings and overrides must be JSON objects")
+            schedule = pipeline_document(compact, {
+                "start_date": request.form.get("start_date"),
+                "workweek_days": request.form.get("workweek_days", "6"),
+                "cashflow": cashflow,
+                "overrides": overrides,
+            })
+            schedule["_handoff"] = {
+                "schema_version": document["schema_version"],
+                "rule_version": document["rule_version"],
+                "source_sha256": document["source_sha256"],
+                "decisions": document["decisions"],
+            }
             return jsonify(schedule)
-        except (ValueError, TypeError) as exc:
+        except ValueError as exc:
             return jsonify(error=str(exc)), 400
 
     @app.post("/api/handoff/export.<format>")
@@ -192,6 +212,40 @@ def create_app() -> Flask:
             return jsonify(error=str(exc)),422
         except (ValueError, TypeError) as exc:
             return jsonify(error=str(exc)),400
+
+    @app.get("/schedule")
+    def schedule_page():
+        return render_template("schedule.html")
+
+    def _schedule_response(data, body):
+        try:
+            result = pipeline_document(data, body)
+        except (CpmError, CostError, ValueError, KeyError, TypeError) as exc:
+            return jsonify(error=str(exc)), 400
+        return jsonify(result)
+
+    @app.get("/api/schedule/demo")
+    def schedule_demo():
+        data = json.loads((ROOT / "data" / "rwh_activities.json").read_text())
+        return _schedule_response(data, {"start_date": request.args.get("start")})
+
+    @app.get("/api/schedule/demo-input")
+    def schedule_demo_input():
+        return jsonify(json.loads((ROOT / "data" / "rwh_activities.json").read_text()))
+
+    @app.get("/api/schedule/demo-two-tank")
+    def schedule_demo_two_tank():
+        return jsonify({
+            "input": json.loads((ROOT / "data" / "rwh_two_tank_activities.json").read_text()),
+            "overrides": json.loads((ROOT / "data" / "rwh_gang_overrides.json").read_text()),
+            "start_date": "2026-04-25"})
+
+    @app.post("/api/schedule/run")
+    def schedule_run():
+        body = request.get_json(silent=True) or {}
+        if "activities_json" not in body:
+            return jsonify(error="send {\"activities_json\": <precedence JSON>, \"start_date\": ...}"), 400
+        return _schedule_response(body["activities_json"], body)
 
     @app.get("/api/health")
     def health():

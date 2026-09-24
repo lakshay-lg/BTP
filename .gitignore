@@ -9,3 +9,4 @@ build/
 exports/
 .playwright-cli/
 .worktrees/
+.DS_Store
