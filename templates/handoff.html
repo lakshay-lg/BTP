@@ -6,6 +6,7 @@
   <title>BuildFlow · BOQ activity handoff</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2318332f'/%3E%3Cpath d='M7 23V14h5v9zm7 0V7h5v16zm7 0V11h5v12z' fill='%23e1f4e8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/handoff.css">
+  <script src="/static/handoff-state.js" defer></script>
   <script src="/static/handoff.js" defer></script>
 </head>
 <body>
@@ -57,7 +58,7 @@
         <div class="actions"><button id="recheck" type="button">Recheck changes</button><button id="jsonExport" type="button" disabled>Download audit JSON</button><button id="csvExport" type="button" disabled>Download CSV</button><button id="teammateExport" type="button" disabled>Download scheduler input JSON</button><button id="continueSchedule" class="primary" type="button" disabled>Continue to schedule &amp; cash flow</button></div>
       </div>
     </section>
-    <section class="contract-note"><h2>What happens next</h2><p>The audit JSON preserves source cells and reviewer decisions. The scheduler input translates reviewed RWH activities into the detailed class and ID contract used by the duration, CPM, dates, monthly allocation and cash-flow pipeline. Missing prices remain visible and make the financial result partial.</p></section>
+    <section class="contract-note"><h2>What happens next</h2><p>The audit JSON preserves source cells and reviewer decisions. The scheduler input translates reviewed STP, MEP or RWH activities into the class and ID contract used by the duration, CPM, dates, monthly allocation and cash-flow pipeline. Missing prices remain visible and make the financial result partial.</p></section>
   </main>
 </body>
 </html>

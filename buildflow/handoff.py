@@ -19,7 +19,7 @@ from .taxonomy import classify_item, infer_track
 
 
 SCHEMA_VERSION = "buildflow.activity-handoff.v1"
-RULE_VERSION = "midsem-rules.v5"
+RULE_VERSION = "midsem-rules.v6"
 PROJECT_TYPES = {"STP", "MEP", "RWH"}
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 FIELDS = {
@@ -27,8 +27,10 @@ FIELDS = {
     "description": {"description", "item description", "particulars", "description of item", "work description"},
     "quantity": {"quantity", "qty", "estimated quantity", "total qty"},
     "unit": {"unit", "uom", "units"},
-    "rate": {"rate", "unit rate", "quoted rate", "rate in rs", "rate rs"},
-    "amount": {"amount", "total amount", "value", "total", "amount in rs", "amount rs"},
+    "rate": {"rate", "unit rate", "quoted rate", "rate in rs", "rate rs", "cpwd rate rs",
+             "cpwd dsr rate rs", "cpwd dar rate rs"},
+    "amount": {"amount", "total amount", "value", "total", "amount in rs", "amount rs",
+               "cpwd amount rs", "cpwd dsr amount rs", "cpwd dar amount rs"},
 }
 CLASS_BY_PACKAGE = {
     "preliminaries": "PRELIMINARIES", "earthwork": "EXCAVATION",
@@ -42,12 +44,20 @@ CLASS_BY_PACKAGE = {
     "finishes": "FINISHES", "backfill": "BACKFILL",
     "road_reinstatement": "ROAD_REINSTATEMENT", "testing": "TESTING",
 }
-VALID_CLASSES = set(CLASS_BY_PACKAGE.values()) | {"COST_ONLY", "BOREWELL_DRILLING", "BOREWELL_COMPLETION", "FILTER_MEDIA", "ACCESSORY"}
+VALID_CLASSES = set(CLASS_BY_PACKAGE.values()) | {
+    "COST_ONLY", "BOREWELL_DRILLING", "BOREWELL_COMPLETION", "FILTER_MEDIA", "ACCESSORY",
+    "EXCAVATION_EXTRA_LIFT", "TRENCH_EXCAVATION", "TRENCH_EXTRA_DEPTH", "BEDDING",
+    "PIPE_HAUNCHING", "MANHOLE_EXTRA_DEPTH", "STRUCTURAL_STEEL", "GROUTING",
+}
 ALLOWED_BY_PROJECT = {
-    "STP": VALID_CLASSES - {"SEWER_PIPE", "STORM_PIPE", "PRESSURE_PIPE", "INTERNAL_DRAINAGE", "MANHOLE",
-                            "BOREWELL", "BOREWELL_DRILLING", "BOREWELL_COMPLETION", "ROAD_REINSTATEMENT", "ACCESSORY"},
-    "MEP": {"PRELIMINARIES", "EXCAVATION", "SEWER_PIPE", "STORM_PIPE", "PRESSURE_PIPE",
-            "INTERNAL_DRAINAGE", "MANHOLE", "BACKFILL", "ROAD_REINSTATEMENT", "TESTING", "COST_ONLY"},
+    "STP": {"PRELIMINARIES", "EXCAVATION", "EXCAVATION_EXTRA_LIFT", "DEWATERING_SHORING",
+            "PCC", "RCC", "REINFORCEMENT", "FORMWORK", "MASONRY", "STRUCTURAL_STEEL",
+            "WATERPROOFING", "GROUTING", "PLUMBING", "ELECTRICAL", "EQUIPMENT",
+            "FINISHES", "BACKFILL", "TESTING", "ACCESSORY", "COST_ONLY"},
+    "MEP": {"PRELIMINARIES", "EXCAVATION", "TRENCH_EXCAVATION", "TRENCH_EXTRA_DEPTH",
+            "BEDDING", "PCC", "PIPE_HAUNCHING", "SEWER_PIPE", "STORM_PIPE", "PRESSURE_PIPE",
+            "INTERNAL_DRAINAGE", "MANHOLE", "MANHOLE_EXTRA_DEPTH", "ACCESSORY", "BACKFILL",
+            "ROAD_REINSTATEMENT", "TESTING", "COST_ONLY"},
     "RWH": {"PRELIMINARIES", "EXCAVATION", "PCC", "RCC", "REINFORCEMENT", "FORMWORK",
             "WATERPROOFING", "BACKFILL", "BOREWELL", "BOREWELL_DRILLING", "BOREWELL_COMPLETION",
             "PLUMBING", "MANHOLE", "ACCESSORY", "FILTER_MEDIA", "TESTING", "FINISHES", "COST_ONLY"},
@@ -70,7 +80,11 @@ UNITS_BY_CLASS = {
     "PLUMBING": {"m", "no", "point", "set"},
     "ELECTRICAL": {"m", "no", "point", "set"}, "EQUIPMENT": {"no", "set"},
     "TESTING": {"no", "set", "ls", "day", "h"},
-    "PRELIMINARIES": {"ls", "set", "no"}, "DEWATERING_SHORING": {"day", "h", "ls", "no"},
+    "PRELIMINARIES": {"ls", "set", "no"}, "DEWATERING_SHORING": {"day", "h", "ls", "no", "m2"},
+    "EXCAVATION_EXTRA_LIFT": {"m3"}, "TRENCH_EXCAVATION": {"m"},
+    "TRENCH_EXTRA_DEPTH": {"m"}, "BEDDING": {"m3"}, "PIPE_HAUNCHING": {"m"},
+    "MANHOLE_EXTRA_DEPTH": {"m"}, "STRUCTURAL_STEEL": {"kg", "t"},
+    "GROUTING": {"no", "m", "m2", "m3"},
 }
 UNIT_MAP = {
     "cum": "m3", "m3": "m3", "cubicmetre": "m3", "cubicmeter": "m3",
@@ -108,6 +122,14 @@ def _value(row: list[object], columns: dict[str, int], field: str):
 
 def _child_item_id(parent: str, child: str) -> bool:
     return bool(re.fullmatch(re.escape(parent) + r"(?:[A-Za-z]|[.\-/].+)", child))
+
+
+def _simple_child_id(value: str) -> bool:
+    return bool(re.fullmatch(r"(?:[A-Za-z]|[ivxlcdm]+)\)?", value.strip(), re.I))
+
+
+def _variant_leaf_description(value: object) -> bool:
+    return bool(re.match(r"^\s*\d+(?:\.\d+)?\s*(?:mm|od|dia)\b", str(value or ""), re.I))
 
 
 def _source_rows(content: bytes, filename: str):
@@ -187,6 +209,12 @@ def _extract(content: bytes, filename: str) -> list[dict]:
                                raw["rate"] not in (None, "") or "rate" in uncached))
             heading = {"text": description, "row": row_number,
                        "cell": f"{get_column_letter(columns['description'] + 1)}{row_number}"}
+            part = re.match(r"^part\s+([A-Z])\b", description, re.I)
+            if part and not measured:
+                section_id, section_headings = part.group(1).upper(), [heading]
+                parent_id, parent_headings, headings = "", [], []
+                last_was_item = False
+                continue
             if re.fullmatch(r"[A-Z]", item_id) and not measured and description:
                 section_id, section_headings = item_id, [heading]
                 parent_id, parent_headings, headings = "", [], []
@@ -199,9 +227,12 @@ def _extract(content: bytes, filename: str) -> list[dict]:
                                     or _value(next_row, columns, "quantity") not in (None, "")), None)
                 next_value = _value(next_detail, columns, "item") if next_detail else None
                 next_id = str(next_value if next_value not in (None, "") else "").strip()
-                if next_detail and (_child_item_id(item_id, next_id)
+                if next_detail and (_child_item_id(item_id, next_id) or _simple_child_id(next_id)
+                                    or _variant_leaf_description(_value(next_detail, columns, "description"))
                                     or not next_id and _value(next_detail, columns, "quantity") not in (None, "")):
-                    parent_id, parent_headings = item_id, headings[-3:] + [heading]
+                    nested = bool(parent_id and (_child_item_id(parent_id, item_id) or _simple_child_id(item_id)))
+                    parent_id = item_id
+                    parent_headings = ((parent_headings if nested else headings[-3:]) + [heading])[-4:]
                     headings = []
                     last_was_item = False
                     continue
@@ -219,11 +250,22 @@ def _extract(content: bytes, filename: str) -> list[dict]:
                         headings = headings[-3:]
                     last_was_item = False
                 continue
-            if parent_id and item_id and item_id != parent_id and not _child_item_id(parent_id, item_id):
+            if (parent_id and not item_id and measured and "item" not in uncached
+                    and row_number > parent_headings[-1]["row"] + 1):
+                parent_id, parent_headings = "", []
+            if (parent_id and item_id and item_id != parent_id
+                    and not (_child_item_id(parent_id, item_id) or _simple_child_id(item_id)
+                             or _variant_leaf_description(description))):
                 parent_id, parent_headings = "", []
             source_values = {field: uncached.get(field, raw[field]) for field in FIELDS}
             cells = {field: f"{get_column_letter(index + 1)}{row_number}" for field, index in columns.items()}
             scoped_id = item_id or parent_id
+            if item_id and _simple_child_id(item_id) and parent_headings:
+                scoped_id = f"R{parent_headings[-1]['row']}-{item_id}"
+            elif item_id and _simple_child_id(item_id) and headings:
+                scoped_id = f"R{headings[-1]['row']}-{item_id}"
+            elif not scoped_id:
+                scoped_id = f"R{row_number}"
             if section_id and scoped_id:
                 scoped_id = f"{section_id}-{scoped_id}"
             result.append({"sheet": sheet, "row": row_number,
@@ -237,6 +279,8 @@ def _extract(content: bytes, filename: str) -> list[dict]:
 
 
 def _number(value, activity_id: str, field: str, issues: list[dict]):
+    if isinstance(value, str) and re.sub(r"[^a-z]", "", value.lower()) in {"ro", "rateonly"}:
+        return None
     try:
         number = decimal_value(value)
     except ValueError:
@@ -254,6 +298,10 @@ def _unit(value: object) -> str:
 def _location(text: str, project_type: str, activity_class: str, original: str = "") -> str:
     lower = text.lower()
     if project_type == "MEP":
+        fixed = {"SEWER_PIPE": "SEWER", "STORM_PIPE": "STORM",
+                 "PRESSURE_PIPE": "PRESSURE", "INTERNAL_DRAINAGE": "INTERNAL"}
+        if activity_class in fixed:
+            return fixed[activity_class]
         track = infer_track(lower, "")
         return {"sewer": "SEWER", "storm": "STORM", "pressure": "PRESSURE",
                 "internal": "INTERNAL"}.get(track, "GENERAL")
@@ -266,6 +314,8 @@ def _location(text: str, project_type: str, activity_class: str, original: str =
             return "BOREWELL"
         return "BOREWELL" if activity_class.startswith("BOREWELL") or re.search(
             r"bore\s*-?\s*well", lower) else "TANK"
+    if activity_class == "RCC" and re.search(r"\b(?:walls?|roof|slabs?|staircase)\b", lower):
+        return "TANK"
     if "plant room" in lower:
         return "PLANT_ROOM"
     if "foundation" in lower:
@@ -273,13 +323,62 @@ def _location(text: str, project_type: str, activity_class: str, original: str =
     return "TANK"
 
 
+def _mep_pipe_class(text: str) -> str | None:
+    lower = text.lower()
+    if not re.search(r"\bpipes?\b", lower):
+        return None
+    if re.search(r"\b(?:hdpe|polyeth?elene|pressure pipes?|domestic\s+water)\b", lower):
+        return "PRESSURE_PIPE"
+    return {
+        "sewer": "SEWER_PIPE",
+        "storm": "STORM_PIPE",
+        "pressure": "PRESSURE_PIPE",
+        "internal": "INTERNAL_DRAINAGE",
+    }.get(infer_track(lower, ""))
+
+
 def _classify(text: str, unit: str, activity_id: str, issues: list[dict], project_type: str) -> str:
-    if "extra lift" in text.lower() or "lead surcharge" in text.lower():
+    lower = text.lower()
+    if "surcharge" in lower:
+        return "COST_ONLY"
+    if project_type == "STP" and "extra lift" in lower:
+        return "EXCAVATION_EXTRA_LIFT"
+    if "extra lift" in lower:
         return "COST_ONLY"
     if re.search(r"\bfoot\s*rest\b", text, re.I):
         return "ACCESSORY"
-    if re.search(r"\b(?:man\s*hole|manhole)\b", text, re.I):
+    if project_type == "MEP" and re.search(r"\bextra depth\b", lower) and re.search(r"\bman\s*holes?\b", lower):
+        return "MANHOLE_EXTRA_DEPTH"
+    if re.search(r"\b(?:man\s*holes?|manholes?)\b", text, re.I):
         return "MANHOLE"
+    if re.search(r"\b(?:backfill\w*|back\s+fill\w*|refill\w*|filling (?:available )?excavated earth)\b", text, re.I):
+        return "BACKFILL"
+    if project_type == "MEP" and re.search(r"\bextra\b.*\b(?:excavat|depth)", lower):
+        return "TRENCH_EXTRA_DEPTH"
+    if (project_type == "MEP" and unit == "m" and re.search(r"\bexcavat\w*\b", text, re.I)
+            and re.search(r"\btrench(?:es)?\b", text, re.I)):
+        return "TRENCH_EXCAVATION"
+    if (project_type == "MEP" and re.search(r"\bhaunch(?:es|ing)?\b", lower)
+            and re.search(r"\b(?:cement concrete|bed concrete)\b", lower)):
+        return "PIPE_HAUNCHING"
+    if project_type == "MEP" and re.search(r"\b(?:filling sand|graded stone aggregate|\bgsb\b)", lower):
+        return "BEDDING"
+    if project_type == "MEP":
+        pipe_class = _mep_pipe_class(text)
+        if pipe_class:
+            return pipe_class
+    if project_type == "STP" and re.search(r"\b(?:steel work|m\.?s\.? tube|gratings?|guard bar|railings?|brackets?|gates?)\b", lower):
+        return "STRUCTURAL_STEEL"
+    if project_type == "STP" and re.search(r"\binjection grouting\b", lower):
+        return "GROUTING"
+    if project_type == "STP" and re.search(r"\bpuddle flang", lower):
+        return "PLUMBING"
+    if project_type == "STP" and re.search(r"\b(?:tapecrete|fastflex|coal tar epoxy)\b", lower):
+        return "WATERPROOFING"
+    if project_type == "STP" and re.search(r"\b(?:flooring|distemper\w*|paint\w*|plaster\w*|putty|tiles?|kota stone)\b", lower):
+        return "FINISHES"
+    if project_type == "STP" and unit in {"kg", "t"} and re.search(r"\b(?:reinforcement|tmt|bars?)\b", lower):
+        return "REINFORCEMENT"
     if re.search(r"\b(?:drill\w*|boring)\b", text, re.I) and re.search(r"\b(?:bore\s*-?\s*well|bore\s*hole|drill)\w*\b", text, re.I):
         return "BOREWELL_DRILLING"
     if project_type == "RWH" and re.search(r"\b(?:screen|slotted)\b", text, re.I) and re.search(r"\bpipe\b", text, re.I):
@@ -294,8 +393,13 @@ def _classify(text: str, unit: str, activity_id: str, issues: list[dict], projec
         return "PLUMBING"
     if re.search(r"\b(?:backfill\w*|back\s+fill\w*|refill\w*|filling (?:available )?excavated earth)\b", text, re.I):
         return "BACKFILL"
+    if (project_type == "MEP" and unit == "m" and re.search(r"\bexcavat\w*\b", text, re.I)
+            and re.search(r"\btrench(?:es)?\b", text, re.I)):
+        return "TRENCH_EXCAVATION"
     if re.search(r"\b(?:excavat\w*|earth\s*work)\b", text, re.I):
         return "EXCAVATION"
+    if project_type == "STP" and re.search(r"\b(?:brick work|brick masonry|cement mortar)\b", text, re.I):
+        return "MASONRY"
     if unit == "m3" and re.search(r"\b(?:M\s*\d\d|RCC|ready.mixed concrete)\b", text, re.I):
         return "RCC"
     if unit == "m3" and re.search(r"\b(?:cement concrete|concrete\s+1\s*:\s*4\s*:\s*8)\b", text, re.I) and not re.search(r"\b(?:M\s*\d\d|reinforced|RCC)\b", text, re.I):
@@ -305,11 +409,11 @@ def _classify(text: str, unit: str, activity_id: str, issues: list[dict], projec
             return "BOREWELL_DRILLING"
         if re.search(r"\b(?:completion|slotted|screen|packing)\b", text, re.I):
             return "BOREWELL_COMPLETION"
-    if re.search(r"\b(?:np3|np4|storm)\b", text, re.I) and re.search(r"\bpipe\b", text, re.I):
+    if re.search(r"\b(?:np3|np4|storm)\b", text, re.I) and re.search(r"\bpipes?\b", text, re.I):
         return "STORM_PIPE"
-    if re.search(r"\b(?:dwc|sewer)\b", text, re.I) and re.search(r"\bpipe\b", text, re.I):
+    if re.search(r"\b(?:dwc|sewer)\b", text, re.I) and re.search(r"\bpipes?\b", text, re.I):
         return "SEWER_PIPE"
-    if re.search(r"\b(?:hdpe|pressure)\b", text, re.I) and re.search(r"\bpipe\b", text, re.I):
+    if re.search(r"\b(?:hdpe|pressure)\b", text, re.I) and re.search(r"\bpipes?\b", text, re.I):
         return "PRESSURE_PIPE"
     if re.search(r"\brecharge\b", text, re.I) and not re.search(r"\b(?:bore|well|drill)\w*\b", text, re.I):
         return "UNKNOWN"
@@ -412,9 +516,21 @@ def _predecessors(row: dict, rows: list[dict], project_type: str) -> list[str]:
             return result or _ids(rows, {"RCC", "PCC", "EXCAVATION"})
         return []
     if cls in {"SEWER_PIPE", "STORM_PIPE", "PRESSURE_PIPE", "INTERNAL_DRAINAGE"}:
-        return _ids(rows, {"EXCAVATION"}, loc)
+        preparation = (_ids(rows, {"BEDDING", "PCC"}, loc)
+                       + _ids(rows, {"TRENCH_EXTRA_DEPTH"}, loc))
+        return sorted(set(preparation)) or _ids(rows, {"TRENCH_EXCAVATION", "EXCAVATION"}, loc)
+    if cls in {"BEDDING", "PCC", "TRENCH_EXTRA_DEPTH"}:
+        return _ids(rows, {"TRENCH_EXCAVATION", "EXCAVATION"}, loc)
+    if cls == "PIPE_HAUNCHING":
+        return _first_available(rows, [{"SEWER_PIPE", "STORM_PIPE", "PRESSURE_PIPE"},
+                                       {"TRENCH_EXTRA_DEPTH"}, {"TRENCH_EXCAVATION", "EXCAVATION"}], loc)
     if cls == "MANHOLE":
-        return _first_available(rows, [{"SEWER_PIPE", "STORM_PIPE"}, {"EXCAVATION"}], loc)
+        return _first_available(rows, [{"SEWER_PIPE", "STORM_PIPE"},
+                                       {"TRENCH_EXCAVATION", "EXCAVATION"}], loc)
+    if cls == "MANHOLE_EXTRA_DEPTH":
+        return _ids(rows, {"MANHOLE"}, loc)
+    if cls == "ACCESSORY":
+        return _ids(rows, {"MANHOLE"}, loc)
     if cls == "BACKFILL":
         return _first_available(rows, [{"MANHOLE"}, {"SEWER_PIPE", "STORM_PIPE", "PRESSURE_PIPE"}, {"EXCAVATION"}], loc)
     if cls == "ROAD_REINSTATEMENT":
@@ -466,12 +582,24 @@ def build_handoff(content: bytes, filename: str, project_type: str, *, decisions
         original = str(source["description"] or "").strip()
         combined = " — ".join(part for part in ([heading["text"] for heading in source["headings"]] + [original]) if part)
         unit = _unit(source["unit"])
+        quantity_marker = re.sub(r"[^a-z]", "", str(source["quantity"] or "").lower())
+        exclusion_reason = "RATE_ONLY" if quantity_marker in {"ro", "rateonly"} else None
         quantity = _number(source["quantity"], activity_id, "quantity", issues)
         rate = _number(source["rate"], activity_id, "rate", issues)
         amount = _number(source["amount"], activity_id, "amount", issues)
-        if amount is None and "amount" not in source["uncached"] and quantity is not None and rate is not None:
+        amount_formula = str(source["uncached"].get("amount", ""))
+        compact_formula = re.sub(r"[\s$]", "", amount_formula).upper()
+        quantity_cell = source["cells"].get("quantity", "").upper()
+        rate_cell = source["cells"].get("rate", "").upper()
+        simple_amount_formula = compact_formula in {
+            f"={quantity_cell}*{rate_cell}", f"={rate_cell}*{quantity_cell}"
+        }
+        if amount is None and quantity is not None and rate is not None and (
+                "amount" not in source["uncached"] or simple_amount_formula):
             amount = float(Decimal(str(quantity)) * Decimal(str(rate)))
         for field in source["uncached"]:
+            if field == "amount" and simple_amount_formula:
+                continue
             issues.append({"activity_id": activity_id, "code": "UNCACHED_FORMULA", "field": field,
                            "message": f"The {field} formula has no stored value; enter a reviewed value"})
         activity_class = _classify(combined, unit, activity_id, issues, project_type)
@@ -483,7 +611,9 @@ def build_handoff(content: bytes, filename: str, project_type: str, *, decisions
             "activity_class": activity_class,
             "location": _location(combined, project_type, activity_class, original),
             "quantity": quantity, "unit": unit, "rate": rate, "amount": amount,
-            "predecessors": [], "schedulable": activity_class != "COST_ONLY" and quantity is not None and quantity > 0,
+            "predecessors": [],
+            "schedulable": not exclusion_reason and activity_class != "COST_ONLY" and quantity is not None and quantity > 0,
+            "exclusion_reason": exclusion_reason,
             "source": {"file": filename, "sheet": source["sheet"], "row": source["row"],
                        "cells": source["cells"], "headings": source["headings"],
                        "continuations": source.get("continuations", [])},
@@ -493,7 +623,7 @@ def build_handoff(content: bytes, filename: str, project_type: str, *, decisions
         activities.append(row)
         if not original:
             issues.append({"activity_id": activity_id, "code": "MISSING_DESCRIPTION", "field": "original_description", "message": "Source item needs a description"})
-        if quantity is None:
+        if quantity is None and not exclusion_reason:
             issues.append({"activity_id": activity_id, "code": "MISSING_QUANTITY", "field": "quantity", "message": "Enter or confirm the project quantity"})
         if not unit:
             issues.append({"activity_id": activity_id, "code": "UNKNOWN_UNIT", "field": "unit", "message": "Confirm the source unit"})
@@ -531,7 +661,8 @@ def build_handoff(content: bytes, filename: str, project_type: str, *, decisions
                 if not value:
                     raise ValueError(f"{field} cannot be blank")
             row[field] = value
-        row["schedulable"] = row["activity_class"] != "COST_ONLY" and row["quantity"] is not None and row["quantity"] > 0
+        row["schedulable"] = (not row.get("exclusion_reason") and row["activity_class"] != "COST_ONLY"
+                              and row["quantity"] is not None and row["quantity"] > 0)
         applied.append({"activity_id": activity_id, "reviewer": decision["reviewer"].strip(),
                         "reason": str(decision.get("reason", "")).strip(),
                         "changes": {field: row[field] for field in EDITABLE & decision.keys()}})
@@ -540,6 +671,14 @@ def build_handoff(content: bytes, filename: str, project_type: str, *, decisions
     edited_fields = {(decision["activity_id"], field) for decision in applied for field in decision["changes"]}
     issues = [issue for issue in issues if issue["code"] in {"INVALID_NUMBER", "UNCACHED_FORMULA"}
               and (issue["activity_id"], issue["field"]) not in edited_fields]
+    item_groups: dict[tuple[str, str], list[dict]] = {}
+    for row in activities:
+        item_groups.setdefault((row["source"]["sheet"], row["boq_item_id"]), []).append(row)
+    for group in item_groups.values():
+        if len(group) > 1 and all(row["source"]["headings"] for row in group):
+            for row in group:
+                scope_row = row["source"]["headings"][-1]["row"]
+                row["boq_item_id"] = f"{row['boq_item_id']}@R{scope_row}"
     seen_items = set()
     for row in activities:
         source_key = (row["source"]["sheet"], row["boq_item_id"])
@@ -549,6 +688,8 @@ def build_handoff(content: bytes, filename: str, project_type: str, *, decisions
         seen_items.add(source_key)
     for row in activities:
         aid = row["activity_id"]
+        if row.get("exclusion_reason"):
+            continue
         if row["activity_class"] == "UNKNOWN":
             issues.append({"activity_id": aid, "code": "REVIEW_CLASS", "field": "activity_class", "message": "Choose an activity class"})
         if not row["original_description"]:
@@ -619,6 +760,12 @@ RWH_SCHEDULER_ORDER = (
     "STEEL_FOOTREST", "VENT_PIPE", "MANHOLE_RCC", "MANHOLE_MS",
 )
 
+SCHEDULER_PROJECT_TYPES = {
+    "RWH": "RAIN_WATER_HARVESTING",
+    "STP": "SEWAGE_TREATMENT_PLANT",
+    "MEP": "MEP_NETWORKS",
+}
+
 
 def _rwh_scheduler_class(row: dict) -> str | None:
     cls = row["activity_class"]
@@ -662,29 +809,87 @@ def _rwh_scheduler_class(row: dict) -> str | None:
     return None
 
 
+def _terminal_activity_ids(activities: list[dict]) -> list[str]:
+    used = {pred for row in activities for pred in row.get("predecessors", [])}
+    return [row["activity_id"] for row in activities if row["activity_id"] not in used]
+
+
+def _generated_fixed_activity(activity_id: str, activity_class: str, description: str,
+                              fixed_days: int, predecessors: list[str], location: str) -> dict:
+    return {
+        "activity_id": activity_id,
+        "activity_class": activity_class,
+        "description": description,
+        "quantity": 1,
+        "unit": "ls",
+        "rate": 0,
+        "location": location,
+        "predecessors": sorted(set(predecessors)),
+        "fixed_days": fixed_days,
+        "generated_by_rule": RULE_VERSION,
+    }
+
+
+def _add_project_milestones(activities: list[dict], project_type: str) -> list[dict]:
+    activities = [dict(row) for row in activities]
+    next_number = len(activities) + 1
+    if project_type == "STP":
+        rcc = [row["activity_id"] for row in activities if row["activity_class"] == "RCC"]
+        if rcc:
+            curing_id = f"A{next_number:02d}"
+            next_number += 1
+            for row in activities:
+                if row["activity_class"] == "WATERPROOFING" and any(
+                        pred in rcc for pred in row["predecessors"]):
+                    row["predecessors"] = sorted(
+                        {curing_id if pred in rcc else pred for pred in row["predecessors"]})
+            activities.append(_generated_fixed_activity(
+                curing_id, "CURING_WAIT", "RCC curing hold point", 7, rcc, "TANK"))
+        testing_id = f"A{next_number:02d}"
+        activities.append(_generated_fixed_activity(
+            testing_id, "TESTING_COMMISSIONING", "STP testing and commissioning", 7,
+            _terminal_activity_ids(activities), "GENERAL"))
+    elif project_type == "MEP":
+        testing_id = f"A{next_number:02d}"
+        activities.append(_generated_fixed_activity(
+            testing_id, "TESTING_COMMISSIONING", "Integrated MEP testing and handover", 3,
+            _terminal_activity_ids(activities), "GENERAL"))
+    return activities
+
+
 def scheduler_handoff(document: dict) -> dict:
-    """Translate a reviewed RWH handoff into the scheduling teammate's activity vocabulary."""
-    if document["project_type"] != "RWH" or document["status"] != "ready":
-        raise ValueError("Scheduler export requires a ready RWH handoff")
-    if any(not row["schedulable"] for row in document["activities"]):
-        raise ValueError("Scheduler export requires schedulable BOQ rows")
-    classified = [(row, _rwh_scheduler_class(row)) for row in document["activities"]]
+    """Translate a reviewed handoff into the item-level duration/CPM contract."""
+    project_type = document["project_type"]
+    if project_type not in SCHEDULER_PROJECT_TYPES or document["status"] != "ready":
+        raise ValueError("Scheduler export requires a ready STP, MEP or RWH handoff")
+    included = [row for row in document["activities"] if row["schedulable"]]
+    if not included:
+        raise ValueError("Scheduler export requires at least one schedulable BOQ row")
+    classified = [(row, _rwh_scheduler_class(row) if project_type == "RWH" else row["activity_class"])
+                  for row in included]
     unmapped = [row["activity_id"] for row, cls in classified if cls is None]
     if unmapped:
         raise ValueError("No teammate activity class for " + ", ".join(unmapped))
-    priority = {cls: index for index, cls in enumerate(RWH_SCHEDULER_ORDER)}
-    classified.sort(key=lambda pair: priority[pair[1]])
+    if project_type == "RWH":
+        priority = {cls: index for index, cls in enumerate(RWH_SCHEDULER_ORDER)}
+        classified.sort(key=lambda pair: priority[pair[1]])
     ids = {row["activity_id"]: f"A{index:02d}" for index, (row, _) in enumerate(classified, 1)}
     units = {"m3": "cum", "m2": "sqm", "h": "hr"}
     activities = [{
         "activity_id": ids[row["activity_id"]], "activity_class": cls,
         "description": row["normalized_description"],
         "quantity": row["quantity"], "unit": units.get(row["unit"], row["unit"]),
-        "rate": row["rate"], "predecessors": sorted(ids[pred] for pred in row["predecessors"]),
+        "rate": row["rate"], "location": row["location"],
+        "predecessors": sorted(ids[pred] for pred in row["predecessors"] if pred in ids),
     } for row, cls in classified]
+    activities = _add_project_milestones(activities, project_type)
     return {
         "project": Path(document["activities"][0]["source"]["file"]).stem,
-        "project_type": "RAIN_WATER_HARVESTING",
+        "project_type": SCHEDULER_PROJECT_TYPES[project_type],
         "_note": "Rates are source workbook benchmarks, not awarded rates; unpriced BOQ lines have null rates.",
+        "_excluded_activities": [{
+            "activity_id": row["activity_id"], "boq_item_id": row["boq_item_id"],
+            "reason": row.get("exclusion_reason") or "NOT_SCHEDULABLE",
+        } for row in document["activities"] if not row["schedulable"]],
         "activities": activities,
     }

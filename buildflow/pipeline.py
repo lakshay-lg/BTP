@@ -25,11 +25,23 @@ from buildflow.productivity import (DEFAULT_LIBRARY, attach_productivity,
                                     load_library_with_type)
 
 
+PROJECT_LIBRARIES = {
+    "SEWAGE_TREATMENT_PLANT": DEFAULT_LIBRARY.parent / "productivity_stp.json",
+    "MEP_NETWORKS": DEFAULT_LIBRARY.parent / "productivity_mep.json",
+}
+
+
+def _project_library(data, requested):
+    if Path(requested) == DEFAULT_LIBRARY and isinstance(data, dict):
+        return PROJECT_LIBRARIES.get(data.get("project_type"), requested)
+    return requested
+
+
 def run_pipeline(data, start_date, library_path=DEFAULT_LIBRARY, overrides=None,
                  workweek_days: int = 6, holidays=(), cashflow=None,
                  use_rules=False, structures=None, quantity_basis="per_structure"):
     """Return (result, reports). Raises CpmError/CostError on missing durations, a bad network or bad settings."""
-    lib_type, library = load_library_with_type(library_path)
+    lib_type, library = load_library_with_type(_project_library(data, library_path))
     warnings, rules_report = [], None
     if use_rules:
         source = data.get("project_type") if isinstance(data, dict) else None

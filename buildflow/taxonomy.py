@@ -43,9 +43,9 @@ TAXONOMY: tuple[Taxon, ...] = (
 
 
 TRACK_HINTS = {
-    "sewer": ("sewer", "dwc", "house connection"),
+    "sewer": ("sewer", "sewar", "sewage", "dwc", "house connection"),
     "storm": ("storm", "np3", "np4", "rcc pipe"),
-    "pressure": ("hdpe", "pressure pipe", "water supply", "pumping main"),
+    "pressure": ("hdpe", "pressure pipe", "domestic water", "domestic  water", "water supply", "pumping main"),
     "internal": ("internal drainage", "swr", "soil waste", "floor trap"),
     "borewell": ("borewell", "bore well", "recharge well", "drilling"),
     "tank": ("tank", "reservoir", "sump"),

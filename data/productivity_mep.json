@@ -1,0 +1,22 @@
+{
+  "project_type": "MEP_NETWORKS",
+  "_note": "Transparent planning proxies for linear MEP works. These are deterministic BuildFlow defaults, not CPWD productivity claims, and require planner calibration before baseline approval.",
+  "items": [
+    {"activity_class": "EXCAVATION", "unit": "cum", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"earthwork_gang": 0.0083333333}, "default_gang": {"earthwork_gang": 1}, "output_per_gang_day": 120.0},
+    {"activity_class": "TRENCH_EXCAVATION", "unit": "m", "source": "BuildFlow linear-trench proxy", "match_quality": "proxy", "coefficients_days_per_unit": {"trench_gang": 0.025}, "default_gang": {"trench_gang": 1}, "output_per_gang_day": 40.0},
+    {"activity_class": "TRENCH_EXTRA_DEPTH", "unit": "m", "source": "BuildFlow extra-depth proxy", "match_quality": "proxy", "coefficients_days_per_unit": {"trench_gang": 0.05}, "default_gang": {"trench_gang": 1}, "output_per_gang_day": 20.0},
+    {"activity_class": "BEDDING", "unit": "cum", "source": "BuildFlow bedding proxy", "match_quality": "proxy", "coefficients_days_per_unit": {"bedding_gang": 0.04}, "default_gang": {"bedding_gang": 1}, "output_per_gang_day": 25.0},
+    {"activity_class": "PCC", "unit": "cum", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"concrete_gang": 0.04}, "default_gang": {"concrete_gang": 1}, "output_per_gang_day": 25.0},
+    {"activity_class": "SEWER_PIPE", "unit": "m", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"pipe_gang": 0.0285714286}, "default_gang": {"pipe_gang": 1}, "output_per_gang_day": 35.0},
+    {"activity_class": "STORM_PIPE", "unit": "m", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"pipe_gang": 0.0333333333}, "default_gang": {"pipe_gang": 1}, "output_per_gang_day": 30.0},
+    {"activity_class": "PRESSURE_PIPE", "unit": "m", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"pipe_gang": 0.0222222222}, "default_gang": {"pipe_gang": 1}, "output_per_gang_day": 45.0},
+    {"activity_class": "INTERNAL_DRAINAGE", "unit": "m", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"pipe_gang": 0.0333333333}, "default_gang": {"pipe_gang": 1}, "output_per_gang_day": 30.0},
+    {"activity_class": "PIPE_HAUNCHING", "unit": "m", "source": "BuildFlow haunching proxy", "match_quality": "proxy", "coefficients_days_per_unit": {"haunching_gang": 0.025}, "default_gang": {"haunching_gang": 1}, "output_per_gang_day": 40.0},
+    {"activity_class": "MANHOLE", "unit": "no", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"manhole_gang": 2.0}, "default_gang": {"manhole_gang": 1}, "output_per_gang_day": 0.5},
+    {"activity_class": "MANHOLE_EXTRA_DEPTH", "unit": "m", "source": "BuildFlow manhole-depth proxy", "match_quality": "proxy", "coefficients_days_per_unit": {"manhole_gang": 0.5}, "default_gang": {"manhole_gang": 1}, "output_per_gang_day": 2.0},
+    {"activity_class": "ACCESSORY", "unit": "no", "source": "BuildFlow fixture proxy", "match_quality": "proxy", "coefficients_days_per_unit": {"fitter_gang": 0.125}, "default_gang": {"fitter_gang": 1}, "output_per_gang_day": 8.0},
+    {"activity_class": "BACKFILL", "unit": "cum", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"backfill_gang": 0.0071428571}, "default_gang": {"backfill_gang": 1}, "output_per_gang_day": 140.0},
+    {"activity_class": "ROAD_REINSTATEMENT", "unit": "sqm", "source": "BuildFlow planning default", "match_quality": "proxy", "coefficients_days_per_unit": {"road_gang": 0.0083333333}, "default_gang": {"road_gang": 1}, "output_per_gang_day": 120.0},
+    {"activity_class": "TESTING", "unit": "no", "source": "BuildFlow testing proxy", "match_quality": "proxy", "coefficients_days_per_unit": {"testing_gang": 1.0}, "default_gang": {"testing_gang": 1}, "output_per_gang_day": 1.0}
+  ]
+}

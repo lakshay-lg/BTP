@@ -33,8 +33,9 @@ function render(handoff) {
   status.className = `status ${handoff.status}`;
   document.getElementById('jsonExport').disabled = handoff.status !== 'ready';
   document.getElementById('csvExport').disabled = handoff.status !== 'ready';
-  document.getElementById('teammateExport').disabled = handoff.status !== 'ready' || handoff.project_type !== 'RWH';
-  continueScheduleButton.disabled = handoff.status !== 'ready' || handoff.project_type !== 'RWH';
+  const schedulable = BuildFlowHandoffState.canScheduleHandoff(handoff);
+  document.getElementById('teammateExport').disabled = !schedulable;
+  continueScheduleButton.disabled = !schedulable;
   issuesBox.replaceChildren();
   for (const [id, values] of [['activityClasses', handoff.allowed_classes], ['activityLocations', handoff.allowed_locations]]) {
     const list = document.getElementById(id);

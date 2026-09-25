@@ -58,7 +58,7 @@ def handoff_main(argv: list[str]) -> None:
     parser.add_argument("boq", help="Original .csv, .xlsx or .xlsm BOQ")
     parser.add_argument("--project-type", choices=["STP", "MEP", "RWH"], required=True)
     parser.add_argument("--decisions", help="JSON array of reviewed item decisions")
-    parser.add_argument("--teammate-format", action="store_true", help="Export RWH activities in the scheduler teammate's JSON shape")
+    parser.add_argument("--teammate-format", action="store_true", help="Export activities in the compact scheduler JSON shape")
     parser.add_argument("--output", default="activities.json", help="Output .json or .csv path")
     args = parser.parse_args(argv)
     source = Path(args.boq)
@@ -86,7 +86,7 @@ def handoff_main(argv: list[str]) -> None:
 
 def schedule_handoff_main(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(prog="buildflow schedule-handoff",
-                                     description="Run scheduling and cash flow from a reviewed RWH handoff JSON")
+                                     description="Run scheduling and cash flow from a reviewed STP, MEP or RWH handoff JSON")
     parser.add_argument("handoff", help="Primary activities.json from the handoff workflow")
     parser.add_argument("--start", required=True, help="Project start date, YYYY-MM-DD")
     parser.add_argument("--workweek-days", type=int, default=6)

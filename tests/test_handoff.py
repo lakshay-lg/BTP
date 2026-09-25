@@ -31,6 +31,43 @@ def workbook_bytes():
     return stream.getvalue()
 
 
+def cpwd_benchmark_bytes(project_type: str) -> bytes:
+    book = Workbook()
+    sheet = book.active
+    sheet.title = "03 Boq" if project_type == "STP" else "Sheet1"
+    sheet.append([f"{project_type} CPWD DSR benchmark"])
+    sheet.append([])
+    sheet.append(["S. No.", "Description", "Unit", "Qty", "CPWD rate (Rs)", "CPWD amount (Rs)"])
+    if project_type == "STP":
+        sheet.append([1, "Earth work in excavation by mechanical means for tank foundations"])
+        sheet.append(["a)", "All kinds of soil", "Cum", 100, 286.85, "=D5*E5"])
+        sheet.append([2, "Providing and laying plain cement concrete in foundation"])
+        sheet.append(["a)", "Concrete 1:4:8", "Cum", 10, 6326.05, "=D7*E7"])
+        sheet.append([3, "Centering and shuttering for RCC tank"])
+        sheet.append(["a)", "Walls of any thickness", "Sqm", 40, 669.55, "=D9*E9"])
+        sheet.append([4, "TMT reinforcement Fe-550D", "kg", 1000, 89.65, "=D10*E10"])
+        sheet.append([5, "RCC M30 in tank walls and roof slab", "Cum", 20, None, None])
+        sheet.append([6, "Integral crystalline waterproofing to tank surfaces", "Sqm", 80, None, None])
+        sheet.append([7, "Cement plaster finish to plant room", "Sqm", 60, None, None])
+    else:
+        sheet.append([None, "Part A (MEP) External Sewerage System"])
+        sheet.append([1, "Excavating trenches for sewer pipes up to 1.5 m depth"])
+        sheet.append(["a)", "Pipes exceeding 80 mm dia", "Metre", 100, 417.35, "=D6*E6"])
+        sheet.append([2, "Laying and jointing SN8 DWC sewer pipes"])
+        sheet.append(["a)", "200 mm dia", "Metre", 100, None, None])
+        sheet.append(["b)", "250 mm dia", "Metre", "R/O", None, None])
+        sheet.append([3, "Constructing sewer manholes"])
+        sheet.append(["a)", "600 x 600 mm manhole", "Each", 4, None, None])
+        sheet.append([None, "Part B (MEP) External Storm Water Drainage System"])
+        sheet.append([1, "Excavating trenches for storm water pipes"])
+        sheet.append(["a)", "Pipes exceeding 80 mm dia", "Metre", 80, 651.55, "=D14*E14"])
+        sheet.append([2, "Providing and laying NP3 RCC storm water pipes"])
+        sheet.append(["a)", "200 mm dia", "Metre", 80, None, None])
+    stream = io.BytesIO()
+    book.save(stream)
+    return stream.getvalue()
+
+
 def test_multisheet_extraction_keeps_heading_and_missing_price():
     result = build_handoff(workbook_bytes(), "tender.xlsx", "STP")
     rows = result["activities"]
@@ -43,6 +80,139 @@ def test_multisheet_extraction_keeps_heading_and_missing_price():
     assert rows[1]["amount"] is None
     assert rows[0]["activity_class"] == "EXCAVATION"
     assert rows[1]["predecessors"] == ["A001"]
+
+
+def test_cpwd_benchmark_headers_scope_child_ids_and_derive_simple_amount_formula():
+    result = build_handoff(cpwd_benchmark_bytes("STP"), "stp-benchmark.xlsx", "STP")
+    rows = result["activities"]
+    assert result["status"] == "ready"
+    assert len(rows) == 7
+    assert len({row["boq_item_id"] for row in rows}) == 7
+    assert rows[0]["normalized_description"].endswith("All kinds of soil")
+    assert rows[0]["source"]["cells"]["rate"] == "E5"
+    assert rows[0]["rate"] == 286.85
+    assert rows[0]["amount"] == 28685
+    assert rows[1]["activity_class"] == "PCC"
+    assert not any(issue["code"] == "UNCACHED_FORMULA" for issue in result["issues"])
+
+
+def test_rate_only_benchmark_rows_are_retained_as_auditable_exclusions():
+    result = build_handoff(cpwd_benchmark_bytes("MEP"), "mep-benchmark.xlsx", "MEP")
+    excluded = next(row for row in result["activities"] if row["source_values"]["quantity"] == "R/O")
+    assert result["status"] == "ready"
+    assert excluded["quantity"] is None
+    assert excluded["schedulable"] is False
+    assert excluded["exclusion_reason"] == "RATE_ONLY"
+    assert not any(issue["activity_id"] == excluded["activity_id"] for issue in result["issues"])
+
+
+def test_standalone_measured_row_does_not_inherit_previous_parent_scope():
+    book = Workbook()
+    sheet = book.active
+    sheet.append(["Item", "Description", "Unit", "Quantity", "Rate", "Amount"])
+    sheet.append([1, "Extra for excavating trenches beyond 1.5 m depth"])
+    sheet.append(["a)", "Pipes exceeding 80 mm dia", "Metre", 50])
+    sheet.append([None, "Providing PCC 1:3:6 up to plinth level", "Cum", 5])
+    stream = io.BytesIO()
+    book.save(stream)
+    rows = build_handoff(stream.getvalue(), "mep.xlsx", "MEP")["activities"]
+    assert rows[0]["activity_class"] == "TRENCH_EXTRA_DEPTH"
+    assert rows[1]["activity_class"] == "PCC"
+    assert "Extra for excavating" not in rows[1]["normalized_description"]
+
+
+def test_mep_part_headings_scope_repeated_item_numbers_and_tracks():
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               ",Part A (MEP) External Sewarage System,,,,\n"
+               "1,Excavating sewer trench,metre,10,2,20\n"
+               ",Part B (MEP) External Storm Water Drainage System,,,,\n"
+               "1,Excavating storm water trench,metre,20,2,40\n").encode()
+    result = build_handoff(content, "mep.csv", "MEP")
+    assert result["status"] == "ready"
+    assert [row["boq_item_id"] for row in result["activities"]] == ["A-1", "B-1"]
+    assert [row["location"] for row in result["activities"]] == ["SEWER", "STORM"]
+
+
+def test_stp_specialist_descriptions_have_deterministic_classes():
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               "1,Providing and fixing puddle flanged GI pipe piece,no,3,,\n"
+               "2,Two coats tapecrete waterproofing to tank walls,sqm,20,,\n"
+               "3,Cement concrete flooring with hardener topping,sqm,10,,\n"
+               "4,Distempering new work over cement primer,sqm,30,,\n").encode()
+    result = build_handoff(content, "stp.csv", "STP")
+    assert result["status"] == "ready"
+    assert [row["activity_class"] for row in result["activities"]] == [
+        "PLUMBING", "WATERPROOFING", "FINISHES", "FINISHES"]
+
+
+def test_mep_composite_manhole_is_not_misclassified_as_aggregate_bedding():
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               "1,Constructing brick masonry sewer manhole with foundation concrete and graded stone aggregate,each,4,,\n"
+               "2,Extra depth for circular sewer manhole beyond 0.91 m,metre,8,,\n").encode()
+    result = build_handoff(content, "mep.csv", "MEP")
+    assert result["status"] == "ready"
+    assert [row["activity_class"] for row in result["activities"]] == ["MANHOLE", "MANHOLE_EXTRA_DEPTH"]
+    assert result["activities"][1]["predecessors"] == ["A001"]
+
+
+def test_adjacent_nested_stp_headings_classify_measured_leaf_rows():
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               "1,Providing and placing steel reinforcement,,,,\n"
+               ",TMT bars Fe-550D,kg,1000,2,2000\n"
+               "2,Providing ready-mixed cement concrete,,,,\n"
+               "a),Concrete of M30 grade,,,,\n"
+               ",All work including foundations walls and roof slab,cum,20,,\n").encode()
+    result = build_handoff(content, "stp.csv", "STP")
+    assert result["status"] == "ready"
+    assert [row["activity_class"] for row in result["activities"]] == ["REINFORCEMENT", "RCC"]
+    assert "Concrete of M30 grade" in result["activities"][1]["normalized_description"]
+
+
+def test_repeated_child_numbers_under_different_parent_scopes_are_disambiguated():
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               "1,Providing and laying sewer pipes,,,,\n"
+               "1.1,200 mm DWC sewer pipe,metre,10,,\n"
+               "1,Providing cement concrete haunching around pipes,,,,\n"
+               "1.1,200 mm pipe haunching,metre,10,,\n").encode()
+    result = build_handoff(content, "mep.csv", "MEP")
+    assert result["status"] == "ready"
+    assert len({row["boq_item_id"] for row in result["activities"]}) == 2
+    assert not any(issue["code"] == "DUPLICATE_BOQ_ITEM_ID" for issue in result["issues"])
+
+
+def test_mep_pipe_scope_beats_incidental_testing_excavation_and_storm_words():
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               ",Part A External Sewarage System,,,,\n"
+               "1,Providing fixing testing UPVC pipes jointed to trap waste pipe,metre,10,,\n"
+               "C,Internal Drainage Soil Waste and Vent,,,,\n"
+               "1,Providing UPVC soil waste pipe including excavation PCC bed and haunching,metre,20,,\n"
+               ",Part B External Storm Water Drainage System,,,,\n"
+               "2,Providing HDPE pressure pipe for house connection,metre,30,,\n"
+               "3,Providing UPVC domestic  water pipe at wall level,metre,40,,\n").encode()
+    result = build_handoff(content, "mep.csv", "MEP")
+    assert result["status"] == "ready"
+    assert [(row["activity_class"], row["location"]) for row in result["activities"]] == [
+        ("SEWER_PIPE", "SEWER"),
+        ("INTERNAL_DRAINAGE", "INTERNAL"),
+        ("PRESSURE_PIPE", "PRESSURE"),
+        ("PRESSURE_PIPE", "PRESSURE"),
+    ]
+
+
+def test_mep_linear_trench_preparation_precedes_pipe_installation():
+    content = ("Item,Description,Unit,Quantity,Rate,Amount\n"
+               ",Part A External Sewerage System,,,,\n"
+               "1,Excavating trenches for sewer pipes,metre,100,,\n"
+               "2,Extra excavation depth for sewer trench,metre,40,,\n"
+               "3,Providing filling sand in sewer trench,cum,8,,\n"
+               "4,Providing and laying DWC sewer pipe,metre,100,,\n"
+               "5,Providing foot rest in sewer manhole,each,4,,\n").encode()
+    rows = build_handoff(content, "mep.csv", "MEP")["activities"]
+    assert [row["activity_class"] for row in rows] == [
+        "TRENCH_EXCAVATION", "TRENCH_EXTRA_DEPTH", "BEDDING", "SEWER_PIPE", "ACCESSORY"]
+    assert rows[1]["predecessors"] == ["A001"]
+    assert rows[2]["predecessors"] == ["A001"]
+    assert rows[3]["predecessors"] == ["A002", "A003"]
 
 
 def test_comparative_statement_uses_priced_leaf_rows_and_scoped_item_numbers():
@@ -342,13 +512,13 @@ def test_uncached_excel_amount_formula_requires_explicit_review():
     book = Workbook()
     sheet = book.active
     sheet.append(["Item", "Description", "Unit", "Quantity", "Rate", "Amount"])
-    sheet.append([1, "Earth work excavation", "cum", 10, 2, "=D2*E2"])
+    sheet.append([1, "Earth work excavation", "cum", 10, 2, "=D2*E2+1"])
     stream = io.BytesIO()
     book.save(stream)
     content = stream.getvalue()
     initial = build_handoff(content, "formula.xlsx", "STP")
     assert initial["status"] == "needs_review"
-    assert initial["activities"][0]["source_values"]["amount"] == "=D2*E2"
+    assert initial["activities"][0]["source_values"]["amount"] == "=D2*E2+1"
     assert initial["activities"][0]["source"]["cells"]["quantity"] == "D2"
     assert "UNCACHED_FORMULA" in {issue["code"] for issue in initial["issues"]}
     fixed = build_handoff(content, "formula.xlsx", "STP", decisions=[{
