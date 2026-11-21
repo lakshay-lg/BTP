@@ -1,0 +1,33 @@
+Activity_No,WBS_Code,WBS_Division,Activity_Code,Activity_Name,MSP_Duration_Days,Start_Date,Finish_Date,Baseline_Cost_IQD,PERT_Optimistic_To_Days,PERT_MostLikely_Tm_Days,PERT_Pessimistic_Tp_Days,PERT_Expected_Te_Days,PERT_Variance
+1,DIV1,Design and Planning,DIV1.1,"Create a detailed plan considering size, layout, and regulations",6,2022-11-28,2022-12-05,1000000,5,6,7,6.5,0.02777
+2,DIV1,Design and Planning,DIV1.2,Ensure compliance with local building codes,6,2022-11-28,2022-12-05,1800000,5,6,7,6.5,0.02777
+3,DIV2,Site Preparation,DIV2.1,Clear the construction site,3,2022-12-06,2022-12-08,1440000,2,3,4,3.5,0.02777
+4,DIV2,Site Preparation,DIV2.2,Level the ground and address drainage issues,4,2022-12-09,2022-12-14,960000,3,4,5,4.5,0.02777
+5,DIV3,Foundation Construction,DIV3.1,Construct a reinforced concrete foundation,12,2022-12-15,2022-12-30,17500000,11,12,13,12.5,0.02777
+6,DIV3,Foundation Construction,DIV3.2,Ensure stability and proper curing,3,2023-01-02,2023-01-04,250000,2,3,4,3.5,0.02777
+7,DIV4,works under DPC,DIV4.1,Lay bricks form walls base,7,2023-01-05,2023-01-13,2000000,6,7,8,7.5,0.02777
+8,DIV4,works under DPC,DIV4.2,install sewer pipes system,2,2023-01-14,2023-01-16,2000000,1,2,3,2.5,0.02777
+9,DIV4,works under DPC,DIV4.3,Lay subbase under lean Concrete and compacted,6,2023-01-17,2023-01-23,1500000,5,6,7,6.5,0.02777
+10,DIV4,works under DPC,DIV4.4,Lay nilon sheets,1,2023-01-24,2023-01-24,150000,0,1,2,1.5,0.02777
+11,DIV4,works under DPC,DIV4.5,Casting lean Concrete with (BRC),1,2023-01-25,2023-01-25,1700000,0,1,2,1.5,0.02777
+12,DIV4,works under DPC,DIV4.6,Curing of Concrete,3,2023-01-26,2023-01-30,150000,2,3,4,3.5,0.02777
+13,DIV4,works under DPC,DIV4.7,Casting of DPC,1,2023-01-31,2023-01-31,500000,0,1,2,1.5,0.02777
+14,DIV5,Brick works for ground floor level,DIV5.1,Lay Bricks to form walls,15,2023-02-01,2023-02-20,7000000,14,15,16,15.5,0.02777
+15,DIV6,Installation of structural Elements for Ground floor level,DIV6.1,form-work of Columns & beams to support upper floors and roof,10,2023-02-21,2023-03-06,17500000,9,10,11,10.5,0.02777
+16,DIV6,Installation of structural Elements for Ground floor level,DIV6.2,reinforcement work,3,2023-03-07,2023-03-09,250000,2,3,4,3.5,0.02777
+17,DIV7,Concrete Works,DIV7.1,Casting Concrete,1,2023-03-10,2023-03-10,5800000,0,1,2,1.5,0.02777
+18,DIV7,Concrete Works,DIV7.2,Curing of concrete by using appropriate materials for weather protection,3,2023-03-11,2023-03-13,10200000,2,3,4,3.5,0.02777
+19,DIV8,Brick works or 1st floor level,DIV8.1,Lay Bricks to form walls,20,2023-03-14,2023-04-07,8500000,19,20,21,20.5,0.02777
+20,DIV9,installation of structural Elements for 1st floor level,DIV9.1,form-work of Columns & beams to support upper floors and roof,12,2023-04-08,2023-04-24,6300000,11,12,13,12.5,0.02777
+21,DIV9,installation of structural Elements for 1st floor level,DIV9.2,reinforcement work,4,2023-04-25,2023-04-28,10500000,3,4,5,4.5,0.02777
+22,DIV10,Concrete Works,DIV10.1,Casting Concrete,1,2023-05-01,2023-05-01,3400000,0,1,2,1.5,0.02777
+23,DIV10,Concrete Works,DIV10.2,Curing of concrete by using appropriate materials for weather protection,3,2023-05-02,2023-05-04,150000,2,3,4,3.5,0.02777
+24,DIV11,Brick works or 2nd floor level,DIV11.1,Lay bricks to form walls,7,2023-05-08,2023-05-15,3000000,6,7,8,7.5,0.02777
+25,DIV12,installation of structural Elements for 2nd floor level,DIV12.1,form-work of collumas & beams to support upper roof,5,2023-05-16,2023-05-22,2500000,4,5,6,5.5,0.02777
+26,DIV12,installation of structural Elements for 2nd floor level,DIV12.2,reinforcement work,1,2023-05-23,2023-05-23,2800000,0,1,2,1.5,0.02777
+27,DIV13,Concrete works,DIV13.1,Casting Concrete,1,2023-05-24,2023-05-24,1500000,0,1,2,1.5,0.02777
+28,DIV13,Concrete works,DIV13.2,Curing of Concrete by using appropriate materials for weather protection,3,2023-05-25,2023-05-29,150000,2,3,4,3.5,0.02777
+29,DIV14,Interior Work,DIV14.1,"Install doors and windows frames, electrical wire and plumbing",20,2023-06-01,2023-06-28,15000000,19,20,21,20.5,0.02777
+30,DIV14,Interior Work,DIV14.2,"Finishing works to of walls, floors and Ceilings",30,2023-06-29,2023-08-09,10000000,29,30,31,30.5,0.02777
+31,DIV15,Finishing touches,DIV15.1,"Apply paint, tiles, and other decorative elements",19,2023-08-10,2023-09-05,14800000,18,19,20,19.5,0.02777
+32,DIV15,Finishing touches,DIV15.2,Complete landscaping for exterior aesthetics,10,2023-09-06,2023-09-19,9000000,9,10,11,10.5,0.02777

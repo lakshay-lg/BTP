@@ -1,0 +1,416 @@
+Task_ID,Row_Type,WBS_Stage,Task_Name,Duration_Days,Start_Date,Finish_Date,Predecessors,Source_Ref,WBS_Stage_Original,Task_Name_Original
+1,Project Summary,Morada do Bosque Residential Building,Morada do Bosque Residential Building,448.49,2014-06-02,2016-03-03,,Anexo I (p.58) & Quadro 14 (p.47),Residencial Morada do Bosque,Residencial Morada do Bosque
+2,Stage Summary,Preliminary Works,Preliminary Works,16.57,2014-06-02,2014-06-24,,Anexo I (p.58) & Quadro 14 (p.47),Serviços preliminares,Serviços preliminares
+3,Activity,Preliminary Works,Temporary water connection,,,,,Anexo I (p.58),Serviços preliminares,Ligação provisória de água
+4,Activity,Preliminary Works,Temporary power connection,,,,,Anexo I (p.58),Serviços preliminares,Ligação provisória de energia
+5,Activity,Preliminary Works,Manual topsoil stripping and site clearing,,,,4;3,Anexo I (p.58),Serviços preliminares,Raspagem e limpeza manual do terreno
+6,Activity,Preliminary Works,Construction of site shed,,,,4;3,Anexo I (p.58),Serviços preliminares,Construção de abrigo
+7,Activity,Preliminary Works,Site hoarding installation,,,,4;3,Anexo I (p.58),Serviços preliminares,Instalação do tapume
+8,Activity,Preliminary Works,Site setting out,,,,5,Anexo I (p.58),Serviços preliminares,Locação da obra
+9,Stage Summary,Substructure / Foundations,Substructure / Foundations,18.42,2014-06-02,2014-06-26,,Anexo I (p.58) & Quadro 14 (p.47),Infra estrutura,Infra estrutura
+10,Activity,Substructure / Foundations,Mechanized excavation,,,,,Anexo I (p.58),Infra estrutura,Escavação mecanizada
+11,Activity,Substructure / Foundations,Drilling of 32 piles (Continuous flight auger),,,,10,Anexo I (p.58),Infra estrutura,Perfuração de 32 estacas (Hélice contínua)
+12,Activity,Substructure / Foundations,Assembly and installation of pile cap formwork,,,,11,Anexo I (p.58),Infra estrutura,Montagem e instalação das formas dos blocos de coroamento
+13,Activity,Substructure / Foundations,Assembly and installation of pile cap reinforcement,,,,11,Anexo I (p.58),Infra estrutura,Montagem e instalação das armaduras dos blocos de coroamento
+14,Activity,Substructure / Foundations,Placing and vibrating ready-mix concrete for pile,,,,12;13,Anexo I (p.58),Infra estrutura,Lançamento e adensamento de concreto usinado para blocos de
+15,Stage Summary,Superstructure,Superstructure,213.68,2014-07-03,2015-05-06,,Anexo I (p.58) & Quadro 14 (p.47),Supra estrutura,Supra estrutura
+16,Sub-Stage Summary,Superstructure,Ground floor,,,,,Anexo I (p.58),Supra estrutura,Térreo
+17,Activity,Superstructure,"Assembly and installation of formwork for elevator pit, cistern and ground beams",,,,14TI+7 diasd,Anexo I (p.58),Supra estrutura,"Montagem e instalação das formas do poço de elevador, cisterna e vigas baldrame"
+18,Activity,Superstructure,"Assembly and installation of reinforcement for elevator pit, cistern, ground beams and slab",,,,17,Anexo I (p.58),Supra estrutura,"Montagem e instalação das armaduras do poço de elevador, cisterna, vigas baldrame e laje"
+19,Activity,Superstructure,"Placing and vibrating ready-mix concrete for elevator pit, cistern, ground beams and slab",,,,18,Anexo I (p.58),Supra estrutura,"Lançamento e adensamento de concreto usinado para poço de elevador, cisterna, vigas baldrame e laje"
+20,Activity,Superstructure,Assembly and installation of column formwork,,,,19,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas dos pilares
+21,Activity,Superstructure,Assembly and installation of column reinforcement,,,,20,Anexo I (p.58),Supra estrutura,Montagem e instalação das armaduras dos pilares
+22,Sub-Stage Summary,Superstructure,1st floor,,,,,Anexo I (p.58),Supra estrutura,Primeiro pavimento
+23,Activity,Superstructure,Assembly and installation of beam formwork,,,,20,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas das vigas
+24,Activity,Superstructure,Assembly and installation of stair formwork,,,,23,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas da escada
+25,Activity,Superstructure,Assembly and installation of beam and stair reinforcement,,,,23;24,Anexo I (p.58),Supra estrutura,Montagem e instalação das armaduras das vigas e escada
+26,Activity,Superstructure,Installation of precast lattice-joist slab with EPS filler blocks,,,,25,Anexo I (p.58),Supra estrutura,Instalação de laje treliçada pré moldada com EPS
+27,Activity,Superstructure,Placing and vibrating ready-mix concrete for previous floor columns,,,,21,Anexo I (p.58),Supra estrutura,Lançamento e adensamento de concreto usinado para pilares do pavimento anterior
+28,Activity,Superstructure,Placing and vibrating ready-mix concrete for stairs and beams,,,,26,Anexo I (p.58),Supra estrutura,Lançamento e adensamento de concreto usinado para escada e vigas
+29,Activity,Superstructure,Assembly and installation of column formwork,,,,25,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas dos pilares
+30,Activity,Superstructure,Assembly and installation of column reinforcement,,,,29,Anexo I (p.58),Supra estrutura,Montagem e instalação das armaduras dos pilares
+31,Sub-Stage Summary,Superstructure,2nd floor,,,,,Anexo I (p.58),Supra estrutura,Segundo pavimento
+32,Activity,Superstructure,Assembly and installation of beam formwork,,,,29,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas das vigas
+33,Activity,Superstructure,Assembly and installation of stair formwork,,,,32,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas da escada
+34,Activity,Superstructure,Assembly and installation of beam and stair reinforcement,,,,32;33,Anexo I (p.58),Supra estrutura,Montagem e instalação das armaduras das vigas e escada
+35,Activity,Superstructure,Installation of precast lattice-joist slab with EPS filler blocks,,,,34,Anexo I (p.58),Supra estrutura,Instalação de laje treliçada pré moldada com EPS
+36,Activity,Superstructure,Placing and vibrating ready-mix concrete for previous floor columns,,,,30,Anexo I (p.58),Supra estrutura,Lançamento e adensamento de concreto usinado para pilares do pavimento anterior
+37,Activity,Superstructure,Placing and vibrating ready-mix concrete for stairs and beams,,,,35,Anexo I (p.58),Supra estrutura,Lançamento e adensamento de concreto usinado para escada e vigas
+38,Activity,Superstructure,Assembly and installation of column formwork,,,,34,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas dos pilares
+39,Activity,Superstructure,Assembly and installation of column reinforcement,,,,38,Anexo I (p.58),Supra estrutura,Montagem e instalação das armaduras dos pilares
+40,Sub-Stage Summary,Superstructure,3rd floor,,,,,Anexo I (p.58),Supra estrutura,Terceiro pavimento
+41,Activity,Superstructure,Assembly and installation of beam formwork,,,,38,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas das vigas
+42,Activity,Superstructure,Assembly and installation of stair formwork,,,,41,Anexo I (p.58),Supra estrutura,Montagem e instalação das formas da escada
+43,Activity,Superstructure,Assembly and installation of beam and stair reinforcement,,,,41;42,Anexo I (p.58),Supra estrutura,Montagem e instalação das armaduras das vigas e escada
+44,Activity,Superstructure,Installation of precast lattice-joist slab with EPS filler blocks,,,,43,Anexo I (p.58),Supra estrutura,Instalação de laje treliçada pré moldada com EPS
+45,Activity,Superstructure,Placing and vibrating ready-mix concrete for previous floor columns,,,,39,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para pilares do pavimento anterior
+46,Activity,Superstructure,Placing and vibrating ready-mix concrete for stairs and beams,,,,44,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para escada e vigas
+47,Activity,Superstructure,Assembly and installation of column formwork,,,,43,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas dos pilares
+48,Activity,Superstructure,Assembly and installation of column reinforcement,,,,47,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras dos pilares
+49,Sub-Stage Summary,Superstructure,4th floor,,,,,Anexo I (p.59),Supra estrutura,Quarto pavimento
+50,Activity,Superstructure,Assembly and installation of beam formwork,,,,47,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas das vigas
+51,Activity,Superstructure,Assembly and installation of stair formwork,,,,50,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas da escada
+52,Activity,Superstructure,Assembly and installation of beam and stair reinforcement,,,,50;51,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras das vigas e escada
+53,Activity,Superstructure,Installation of precast lattice-joist slab with EPS filler blocks,,,,52,Anexo I (p.59),Supra estrutura,Instalação de laje treliçada pré moldada com EPS
+54,Activity,Superstructure,Placing and vibrating ready-mix concrete for previous floor columns,,,,48,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para pilares do pavimento anterior
+55,Activity,Superstructure,Placing and vibrating ready-mix concrete for stairs and beams,,,,53,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para escada e vigas
+56,Activity,Superstructure,Assembly and installation of column formwork,,,,52,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas dos pilares
+57,Activity,Superstructure,Assembly and installation of column reinforcement,,,,56,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras dos pilares
+58,Sub-Stage Summary,Superstructure,Roof manifold / Roof level,,,,,Anexo I (p.59),Supra estrutura,Barrilete/Cobertura
+59,Activity,Superstructure,Assembly and installation of beam formwork,,,,56,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas das vigas
+60,Activity,Superstructure,Assembly and installation of stair formwork,,,,59,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas da escada
+61,Activity,Superstructure,Assembly and installation of beam and stair reinforcement,,,,59;60,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras das vigas e escada
+62,Activity,Superstructure,Installation of precast lattice-joist slab with EPS filler blocks,,,,61,Anexo I (p.59),Supra estrutura,Instalação de laje treliçada pré moldada com EPS
+63,Activity,Superstructure,Placing and vibrating ready-mix concrete for previous floor columns,,,,57,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para pilares do pavimento anterior
+64,Activity,Superstructure,Placing and vibrating ready-mix concrete for stairs and beams,,,,62,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para escada e vigas
+65,Activity,Superstructure,Assembly and installation of roof manifold room column formwork,,,,61,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas dos pilares do barrilete
+66,Activity,Superstructure,Assembly and installation of roof manifold room column reinforcement,,,,65,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras dos pilares do barrilete
+67,Sub-Stage Summary,Superstructure,Water tank / Reservoir,,,,,Anexo I (p.59),Supra estrutura,Reservatório
+68,Activity,Superstructure,Assembly and installation of beam formwork,,,,65,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas das vigas
+69,Activity,Superstructure,Assembly and installation of beam reinforcement,,,,68,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras das vigas
+70,Activity,Superstructure,Installation of precast lattice-joist slab with EPS filler blocks,,,,69,Anexo I (p.59),Supra estrutura,Instalação de laje treliçada pré moldada com EPS
+71,Activity,Superstructure,Placing and vibrating ready-mix concrete for roof manifold room columns,,,,66,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para pilares do barrilete
+72,Activity,Superstructure,Placing and vibrating ready-mix concrete for beams,,,,70,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para vigas
+73,Activity,Superstructure,Assembly and installation of column formwork,,,,69,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas dos pilares
+74,Activity,Superstructure,Assembly and installation of column reinforcement,,,,73,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras dos pilares
+75,Activity,Superstructure,Assembly and installation of water tank roof beam formwork,,,,73,Anexo I (p.59),Supra estrutura,Montagem e instalação das formas das vigas da cobertura do reservatório
+76,Activity,Superstructure,Assembly and installation of water tank roof beam reinforcement,,,,75,Anexo I (p.59),Supra estrutura,Montagem e instalação das armaduras das vigas da cobertura do reservatório
+77,Activity,Superstructure,Installation of precast lattice-joist slab with EPS filler blocks (water tank roof),,,,76,Anexo I (p.59),Supra estrutura,Instalação de laje treliçada pré moldada com EPS (cobertura do reservatório)
+78,Activity,Superstructure,Placing and vibrating ready-mix concrete for water tank columns,,,,74,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para pilares do reservatório
+79,Activity,Superstructure,Placing and vibrating ready-mix concrete for water tank roof beams,,,,77,Anexo I (p.59),Supra estrutura,Lançamento e adensamento de concreto usinado para as vigas da cobertura do reservatório
+80,Stage Summary,Masonry Walls,Masonry Walls,212.47,2014-08-07,2015-06-08,,Anexo I (p.59) & Quadro 14 (p.47),Alvenaria,Alvenaria
+81,Sub-Stage Summary,Masonry Walls,Ground floor,,,,,Anexo I (p.59),Alvenaria,Térreo
+82,Activity,Masonry Walls,Laying concrete blocks for boundary wall,,,,19TI+28 diasd,Anexo I (p.59),Alvenaria,Assentamento com blocos de concreto para muro divisório
+83,Activity,Masonry Walls,Laying non-load-bearing clay block masonry walls,,,,19,Anexo I (p.59),Alvenaria,Assentamento de alvenaria de vedação com blocos cerâmicos
+84,Sub-Stage Summary,Masonry Walls,1st floor,,,,,Anexo I (p.59),Alvenaria,Primeiro pavimento
+85,Activity,Masonry Walls,Laying non-load-bearing clay block masonry walls,,,,28TI+28 diasd,Anexo I (p.59),Alvenaria,Assentamento de alvenaria de vedação com blocos cerâmicos
+86,Sub-Stage Summary,Masonry Walls,2nd floor,,,,,Anexo I (p.59),Alvenaria,Segundo pavimento
+87,Activity,Masonry Walls,Laying non-load-bearing clay block masonry walls,,,,37TI+28 diasd,Anexo I (p.59),Alvenaria,Assentamento de alvenaria de vedação com blocos cerâmicos
+88,Sub-Stage Summary,Masonry Walls,3rd floor,,,,,Anexo I (p.59),Alvenaria,Terceiro pavimento
+89,Activity,Masonry Walls,Laying non-load-bearing clay block masonry walls,,,,46TI+28 diasd,Anexo I (p.59),Alvenaria,Assentamento de alvenaria de vedação com blocos cerâmicos
+90,Sub-Stage Summary,Masonry Walls,4th floor,,,,,Anexo I (p.60),Alvenaria,Quarto pavimento
+91,Activity,Masonry Walls,Laying non-load-bearing clay block masonry walls,,,,55TI+28 diasd,Anexo I (p.60),Alvenaria,Assentamento de alvenaria de vedação com blocos cerâmicos
+92,Sub-Stage Summary,Masonry Walls,Roof manifold level,,,,,Anexo I (p.60),Alvenaria,Barrilete
+93,Activity,Masonry Walls,Laying non-load-bearing clay block masonry walls,,,,64TI+28 diasd,Anexo I (p.60),Alvenaria,Assentamento de alvenaria de vedação com blocos cerâmicos
+94,Sub-Stage Summary,Masonry Walls,Water tank / Reservoir,,,,,Anexo I (p.60),Alvenaria,Reservatório
+95,Activity,Masonry Walls,Laying non-load-bearing clay block masonry walls,,,,72TI+28 diasd,Anexo I (p.60),Alvenaria,Assentamento de alvenaria de vedação com blocos cerâmicos
+96,Stage Summary,Doors and Windows,Doors and Windows,197.62,2014-08-12,2015-05-21,,Anexo I (p.60) & Quadro 14 (p.47),Esquadrias,Esquadrias
+97,Sub-Stage Summary,Doors and Windows,Ground floor,,,,,Anexo I (p.60),Esquadrias,Térreo
+98,Activity,Doors and Windows,Installation of 2 automatic galvanized steel gates,,,,82,Anexo I (p.60),Esquadrias,Instalação de 2 portões automáticos em aço galvanizado
+99,Activity,Doors and Windows,Installation of metal gate 100x180cm,,,,82,Anexo I (p.60),Esquadrias,Instalação de portão metálico 100x180cm
+100,Activity,Doors and Windows,"Installation of external pivoting tempered glass door 90x210cm, t=10mm",,,,83,Anexo I (p.60),Esquadrias,"Instalação de porta externa pivotante de vidro temperado 90x210cm, e=10mm"
+101,Activity,Doors and Windows,Installation of 2 double aluminium doors (Gas and refuse rooms),,,,83,Anexo I (p.60),Esquadrias,Instalação de 2 portas duplas de alumínio (Gás e lixo)
+102,Activity,Doors and Windows,Installation of 2 aluminium doors (Shaft and pump room),,,,83,Anexo I (p.60),Esquadrias,Instalação de 2 portas de alumínio (Shaft e casa de bombas)
+103,Activity,Doors and Windows,Installation of 2 pivoting awning aluminium windows,,,,83,Anexo I (p.60),Esquadrias,Instalação de 2 janelas de alumínio max-ar pivotantes
+104,Sub-Stage Summary,Doors and Windows,1st floor,,,,,Anexo I (p.60),Esquadrias,Primeiro pavimento
+105,Activity,Doors and Windows,Installation of 4 solid-timber pivoting doors 80x210cm (apartment entrances),,,,85,Anexo I (p.60),Esquadrias,Instalação de 4 portas pivotante de madeira maciça 80x210cm (entrada aptos)
+106,Activity,Doors and Windows,Installation of 8 semi-hollow timber pivoting doors 80x210cm (bedrooms),,,,85,Anexo I (p.60),Esquadrias,Instalação de 8 portas pivotante de madeira semi oca 80x210cm (quartos)
+107,Activity,Doors and Windows,Installation of 8 semi-hollow timber pivoting doors 70x210cm,,,,85,Anexo I (p.60),Esquadrias,Instalação de 8 porta pivotante de madeira semi oca 70x210cm
+108,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 160x110cm (bedrooms),,,,85,Anexo I (p.60),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 160x110cm (dormitórios)
+109,Activity,Doors and Windows,Installation of 8 pivoting awning aluminium windows 80x50cm (bathrooms),,,,85,Anexo I (p.60),Esquadrias,Instalação de 8 janelas de alumínio max-ar pivotantes 80x50cm (banheiros)
+110,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 120x110cm,,,,85,Anexo I (p.60),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 120x110cm
+111,Activity,Doors and Windows,Installation of 4 pivoting aluminium balcony French doors 180x210cm (living room balcony),,,,85,Anexo I (p.60),Esquadrias,Instalação de 4 portas-janelas pivotante de alumínio 180x210cm (sacada sala)
+112,Activity,Doors and Windows,Installation of 4 pivoting aluminium balcony French doors 160x210cm (bedroom balcony),,,,85,Anexo I (p.60),Esquadrias,Instalação de 4 portas-janelas pivotante de alumínio 160x210cm (sacada quarto)
+113,Activity,Doors and Windows,Installation of 1 hinged aluminium door 50x180cm (shaft),,,,85,Anexo I (p.60),Esquadrias,Instalação de 1 porta de giro em alumínio 50x180cm (shaft)
+114,Sub-Stage Summary,Doors and Windows,2nd floor,,,,,Anexo I (p.60),Esquadrias,Segundo pavimento
+115,Activity,Doors and Windows,Installation of 4 solid-timber pivoting doors 80x210cm (apartment entrances),,,,87,Anexo I (p.60),Esquadrias,Instalação de 4 portas pivotante de madeira maciça 80x210cm (entrada aptos)
+116,Activity,Doors and Windows,Installation of 8 semi-hollow timber pivoting doors 80x210cm (bedrooms),,,,87,Anexo I (p.60),Esquadrias,Instalação de 8 portas pivotante de madeira semi oca 80x210cm (quartos)
+117,Activity,Doors and Windows,Installation of 8 semi-hollow timber pivoting doors 70x210cm,,,,87,Anexo I (p.60),Esquadrias,Instalação de 8 porta pivotante de madeira semi oca 70x210cm
+118,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 160x110cm (bedrooms),,,,87,Anexo I (p.60),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 160x110cm (dormitórios)
+119,Activity,Doors and Windows,Installation of 8 pivoting awning aluminium windows 80x50cm (bathrooms),,,,87,Anexo I (p.60),Esquadrias,Instalação de 8 janelas de alumínio max-ar pivotantes 80x50cm (banheiros)
+120,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 120x110cm,,,,87,Anexo I (p.60),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 120x110cm
+121,Activity,Doors and Windows,Installation of 4 pivoting aluminium balcony French doors 180x210cm (living room balcony),,,,87,Anexo I (p.60),Esquadrias,Instalação de 4 portas-janelas pivotante de alumínio 180x210cm (sacada sala)
+122,Activity,Doors and Windows,Installation of 4 pivoting aluminium balcony French doors 160x210cm (bedroom balcony),,,,87,Anexo I (p.60),Esquadrias,Instalação de 4 portas-janelas pivotante de alumínio 160x210cm (sacada quarto)
+123,Activity,Doors and Windows,Installation of 1 hinged aluminium door 50x180cm (shaft),,,,85,Anexo I (p.60),Esquadrias,Instalação de 1 porta de giro em alumínio 50x180cm (shaft)
+124,Sub-Stage Summary,Doors and Windows,3rd floor,,,,,Anexo I (p.60),Esquadrias,Terceiro pavimento
+125,Activity,Doors and Windows,Installation of 4 solid-timber pivoting doors 80x210cm (apartment entrances),,,,89,Anexo I (p.60),Esquadrias,Instalação de 4 portas pivotante de madeira maciça 80x210cm (entrada aptos)
+126,Activity,Doors and Windows,Installation of 8 semi-hollow timber pivoting doors 80x210cm (bedrooms),,,,89,Anexo I (p.60),Esquadrias,Instalação de 8 portas pivotante de madeira semi oca 80x210cm (quartos)
+127,Activity,Doors and Windows,Installation of 8 semi-hollow timber pivoting doors 70x210cm,,,,89,Anexo I (p.60),Esquadrias,Instalação de 8 porta pivotante de madeira semi oca 70x210cm
+128,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 160x110cm (bedrooms),,,,89,Anexo I (p.60),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 160x110cm (dormitórios)
+129,Activity,Doors and Windows,Installation of 8 pivoting awning aluminium windows 80x50cm (bathrooms),,,,89,Anexo I (p.61),Esquadrias,Instalação de 8 janelas de alumínio max-ar pivotantes 80x50cm (banheiros)
+130,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 120x110cm,,,,89,Anexo I (p.61),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 120x110cm
+131,Activity,Doors and Windows,Installation of 4 pivoting aluminium balcony French doors 180x210cm (living room balcony),,,,89,Anexo I (p.61),Esquadrias,Instalação de 4 portas-janelas pivotante de alumínio 180x210cm (sacada sala)
+132,Activity,Doors and Windows,Installation of 4 pivoting aluminium balcony French doors 160x210cm (bedroom balcony),,,,89,Anexo I (p.61),Esquadrias,Instalação de 4 portas-janelas pivotante de alumínio 160x210cm (sacada quarto)
+133,Activity,Doors and Windows,Installation of 1 hinged aluminium door 50x180cm (shaft),,,,89,Anexo I (p.61),Esquadrias,Instalação de 1 porta de giro em alumínio 50x180cm (shaft)
+134,Sub-Stage Summary,Doors and Windows,4th floor,,,,,Anexo I (p.61),Esquadrias,Quarto pavimento
+135,Activity,Doors and Windows,Installation of 3 solid-timber pivoting doors 80x210cm (apartment entrances),,,,91,Anexo I (p.61),Esquadrias,Instalação de 3 portas pivotante de madeira maciça 80x210cm (entrada aptos)
+136,Activity,Doors and Windows,Installation of 7 semi-hollow timber pivoting doors 80x210cm (bedrooms),,,,91,Anexo I (p.61),Esquadrias,Instalação de 7 portas pivotante de madeira semi oca 80x210cm (quartos)
+137,Activity,Doors and Windows,Installation of 7 semi-hollow timber pivoting doors 70x210cm (bathrooms),,,,91,Anexo I (p.61),Esquadrias,Instalação de 7 portas pivotante de madeira semi oca 70x210cm (banheiros)
+138,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 160x110cm (bedrooms),,,,91,Anexo I (p.61),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 160x110cm (dormitórios)
+139,Activity,Doors and Windows,Installation of 7 pivoting awning aluminium windows 80x50cm (bathrooms),,,,91,Anexo I (p.61),Esquadrias,Instalação de 7 janelas de alumínio max-ar pivotantes 80x50cm (banheiros)
+140,Activity,Doors and Windows,Installation of 4 double-sash sliding aluminium windows 120x110cm,,,,91,Anexo I (p.61),Esquadrias,Instalação de 4 janelas de correr 2 folhas em alumínio 120x110cm
+141,Activity,Doors and Windows,Installation of 3 pivoting aluminium balcony French doors 180x210cm (living room balcony),,,,91,Anexo I (p.61),Esquadrias,Instalação de 3 portas-janelas pivotante de alumínio 180x210cm (sacada sala)
+142,Activity,Doors and Windows,Installation of 4 pivoting aluminium balcony French doors 160x210cm (bedroom balcony),,,,91,Anexo I (p.61),Esquadrias,Instalação de 4 portas-janelas pivotante de alumínio 160x210cm (sacada quarto)
+143,Activity,Doors and Windows,Installation of 1 hinged aluminium door 50x180cm (shaft),,,,91,Anexo I (p.61),Esquadrias,Instalação de 1 porta de giro em alumínio 50x180cm (shaft)
+144,Stage Summary,Roofing,Roofing,9.91,2015-06-03,2015-06-17,,Anexo I (p.61) & Quadro 14 (p.47),Cobertura,Cobertura
+145,Activity,Roofing,"Fabrication of timber roof framing for fibre-cement sheets, anchored to slab",,,,79TI+28 diasd,Anexo I (p.61),Cobertura,"Confecção da estrutura de madeira para telhas de fibrocimento, ancorada na laje"
+146,Activity,Roofing,Laying mono-pitch fibre-cement roof sheets,,,,145,Anexo I (p.61),Cobertura,Colocação de telhas de fibrocimento em uma água
+147,Activity,Roofing,Installation of fibre-cement flashing,,,,146II,Anexo I (p.61),Cobertura,Instalação de rufo de fibrocimento
+148,Stage Summary,Waterproofing,Waterproofing,143.91,2014-11-20,2015-06-15,,Anexo I (p.61) & Quadro 14 (p.47),Impermeabilizações,Impermeabilizações
+149,Sub-Stage Summary,Waterproofing,1st floor,,,,,Anexo I (p.61),Impermeabilizações,Primeiro pavimento
+150,Activity,Waterproofing,Waterproofing with polyethylene-film-reinforced asphaltic membrane (bathrooms and balconies),,,,26TI+28 diasd,Anexo I (p.61),Impermeabilizações,Impermeabilização com manta asfáltica com armadura de filme de polietileno (banheiros e sacadas)
+151,Sub-Stage Summary,Waterproofing,2nd floor,,,,,Anexo I (p.61),Impermeabilizações,Segundo pavimento
+152,Activity,Waterproofing,Waterproofing with polyethylene-film-reinforced asphaltic membrane (bathrooms and balconies),,,,35TI+28 diasd,Anexo I (p.61),Impermeabilizações,Impermeabilização com manta asfáltica com armadura de filme de polietileno (banheiros e sacadas)
+153,Sub-Stage Summary,Waterproofing,3rd floor,,,,,Anexo I (p.61),Impermeabilizações,Terceiro pavimento
+154,Activity,Waterproofing,Waterproofing with polyethylene-film-reinforced asphaltic membrane (bathrooms and balconies),,,,44TI+28 diasd,Anexo I (p.61),Impermeabilizações,Impermeabilização com manta asfáltica com armadura de filme de polietileno (banheiros e sacadas)
+155,Sub-Stage Summary,Waterproofing,4th floor,,,,,Anexo I (p.61),Impermeabilizações,Quarto pavimento
+156,Activity,Waterproofing,Waterproofing with polyethylene-film-reinforced asphaltic membrane (bathrooms and balconies),,,,53TI+28 diasd,Anexo I (p.61),Impermeabilizações,Impermeabilização com manta asfáltica com armadura de filme de polietileno (banheiros e sacadas)
+157,Sub-Stage Summary,Waterproofing,Roofing,,,,,Anexo I (p.61),Impermeabilizações,Cobertura
+158,Activity,Waterproofing,Waterproofing with polyethylene-film-reinforced asphaltic membrane (roof),,,,77TI+28 diasd,Anexo I (p.61),Impermeabilizações,Impermeabilização com manta asfáltica com armadura de filme de polietileno (cobertura)
+159,Stage Summary,Ceilings,Ceilings,244.5,2014-06-02,2015-05-18,,Anexo I (p.61) & Quadro 14 (p.47),Forros,Forros
+160,Sub-Stage Summary,Ceilings,Ground floor,,,,,Anexo I (p.61),Forros,Térreo
+161,Activity,Ceilings,"Ceiling spatterdash key coat with sand-cement mortar, t=5mm",,,,26,Anexo I (p.61),Forros,"Chapisco para teto com argamassa de cimento e areia, e=5mm"
+162,Activity,Ceilings,"Floated ceiling base coat plaster with cement, hydrated lime and screened sand, t=20mm",,,,161,Anexo I (p.61),Forros,"Emboço desempenado para teto com cimento, cal hidratada e areia peneirada, e=20mm"
+163,Activity,Ceilings,"Ceiling finish coat plaster with hydrated lime and screened sand, t=5mm",,,,162,Anexo I (p.61),Forros,Reboco em teto com cal hidratada e areia peneirada e=5mm
+164,Sub-Stage Summary,Ceilings,1st floor,,,,,Anexo I (p.61),Forros,Primeiro pavimento
+165,Activity,Ceilings,"Ceiling spatterdash key coat with sand-cement mortar, t=5mm",,,,35,Anexo I (p.62),Forros,"Chapisco para teto com argamassa de cimento e areia, e=5mm"
+166,Activity,Ceilings,"Floated ceiling base coat plaster with cement, hydrated lime and screened sand, t=20mm",,,,165,Anexo I (p.62),Forros,"Emboço desempenado para teto com cimento, cal hidratada e areia peneirada, e=20mm"
+167,Activity,Ceilings,"Ceiling finish coat plaster with hydrated lime and screened sand, t=5mm",,,,166,Anexo I (p.62),Forros,Reboco em teto com cal hidratada e areia peneirada e=5mm
+168,Activity,Ceilings,White gypsum plasterboard screwed to metal framing (bathrooms and balconies),,,,35,Anexo I (p.62),Forros,Gesso acartonado branco aparafusados em perfis metálicos (banheiros e sacadas)
+169,Sub-Stage Summary,Ceilings,2nd floor,,,,,Anexo I (p.62),Forros,Segundo pavimento
+170,Activity,Ceilings,"Ceiling spatterdash key coat with sand-cement mortar, t=5mm",,,,44,Anexo I (p.62),Forros,"Chapisco para teto com argamassa de cimento e areia, e=5mm"
+171,Activity,Ceilings,"Floated ceiling base coat plaster with cement, hydrated lime and screened sand, t=20mm",,,,170,Anexo I (p.62),Forros,"Emboço desempenado para teto com cimento, cal hidratada e areia peneirada, e=20mm"
+172,Activity,Ceilings,"Ceiling finish coat plaster with hydrated lime and screened sand, t=5mm",,,,171,Anexo I (p.62),Forros,Reboco em teto com cal hidratada e areia peneirada e=5mm
+173,Activity,Ceilings,White gypsum plasterboard screwed to metal framing (bathrooms and balconies),,,,44,Anexo I (p.62),Forros,Gesso acartonado branco aparafusados em perfis metálicos (banheiros e sacadas)
+174,Sub-Stage Summary,Ceilings,3rd floor,,,,,Anexo I (p.62),Forros,Terceiro pavimento
+175,Activity,Ceilings,"Ceiling spatterdash key coat with sand-cement mortar, t=5mm",,,,53,Anexo I (p.62),Forros,"Chapisco para teto com argamassa de cimento e areia, e=5mm"
+176,Activity,Ceilings,"Floated ceiling base coat plaster with cement, hydrated lime and screened sand, t=20mm",,,,175,Anexo I (p.62),Forros,"Emboço desempenado para teto com cimento, cal hidratada e areia peneirada, e=20mm"
+177,Activity,Ceilings,"Ceiling finish coat plaster with hydrated lime and screened sand, t=5mm",,,,176,Anexo I (p.62),Forros,Reboco em teto com cal hidratada e areia peneirada e=5mm
+178,Activity,Ceilings,White gypsum plasterboard screwed to metal framing (bathrooms and balconies),,,,53,Anexo I (p.62),Forros,Gesso acartonado branco aparafusados em perfis metálicos (banheiros e sacadas)
+179,Sub-Stage Summary,Ceilings,4th floor,,,,,Anexo I (p.62),Forros,Quarto pavimento
+180,Activity,Ceilings,"Ceiling spatterdash key coat with sand-cement mortar, t=5mm",,,,62,Anexo I (p.62),Forros,"Chapisco para teto com argamassa de cimento e areia, e=5mm"
+181,Activity,Ceilings,"Floated ceiling base coat plaster with cement, hydrated lime and screened sand, t=20mm",,,,180,Anexo I (p.62),Forros,"Emboço desempenado para teto com cimento, cal hidratada e areia peneirada, e=20mm"
+182,Activity,Ceilings,"Ceiling finish coat plaster with hydrated lime and screened sand, t=5mm",,,,181,Anexo I (p.62),Forros,Reboco em teto com cal hidratada e areia peneirada e=5mm
+183,Activity,Ceilings,White gypsum plasterboard screwed to metal framing (bathrooms and balconies),,,,,Anexo I (p.62),Forros,Gesso acartonado branco aparafusados em perfis metálicos (banheiros e sacadas)
+184,Stage Summary,Internal Wall Finishes,Internal Wall Finishes,234.98,2014-09-25,2015-08-27,,Anexo I (p.62) & Quadro 14 (p.47),Revestimento de paredes internas,Revestimento de paredes internas
+185,Sub-Stage Summary,Internal Wall Finishes,Ground floor,,,,,Anexo I (p.62),Revestimento de paredes internas,Térreo
+186,Activity,Internal Wall Finishes,"Internal wall spatterdash key coat with sand-cement mortar, t=5mm",,,,82,Anexo I (p.62),Revestimento de paredes internas,"Chapisco para parede interna com argamassa de cimento e areia, e=5mm"
+187,Activity,Internal Wall Finishes,"Internal wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,186,Anexo I (p.62),Revestimento de paredes internas,"Emboço para parede interna com cimento, cal hidratada e areia, e=20mm"
+188,Activity,Internal Wall Finishes,"Internal wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,187,Anexo I (p.62),Revestimento de paredes internas,Reboco para parede interna com cal hidratada e areia peneirada e=5mm
+189,Sub-Stage Summary,Internal Wall Finishes,1st floor,,,,,Anexo I (p.62),Revestimento de paredes internas,Primeiro pavimento
+190,Activity,Internal Wall Finishes,"Internal wall spatterdash key coat with sand-cement mortar, t=5mm",,,,85,Anexo I (p.62),Revestimento de paredes internas,"Chapisco para parede interna com argamassa de cimento e areia, e=5mm"
+191,Activity,Internal Wall Finishes,"Internal wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,190,Anexo I (p.62),Revestimento de paredes internas,"Emboço para parede interna com cimento, cal hidratada e areia, e=20mm"
+192,Activity,Internal Wall Finishes,"Internal wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,191,Anexo I (p.62),Revestimento de paredes internas,Reboco para parede interna com cal hidratada e areia peneirada e=5mm
+193,Activity,Internal Wall Finishes,"Wall ceramic tile installation with cement, hydrated lime and screened sand mortar (kitchens, utility areas and bathrooms)",,,,192,Anexo I (p.62),Revestimento de paredes internas,"Colocação de azulejo com argamassa de cimento, cal hidratada e areia peneirada (cozinhas, áreas de serviço e banheiros)"
+194,Activity,Internal Wall Finishes,Grouting with white cement (kitchens and utility areas),,,,193,Anexo I (p.62),Revestimento de paredes internas,Rejuntamento com cimento branco (cozinhas e áreas de serviço)
+195,Sub-Stage Summary,Internal Wall Finishes,2nd floor,,,,,Anexo I (p.62),Revestimento de paredes internas,Segundo pavimento
+196,Activity,Internal Wall Finishes,"Internal wall spatterdash key coat with sand-cement mortar, t=5mm",,,,87,Anexo I (p.62),Revestimento de paredes internas,"Chapisco para parede interna com argamassa de cimento e areia, e=5mm"
+197,Activity,Internal Wall Finishes,"Internal wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,196,Anexo I (p.62),Revestimento de paredes internas,"Emboço para parede interna com cimento, cal hidratada e areia, e=20mm"
+198,Activity,Internal Wall Finishes,"Internal wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,197,Anexo I (p.62),Revestimento de paredes internas,Reboco para parede interna com cal hidratada e areia peneirada e=5mm
+199,Activity,Internal Wall Finishes,"Wall ceramic tile installation with cement, hydrated lime and screened sand mortar (kitchens, utility areas and bathrooms)",,,,198,Anexo I (p.62),Revestimento de paredes internas,"Colocação de azulejo com argamassa de cimento, cal hidratada e areia peneirada (cozinhas, áreas de serviço e banheiros)"
+200,Activity,Internal Wall Finishes,Grouting with white cement (kitchens and utility areas),,,,199,Anexo I (p.62),Revestimento de paredes internas,Rejuntamento com cimento branco (cozinhas e áreas de serviço)
+201,Sub-Stage Summary,Internal Wall Finishes,3rd floor,,,,,Anexo I (p.62),Revestimento de paredes internas,Terceiro pavimento
+202,Activity,Internal Wall Finishes,"Internal wall spatterdash key coat with sand-cement mortar, t=5mm",,,,89,Anexo I (p.62),Revestimento de paredes internas,"Chapisco para parede interna com argamassa de cimento e areia, e=5mm"
+203,Activity,Internal Wall Finishes,"Internal wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,202,Anexo I (p.62),Revestimento de paredes internas,"Emboço para parede interna com cimento, cal hidratada e areia, e=20mm"
+204,Activity,Internal Wall Finishes,"Internal wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,203,Anexo I (p.62),Revestimento de paredes internas,Reboco para parede interna com cal hidratada e areia peneirada e=5mm
+205,Activity,Internal Wall Finishes,"Wall ceramic tile installation with cement, hydrated lime and screened sand mortar (kitchens, utility areas and bathrooms)",,,,204,Anexo I (p.62),Revestimento de paredes internas,"Colocação de azulejo com argamassa de cimento, cal hidratada e areia peneirada (cozinhas, áreas de serviço e banheiros)"
+206,Activity,Internal Wall Finishes,Grouting with white cement (kitchens and utility areas),,,,205,Anexo I (p.63),Revestimento de paredes internas,Rejuntamento com cimento branco (cozinhas e áreas de serviço)
+207,Sub-Stage Summary,Internal Wall Finishes,4th floor,,,,,Anexo I (p.63),Revestimento de paredes internas,Quarto pavimento
+208,Activity,Internal Wall Finishes,"Internal wall spatterdash key coat with sand-cement mortar, t=5mm",,,,91,Anexo I (p.63),Revestimento de paredes internas,"Chapisco para parede interna com argamassa de cimento e areia, e=5mm"
+209,Activity,Internal Wall Finishes,"Internal wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,208,Anexo I (p.63),Revestimento de paredes internas,"Emboço para parede interna com cimento, cal hidratada e areia, e=20mm"
+210,Activity,Internal Wall Finishes,"Internal wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,209,Anexo I (p.63),Revestimento de paredes internas,Reboco para parede interna com cal hidratada e areia peneirada e=5mm
+211,Activity,Internal Wall Finishes,"Wall ceramic tile installation with cement, hydrated lime and screened sand mortar (kitchens, utility areas and bathrooms)",,,,210,Anexo I (p.63),Revestimento de paredes internas,"Colocação de azulejo com argamassa de cimento, cal hidratada e areia peneirada (cozinhas, áreas de serviço e banheiros)"
+212,Activity,Internal Wall Finishes,Grouting with white cement (kitchens and utility areas),,,,211,Anexo I (p.63),Revestimento de paredes internas,Rejuntamento com cimento branco (cozinhas e áreas de serviço)
+213,Sub-Stage Summary,Internal Wall Finishes,Roof manifold level,,,,,Anexo I (p.63),Revestimento de paredes internas,Barrilete
+214,Activity,Internal Wall Finishes,"Internal wall spatterdash key coat with sand-cement mortar, t=5mm",,,,93,Anexo I (p.63),Revestimento de paredes internas,"Chapisco para parede interna com argamassa de cimento e areia, e=5mm"
+215,Activity,Internal Wall Finishes,"Internal wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,214,Anexo I (p.63),Revestimento de paredes internas,"Emboço para parede interna com cimento, cal hidratada e areia, e=20mm"
+216,Activity,Internal Wall Finishes,"Internal wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,215,Anexo I (p.63),Revestimento de paredes internas,Reboco para parede interna com cal hidratada e areia peneirada e=5mm
+217,Sub-Stage Summary,Internal Wall Finishes,Water tank / Reservoir,,,,,Anexo I (p.63),Revestimento de paredes internas,Reservatório
+218,Activity,Internal Wall Finishes,"Internal wall spatterdash key coat with sand-cement mortar, t=5mm",,,,95,Anexo I (p.63),Revestimento de paredes internas,"Chapisco para parede interna com argamassa de cimento e areia, e=5mm"
+219,Activity,Internal Wall Finishes,"Internal wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,218,Anexo I (p.63),Revestimento de paredes internas,"Emboço para parede interna com cimento, cal hidratada e areia, e=20mm"
+220,Activity,Internal Wall Finishes,"Internal wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,219,Anexo I (p.63),Revestimento de paredes internas,Reboco para parede interna com cal hidratada e areia peneirada e=5mm
+221,Stage Summary,External Wall Finishes,External Wall Finishes,141.09,2015-06-03,2015-12-22,,Anexo I (p.63) & Quadro 14 (p.47),Revestimento de paredes externas,Revestimento de paredes externas
+222,Activity,External Wall Finishes,"External wall spatterdash key coat with sand-cement mortar, t=5mm",,,,95,Anexo I (p.63),Revestimento de paredes externas,"Chapisco para parede externa com argamassa de cimento e areia, e=5mm"
+223,Activity,External Wall Finishes,"External wall base coat plaster with cement, hydrated lime and sand, t=20mm",,,,222,Anexo I (p.63),Revestimento de paredes externas,"Emboço para parede externa com cimento, cal hidratada e areia, e=20mm"
+224,Activity,External Wall Finishes,"External wall finish coat plaster with hydrated lime and screened sand, t=5mm",,,,223,Anexo I (p.63),Revestimento de paredes externas,Reboco para parede externa com cal hidratada e areia peneirada e=5mm
+225,Stage Summary,Flooring,Flooring,234.88,2014-09-04,2015-08-06,,Anexo I (p.63) & Quadro 14 (p.47),Pisos,Pisos
+226,Sub-Stage Summary,Flooring,Ground floor,,,,,Anexo I (p.63),Pisos,Térreo
+227,Activity,Flooring,"Concrete subfloor screed casting, t=5cm",,,,19TI+28 diasd,Anexo I (p.63),Pisos,"Execução de contrapiso de concreto, e=5cm"
+228,Activity,Flooring,Base screed levelling with sand and crushed-stone mortar,,,,227TI+7 diasd,Anexo I (p.63),Pisos,Regularização da base com argamassa de areia e brita
+229,Activity,Flooring,"Laying glazed ceramic floor tiles 60x60cm with cement, hydrated lime and sand mortar",,,,228,Anexo I (p.63),Pisos,"Assentamento de piso cerâmico esmaltado 60x60cm com argamassa de cimento, cal hidratada e areia"
+230,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm",,,,229TI+2 diasd,Anexo I (p.63),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm"
+231,Sub-Stage Summary,Flooring,1st floor,,,,,Anexo I (p.63),Pisos,Primeiro pavimento
+232,Activity,Flooring,"Concrete subfloor screed casting, t=5cm",,,,28TI+28 diasd,Anexo I (p.63),Pisos,"Execução de contrapiso de concreto, e=5cm"
+233,Activity,Flooring,Base screed levelling with sand and crushed-stone mortar,,,,232TI+7 diasd,Anexo I (p.63),Pisos,Regularização da base com argamassa de areia e brita
+234,Activity,Flooring,"Laying glazed ceramic floor tiles 60x60cm with cement, hydrated lime and sand mortar",,,,233,Anexo I (p.63),Pisos,"Assentamento de piso cerâmico esmaltado 60x60cm com argamassa de cimento, cal hidratada e areia"
+235,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm",,,,234TI+2 diasd,Anexo I (p.63),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm"
+236,Activity,Flooring,"Laying glazed ceramic floor tiles 30x30cm with cement, hydrated lime and sand mortar (bathrooms)",,,,233,Anexo I (p.63),Pisos,"Assentamento de piso cerâmico esmaltado 30x30cm com argamassa de cimento, cal hidratada e areia (banheiros)"
+237,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm (bathrooms)",,,,236TI+2 diasd,Anexo I (p.63),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm (banheiros)"
+238,Activity,Flooring,"Fixing ceramic floor skirting with cement, hydrated lime and sand mortar, h=8cm",,,,236,Anexo I (p.63),Pisos,"Assentamento de rodapé cerâmico com argamassa de cimento, cal hidratada e areia, h=8cm"
+239,Activity,Flooring,"Fixing granite window sill with cement, hydrated lime and sand mortar",,,,85,Anexo I (p.63),Pisos,"Assentamento de peitoril de granito com argamassa de cimento, cal hidratada e areia"
+240,Activity,Flooring,"Fixing granite threshold sill with cement, hydrated lime and sand mortar",,,,233,Anexo I (p.63),Pisos,"Assentamento de soleira de granito com argamassa de cimento, cal hidratada e areia"
+241,Sub-Stage Summary,Flooring,2nd floor,,,,,Anexo I (p.63),Pisos,Segundo pavimento
+242,Activity,Flooring,"Concrete subfloor screed casting, t=5cm",,,,37TI+28 diasd,Anexo I (p.63),Pisos,"Execução de contrapiso de concreto, e=5cm"
+243,Activity,Flooring,Base screed levelling with sand and crushed-stone mortar,,,,242TI+7 diasd,Anexo I (p.63),Pisos,Regularização da base com argamassa de areia e brita
+244,Activity,Flooring,"Laying glazed ceramic floor tiles 60x60cm with cement, hydrated lime and sand mortar",,,,243,Anexo I (p.63),Pisos,"Assentamento de piso cerâmico esmaltado 60x60cm com argamassa de cimento, cal hidratada e areia"
+245,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm",,,,244,Anexo I (p.63),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm"
+246,Activity,Flooring,"Laying glazed ceramic floor tiles 30x30cm with cement, hydrated lime and sand mortar (bathrooms)",,,,243,Anexo I (p.63),Pisos,"Assentamento de piso cerâmico esmaltado 30x30cm com argamassa de cimento, cal hidratada e areia (banheiros)"
+247,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm (bathrooms)",,,,246,Anexo I (p.64),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm (banheiros)"
+248,Activity,Flooring,"Fixing ceramic floor skirting with cement, hydrated lime and sand mortar, h=8cm",,,,246,Anexo I (p.64),Pisos,"Assentamento de rodapé cerâmico com argamassa de cimento, cal hidratada e areia, h=8cm"
+249,Activity,Flooring,"Fixing granite window sill with cement, hydrated lime and sand mortar",,,,87,Anexo I (p.64),Pisos,"Assentamento de peitoril de granito com argamassa de cimento, cal hidratada e areia"
+250,Activity,Flooring,"Fixing granite threshold sill with cement, hydrated lime and sand mortar",,,,243,Anexo I (p.64),Pisos,"Assentamento de soleira de granito com argamassa de cimento, cal hidratada e areia"
+251,Sub-Stage Summary,Flooring,3rd floor,,,,,Anexo I (p.64),Pisos,Terceiro pavimento
+252,Activity,Flooring,"Concrete subfloor screed casting, t=5cm",,,,46TI+28 diasd,Anexo I (p.64),Pisos,"Execução de contrapiso de concreto, e=5cm"
+253,Activity,Flooring,Base screed levelling with sand and crushed-stone mortar,,,,252TI+7 diasd,Anexo I (p.64),Pisos,Regularização da base com argamassa de areia e brita
+254,Activity,Flooring,"Laying glazed ceramic floor tiles 60x60cm with cement, hydrated lime and sand mortar",,,,253,Anexo I (p.64),Pisos,"Assentamento de piso cerâmico esmaltado 60x60cm com argamassa de cimento, cal hidratada e areia"
+255,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm",,,,254,Anexo I (p.64),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm"
+256,Activity,Flooring,"Laying glazed ceramic floor tiles 30x30cm with cement, hydrated lime and sand mortar (bathrooms)",,,,253,Anexo I (p.64),Pisos,"Assentamento de piso cerâmico esmaltado 30x30cm com argamassa de cimento, cal hidratada e areia (banheiros)"
+257,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm (bathrooms)",,,,256,Anexo I (p.64),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm (banheiros)"
+258,Activity,Flooring,"Fixing ceramic floor skirting with cement, hydrated lime and sand mortar, h=8cm",,,,256,Anexo I (p.64),Pisos,"Assentamento de rodapé cerâmico com argamassa de cimento, cal hidratada e areia, h=8cm"
+259,Activity,Flooring,"Fixing granite window sill with cement, hydrated lime and sand mortar",,,,89,Anexo I (p.64),Pisos,"Assentamento de peitoril de granito com argamassa de cimento, cal hidratada e areia"
+260,Activity,Flooring,"Fixing granite threshold sill with cement, hydrated lime and sand mortar",,,,253,Anexo I (p.64),Pisos,"Assentamento de soleira de granito com argamassa de cimento, cal hidratada e areia"
+261,Sub-Stage Summary,Flooring,4th floor,,,,,Anexo I (p.64),Pisos,Quarto pavimento
+262,Activity,Flooring,"Concrete subfloor screed casting, t=5cm",,,,55TI+28 diasd,Anexo I (p.64),Pisos,"Execução de contrapiso de concreto, e=5cm"
+263,Activity,Flooring,Base screed levelling with sand and crushed-stone mortar,,,,262TI+7 diasd,Anexo I (p.64),Pisos,Regularização da base com argamassa de areia e brita
+264,Activity,Flooring,"Laying glazed ceramic floor tiles 60x60cm with cement, hydrated lime and sand mortar",,,,263,Anexo I (p.64),Pisos,"Assentamento de piso cerâmico esmaltado 60x60cm com argamassa de cimento, cal hidratada e areia"
+265,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm",,,,263,Anexo I (p.64),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm"
+266,Activity,Flooring,"Laying glazed ceramic floor tiles 60x60cm with cement, hydrated lime and sand mortar",,,,263,Anexo I (p.64),Pisos,"Assentamento de piso cerâmico esmaltado 60x60cm com argamassa de cimento, cal hidratada e areia"
+267,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm",,,,266,Anexo I (p.64),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm"
+268,Activity,Flooring,"Laying glazed ceramic floor tiles 30x30cm with cement, hydrated lime and sand mortar (bathrooms)",,,,263,Anexo I (p.64),Pisos,"Assentamento de piso cerâmico esmaltado 30x30cm com argamassa de cimento, cal hidratada e areia (banheiros)"
+269,Activity,Flooring,"Ceramic floor tile grouting with pre-mixed grout mortar, t=5mm (bathrooms)",,,,268,Anexo I (p.64),Pisos,"Rejuntamento de piso cerâmico com argamassa pré-fabricada, e=5mm (banheiros)"
+270,Activity,Flooring,"Fixing ceramic floor skirting with cement, hydrated lime and sand mortar, h=8cm",,,,268,Anexo I (p.64),Pisos,"Assentamento de rodapé cerâmico com argamassa de cimento, cal hidratada e areia, h=8cm"
+271,Activity,Flooring,"Fixing granite window sill with cement, hydrated lime and sand mortar",,,,91,Anexo I (p.64),Pisos,"Assentamento de peitoril de granito com argamassa de cimento, cal hidratada e areia"
+272,Activity,Flooring,"Fixing granite threshold sill with cement, hydrated lime and sand mortar",,,,263,Anexo I (p.64),Pisos,"Assentamento de soleira de granito com argamassa de cimento, cal hidratada e areia"
+273,Stage Summary,Internal Painting,Internal Painting,234.09,2014-10-27,2015-09-25,,Anexo I (p.64) & Quadro 14 (p.47),Pintura interna,Pintura interna
+274,Sub-Stage Summary,Internal Painting,Ground floor,,,,,Anexo I (p.64),Pintura interna,Térreo
+275,Activity,Internal Painting,Internal wall putty application with PVA wall putty,,,,188TI+25 diasd,Anexo I (p.64),Pintura interna,Emassamento de parede interna com massa corrida à base de PVA
+276,Activity,Internal Painting,Painting with PVA latex paint on internal wall and ceiling,,,,275,Anexo I (p.64),Pintura interna,Pintura com tinta látex PVA em parede interna e teto
+277,Sub-Stage Summary,Internal Painting,1st floor,,,,,Anexo I (p.64),Pintura interna,Primeiro pavimento
+278,Activity,Internal Painting,Internal wall putty application with PVA wall putty,,,,192TI+25 diasd,Anexo I (p.64),Pintura interna,Emassamento de parede interna com massa corrida à base de PVA
+279,Activity,Internal Painting,Painting with PVA latex paint on internal wall and ceiling,,,,278,Anexo I (p.64),Pintura interna,Pintura com tinta látex PVA em parede interna e teto
+280,Sub-Stage Summary,Internal Painting,2nd floor,,,,,Anexo I (p.64),Pintura interna,Segundo pavimento
+281,Activity,Internal Painting,Internal wall putty application with PVA wall putty,,,,198TI+25 diasd,Anexo I (p.64),Pintura interna,Emassamento de parede interna com massa corrida à base de PVA
+282,Activity,Internal Painting,Painting with PVA latex paint on internal wall and ceiling,,,,281,Anexo I (p.65),Pintura interna,Pintura com tinta látex PVA em parede interna e teto
+283,Sub-Stage Summary,Internal Painting,3rd floor,,,,,Anexo I (p.65),Pintura interna,Terceiro pavimento
+284,Activity,Internal Painting,Internal wall putty application with PVA wall putty,,,,204TI+25 diasd,Anexo I (p.65),Pintura interna,Emassamento de parede interna com massa corrida à base de PVA
+285,Activity,Internal Painting,Painting with PVA latex paint on internal wall and ceiling,,,,284,Anexo I (p.65),Pintura interna,Pintura com tinta látex PVA em parede interna e teto
+286,Sub-Stage Summary,Internal Painting,4th floor,,,,,Anexo I (p.65),Pintura interna,Quarto pavimento
+287,Activity,Internal Painting,Internal wall putty application with PVA wall putty,,,,210TI+25 diasd,Anexo I (p.65),Pintura interna,Emassamento de parede interna com massa corrida à base de PVA
+288,Activity,Internal Painting,Painting with PVA latex paint on internal wall and ceiling,,,,287,Anexo I (p.65),Pintura interna,Pintura com tinta látex PVA em parede interna e teto
+289,Stage Summary,External Painting,External Painting,32.93,2016-01-18,2016-03-03,,Anexo I (p.65) & Quadro 14 (p.47),Pintura externa,Pintura externa
+290,Activity,External Painting,External wall putty application with acrylic putty for latex paint,,,,224TI+25 diasd,Anexo I (p.65),Pintura externa,Emassamento de parede externa com massa corrida acrílica para látex
+291,Activity,External Painting,Painting with acrylic latex paint on external wall,,,,290,Anexo I (p.65),Pintura externa,Pintura com tinta látex acrílica em parede externa
+292,Stage Summary,Elevator,Elevator,130,2015-04-23,2015-10-27,,Anexo I (p.65) & Quadro 14 (p.47),Elevador,Elevador
+293,Activity,Elevator,Elevator installation by specialist contractor,,,,55TI+28 diasd,Anexo I (p.65),Elevador,Instalação de elevador por empresa especializada
+294,Stage Summary,Cold Water Installations,Cold Water Installations,211.31,2014-08-12,2015-06-10,,Anexo I (p.65) & Quadro 14 (p.47),Instalações de água fria,Instalações de água fria
+295,Sub-Stage Summary,Cold Water Installations,Cistern / Underground Tank,,,,,Anexo I (p.65),Instalações de água fria,Cisterna
+296,Activity,Cold Water Installations,Installation of booster pump and piping for cistern,,,,18TI+28 diasd,Anexo I (p.65),Instalações de água fria,Instalação da motobomba e das tubulações para a cisterna
+297,Activity,Cold Water Installations,Installation of cold water piping,,,,83,Anexo I (p.65),Instalações de água fria,Instalação das tubulações de água fria
+298,Activity,Cold Water Installations,Position cold water risers,,,,26,Anexo I (p.65),Instalações de água fria,Posicionar colunas d'água
+299,Activity,Cold Water Installations,Installation of main water meter,,,,297,Anexo I (p.65),Instalações de água fria,Instalação do hidrômetro
+300,Sub-Stage Summary,Cold Water Installations,1st floor,,,,,Anexo I (p.65),Instalações de água fria,Primeiro pavimento
+301,Activity,Cold Water Installations,Installation of cold water piping,,,,85,Anexo I (p.65),Instalações de água fria,Instalação das tubulações de água fria
+302,Activity,Cold Water Installations,Position cold water risers,,,,35,Anexo I (p.65),Instalações de água fria,Posicionar colunas d'água
+303,Activity,Cold Water Installations,Installation of water meter (individual),,,,301,Anexo I (p.65),Instalações de água fria,Instalação de hidrômetro (individual)
+304,Sub-Stage Summary,Cold Water Installations,2nd floor,,,,,Anexo I (p.65),Instalações de água fria,Segundo pavimento
+305,Activity,Cold Water Installations,Installation of cold water piping,,,,87,Anexo I (p.65),Instalações de água fria,Instalação das tubulações de água fria
+306,Activity,Cold Water Installations,Position cold water risers,,,,44,Anexo I (p.65),Instalações de água fria,Posicionar colunas d'água
+307,Activity,Cold Water Installations,Installation of water meter (individual),,,,305,Anexo I (p.65),Instalações de água fria,Instalação de hidrômetro (individual)
+308,Sub-Stage Summary,Cold Water Installations,3rd floor,,,,,Anexo I (p.65),Instalações de água fria,Terceiro pavimento
+309,Activity,Cold Water Installations,Installation of cold water piping,,,,89,Anexo I (p.65),Instalações de água fria,Instalação das tubulações de água fria
+310,Activity,Cold Water Installations,Position cold water risers,,,,53,Anexo I (p.65),Instalações de água fria,Posicionar colunas d'água
+311,Activity,Cold Water Installations,Installation of water meter (individual),,,,309,Anexo I (p.65),Instalações de água fria,Instalação de hidrômetro (individual)
+312,Sub-Stage Summary,Cold Water Installations,4th floor,,,,,Anexo I (p.65),Instalações de água fria,Quarto pavimento
+313,Activity,Cold Water Installations,Installation of cold water piping,,,,91,Anexo I (p.65),Instalações de água fria,Instalação das tubulações de água fria
+314,Activity,Cold Water Installations,Position cold water risers,,,,62,Anexo I (p.65),Instalações de água fria,Posicionar colunas d'água
+315,Activity,Cold Water Installations,Installation of water meter (individual),,,,313,Anexo I (p.65),Instalações de água fria,Instalação de hidrômetro (individual)
+316,Sub-Stage Summary,Cold Water Installations,Roof manifold / Overhead tank,,,,,Anexo I (p.65),Instalações de água fria,Barrilete/reservatório
+317,Activity,Cold Water Installations,Installation of roof water manifold,,,,64TI+28 diasd,Anexo I (p.65),Instalações de água fria,Instalação do barrilete
+318,Activity,Cold Water Installations,Installation of cold water piping,,,,93,Anexo I (p.65),Instalações de água fria,Instalação das tubulações de água fria
+319,Activity,Cold Water Installations,Installation of water supply risers,,,,317,Anexo I (p.65),Instalações de água fria,Instalação das colunas d'água
+320,Activity,Cold Water Installations,Installation of 2 fibre-cement water tanks,,,,72TI+28 diasd,Anexo I (p.65),Instalações de água fria,Instalação de 2 caixas d'água de fibrocimento
+321,Activity,Cold Water Installations,Installation of main water meter,,,,318,Anexo I (p.65),Instalações de água fria,Instalação do hidrômetro
+322,Stage Summary,Sanitary Installations,Sanitary Installations,206.99,2014-08-07,2015-06-01,,Anexo I (p.65) & Quadro 14 (p.47),Instalações sanitárias,Instalações sanitárias
+323,Sub-Stage Summary,Sanitary Installations,Ground floor / site,,,,,Anexo I (p.65),Instalações sanitárias,Térreo/terreno
+324,Activity,Sanitary Installations,Installation of soil stack pipes,,,,26,Anexo I (p.65),Instalações sanitárias,Instalação tubos de queda
+325,Activity,Sanitary Installations,Installation of inspection chamber,,,,19,Anexo I (p.65),Instalações sanitárias,Instalação caixa de inspeção
+326,Activity,Sanitary Installations,Installation of grease trap,,,,19,Anexo I (p.65),Instalações sanitárias,Instalação caixa de gordura
+327,Activity,Sanitary Installations,"Install piping connecting soil stacks-chambers, chambers-chambers, chambers-",,,,326,Anexo I (p.65),Instalações sanitárias,"Instalar tubulação ligando tubos de queda-caixas, caixas-caixas, caixas-"
+328,Sub-Stage Summary,Sanitary Installations,1st floor,,,,,Anexo I (p.65),Instalações sanitárias,Primeiro pavimento
+329,Activity,Sanitary Installations,Installation of floor drains,,,,28TI+28 diasd,Anexo I (p.65),Instalações sanitárias,Instalação dos ralos
+330,Activity,Sanitary Installations,Installation of sanitary piping,,,,28TI+28 diasd,Anexo I (p.65),Instalações sanitárias,Instalação das tubulações sanitárias
+331,Activity,Sanitary Installations,Installation of soil stack pipe,,,,26,Anexo I (p.65),Instalações sanitárias,Instalação tubo de queda
+332,Activity,Sanitary Installations,Installation of vent stack pipes,,,,35,Anexo I (p.65),Instalações sanitárias,Instalação colunas de ventilação
+333,Activity,Sanitary Installations,Installation of kitchen grease waste pipes,,,,26,Anexo I (p.65),Instalações sanitárias,Instalação tubos de gordura
+334,Activity,Sanitary Installations,"Installation of sanitary fixtures, sinks, taps, laundry tubs and showers",,,,236II,Anexo I (p.66),Instalações sanitárias,"Instalação das louças, pias, torneiras, tanques e chuveiros"
+335,Sub-Stage Summary,Sanitary Installations,2nd floor,,,,,Anexo I (p.66),Instalações sanitárias,Segundo pavimento
+336,Activity,Sanitary Installations,Installation of floor drains,,,,37TI+28 diasd,Anexo I (p.66),Instalações sanitárias,Instalação dos ralos
+337,Activity,Sanitary Installations,Installation of sanitary piping,,,,37TI+28 diasd,Anexo I (p.66),Instalações sanitárias,Instalação das tubulações sanitárias
+338,Activity,Sanitary Installations,Installation of soil stack pipe,,,,35,Anexo I (p.66),Instalações sanitárias,Instalação tubo de queda
+339,Activity,Sanitary Installations,Installation of vent stack pipes,,,,44,Anexo I (p.66),Instalações sanitárias,Instalação colunas de ventilação
+340,Activity,Sanitary Installations,Installation of kitchen grease waste pipes,,,,35,Anexo I (p.66),Instalações sanitárias,Instalação tubos de gordura
+341,Activity,Sanitary Installations,"Installation of sanitary fixtures, sinks, taps, laundry tubs and showers",,,,246II,Anexo I (p.66),Instalações sanitárias,"Instalação das louças, pias, torneiras, tanques e chuveiros"
+342,Sub-Stage Summary,Sanitary Installations,3rd floor,,,,,Anexo I (p.66),Instalações sanitárias,Terceiro pavimento
+343,Activity,Sanitary Installations,Installation of floor drains,,,,46TI+28 diasd,Anexo I (p.66),Instalações sanitárias,Instalação dos ralos
+344,Activity,Sanitary Installations,Installation of sanitary piping,,,,46TI+28 diasd,Anexo I (p.66),Instalações sanitárias,Instalação das tubulações sanitárias
+345,Activity,Sanitary Installations,Installation of soil stack pipe,,,,44,Anexo I (p.66),Instalações sanitárias,Instalação tubo de queda
+346,Activity,Sanitary Installations,Installation of vent stack pipes,,,,53,Anexo I (p.66),Instalações sanitárias,Instalação colunas de ventilação
+347,Activity,Sanitary Installations,Installation of kitchen grease waste pipes,,,,44,Anexo I (p.66),Instalações sanitárias,Instalação tubos de gordura
+348,Activity,Sanitary Installations,"Installation of sanitary fixtures, sinks, taps, laundry tubs and showers",,,,256II,Anexo I (p.66),Instalações sanitárias,"Instalação das louças, pias, torneiras, tanques e chuveiros"
+349,Sub-Stage Summary,Sanitary Installations,4th floor,,,,,Anexo I (p.66),Instalações sanitárias,Quarto pavimento
+350,Activity,Sanitary Installations,Installation of floor drains,,,,55TI+28 diasd,Anexo I (p.66),Instalações sanitárias,Instalação dos ralos
+351,Activity,Sanitary Installations,Installation of sanitary piping,,,,55TI+28 diasd,Anexo I (p.66),Instalações sanitárias,Instalação das tubulações sanitárias
+352,Activity,Sanitary Installations,Installation of soil stack pipe,,,,53,Anexo I (p.66),Instalações sanitárias,Instalação tubo de queda
+353,Activity,Sanitary Installations,Installation of vent stack pipes,,,,62,Anexo I (p.66),Instalações sanitárias,Instalação colunas de ventilação
+354,Activity,Sanitary Installations,Installation of kitchen grease waste pipes,,,,53,Anexo I (p.66),Instalações sanitárias,Instalação tubos de gordura
+355,Activity,Sanitary Installations,"Installation of sanitary fixtures, sinks, taps, laundry tubs and showers",,,,268II,Anexo I (p.66),Instalações sanitárias,"Instalação das louças, pias, torneiras, tanques e chuveiros"
+356,Stage Summary,Electrical and Telecom Installations,Electrical and Telecom Installations,226.07,2014-08-12,2015-07-01,,Anexo I (p.66) & Quadro 14 (p.47),Instalações elétricas e telecom,Instalações elétricas e telecom
+357,Sub-Stage Summary,Electrical and Telecom Installations,Ground floor / site,,,,,Anexo I (p.66),Instalações elétricas e telecom,Térreo/terreno
+358,Activity,Electrical and Telecom Installations,Installation of electrical pull boxes,,,,26,Anexo I (p.66),Instalações elétricas e telecom,Instalação das caixas de passagem
+359,Activity,Electrical and Telecom Installations,Installation of metering board in shaft next to elevator,,,,83,Anexo I (p.66),Instalações elétricas e telecom,Instalação do quadro de medição no shaft ao lado do elevador
+360,Activity,Electrical and Telecom Installations,Electrical installation from power service entrance to metering board,,,,359,Anexo I (p.66),Instalações elétricas e telecom,Instalação elétrica da entrada de energia até o quadro
+361,Activity,Electrical and Telecom Installations,Rough-in positioning of lighting points,,,,26,Anexo I (p.66),Instalações elétricas e telecom,Posicionamento dos pontos de iluminação
+362,Activity,Electrical and Telecom Installations,Rough-in positioning of power socket points,,,,83,Anexo I (p.66),Instalações elétricas e telecom,Posicionamento dos pontos de energia
+363,Activity,Electrical and Telecom Installations,Installation of electrical network for ground floor,,,,361;362,Anexo I (p.66),Instalações elétricas e telecom,Instalação da rede elétrica para o térreo
+364,Activity,Electrical and Telecom Installations,Installation of telecom network,,,,83,Anexo I (p.66),Instalações elétricas e telecom,Instalação da rede Telecom
+365,Sub-Stage Summary,Electrical and Telecom Installations,1st floor,,,,,Anexo I (p.66),Instalações elétricas e telecom,Primeiro pavimento
+366,Activity,Electrical and Telecom Installations,Installation of pull box,,,,85,Anexo I (p.66),Instalações elétricas e telecom,Instalação da caixa de passagem
+367,Activity,Electrical and Telecom Installations,Installation of distribution board positioned behind entrance door of each unit,,,,366,Anexo I (p.66),Instalações elétricas e telecom,"Instalação do quadro de distribuição, posicionado atrás das portas de entrada de cada unidade"
+368,Activity,Electrical and Telecom Installations,Rough-in positioning of lighting points,,,,35,Anexo I (p.66),Instalações elétricas e telecom,Posicionamento dos pontos de iluminação
+369,Activity,Electrical and Telecom Installations,Rough-in positioning of power socket points,,,,85,Anexo I (p.66),Instalações elétricas e telecom,Posicionamento dos pontos de energia
+370,Activity,Electrical and Telecom Installations,Electrical wiring connecting distribution board to points,,,,368;369;367,Anexo I (p.66),Instalações elétricas e telecom,Instalação elétrica ligando quadro aos pontos
+371,Activity,Electrical and Telecom Installations,Installation of telecom network,,,,85,Anexo I (p.66),Instalações elétricas e telecom,Instalação da rede Telecom
+372,Activity,Electrical and Telecom Installations,"Installation of power, telecom, data and earthing risers/drops",,,,370;371,Anexo I (p.66),Instalações elétricas e telecom,"Instalação das descidas de energia, telecom, lógica e terra"
+373,Sub-Stage Summary,Electrical and Telecom Installations,2nd floor,,,,,Anexo I (p.66),Instalações elétricas e telecom,Segundo pavimento
+374,Activity,Electrical and Telecom Installations,Installation of pull box,,,,87,Anexo I (p.66),Instalações elétricas e telecom,Instalação da caixa de passagem
+375,Activity,Electrical and Telecom Installations,Installation of distribution board positioned behind entrance door of each unit,,,,374,Anexo I (p.66),Instalações elétricas e telecom,"Instalação do quadro de distribuição, posicionado atrás das portas de entrada de cada unidade"
+376,Activity,Electrical and Telecom Installations,Rough-in positioning of lighting points,,,,44,Anexo I (p.66),Instalações elétricas e telecom,Posicionamento dos pontos de iluminação
+377,Activity,Electrical and Telecom Installations,Rough-in positioning of power socket points,,,,87,Anexo I (p.66),Instalações elétricas e telecom,Posicionamento dos pontos de energia
+378,Activity,Electrical and Telecom Installations,Electrical wiring connecting distribution board to points,,,,376;377;375,Anexo I (p.66),Instalações elétricas e telecom,Instalação elétrica ligando quadro aos pontos
+379,Activity,Electrical and Telecom Installations,Installation of telecom network,,,,87,Anexo I (p.66),Instalações elétricas e telecom,Instalação da rede Telecom
+380,Activity,Electrical and Telecom Installations,"Installation of power, telecom, data and earthing risers/drops",,,,378;379,Anexo I (p.66),Instalações elétricas e telecom,"Instalação das descidas de energia, telecom, lógica e terra"
+381,Sub-Stage Summary,Electrical and Telecom Installations,3rd floor,,,,,Anexo I (p.66),Instalações elétricas e telecom,Terceiro pavimento
+382,Activity,Electrical and Telecom Installations,Installation of pull box,,,,89,Anexo I (p.66),Instalações elétricas e telecom,Instalação da caixa de passagem
+383,Activity,Electrical and Telecom Installations,Installation of distribution board positioned behind entrance door of each unit,,,,382,Anexo I (p.67),Instalações elétricas e telecom,"Instalação do quadro de distribuição, posicionado atrás das portas de entrada de cada unidade"
+384,Activity,Electrical and Telecom Installations,Rough-in positioning of lighting points,,,,53,Anexo I (p.67),Instalações elétricas e telecom,Posicionamento dos pontos de iluminação
+385,Activity,Electrical and Telecom Installations,Rough-in positioning of power socket points,,,,89,Anexo I (p.67),Instalações elétricas e telecom,Posicionamento dos pontos de energia
+386,Activity,Electrical and Telecom Installations,Electrical wiring connecting distribution board to points,,,,384;385;383,Anexo I (p.67),Instalações elétricas e telecom,Instalação elétrica ligando quadro aos pontos
+387,Activity,Electrical and Telecom Installations,Installation of telecom network,,,,89,Anexo I (p.67),Instalações elétricas e telecom,Instalação da rede Telecom
+388,Activity,Electrical and Telecom Installations,"Installation of power, telecom, data and earthing risers/drops",,,,386;387,Anexo I (p.67),Instalações elétricas e telecom,"Instalação das descidas de energia, telecom, lógica e terra"
+389,Sub-Stage Summary,Electrical and Telecom Installations,4th floor,,,,,Anexo I (p.67),Instalações elétricas e telecom,Quarto pavimento
+390,Activity,Electrical and Telecom Installations,Installation of pull box,,,,91,Anexo I (p.67),Instalações elétricas e telecom,Instalação da caixa de passagem
+391,Activity,Electrical and Telecom Installations,Installation of distribution board positioned behind entrance door of each unit,,,,390,Anexo I (p.67),Instalações elétricas e telecom,"Instalação do quadro de distribuição, posicionado atrás das portas de entrada de cada unidade"
+392,Activity,Electrical and Telecom Installations,Rough-in positioning of lighting points,,,,62,Anexo I (p.67),Instalações elétricas e telecom,Posicionamento dos pontos de iluminação
+393,Activity,Electrical and Telecom Installations,Rough-in positioning of power socket points,,,,91,Anexo I (p.67),Instalações elétricas e telecom,Posicionamento dos pontos de energia
+394,Activity,Electrical and Telecom Installations,Electrical wiring connecting distribution board to points,,,,392;393;391,Anexo I (p.67),Instalações elétricas e telecom,Instalação elétrica ligando quadro aos pontos
+395,Activity,Electrical and Telecom Installations,Installation of telecom network,,,,91,Anexo I (p.67),Instalações elétricas e telecom,Instalação da rede Telecom
+396,Activity,Electrical and Telecom Installations,"Installation of power, telecom, data and earthing risers/drops",,,,394;395,Anexo I (p.67),Instalações elétricas e telecom,"Instalação das descidas de energia, telecom, lógica e terra"
+397,Sub-Stage Summary,Electrical and Telecom Installations,Roof manifold level,,,,,Anexo I (p.67),Instalações elétricas e telecom,Barrilete
+398,Activity,Electrical and Telecom Installations,Rough-in positioning of power socket points,,,,93,Anexo I (p.67),Instalações elétricas e telecom,Posicionamento dos pontos de energia
+399,Activity,Electrical and Telecom Installations,Electrical wiring supplying power to outlets/points,,,,398,Anexo I (p.67),Instalações elétricas e telecom,Instalação elétrica levando energia aos pontos
+400,Activity,Electrical and Telecom Installations,Installation of power and earthing risers/drops,,,,399,Anexo I (p.67),Instalações elétricas e telecom,Instalação das descidas de energia e terra
+401,Stage Summary,Fire and Lightning Protection Installations,Fire and Lightning Protection Installations,205.86,2014-08-13,2015-06-04,,Anexo I (p.67) & Quadro 14 (p.47),Instalações preventivas,Instalações preventivas
+402,Sub-Stage Summary,Fire and Lightning Protection Installations,Installation of lightning protection system (SPDA),,,,,Anexo I (p.67),Instalações preventivas,Instalação de sistema preventivo contra descargas atmosféricas
+403,Activity,Fire and Lightning Protection Installations,Installation of galvanized steel earthing rebar tied to reinforcement of 4 marked columns (Ground floor),,,,21II,Anexo I (p.67),Instalações preventivas,Instalação de re-bar de aço galvanizado junto a armadura dos 4 pilares marcados (Térreo)
+404,Activity,Fire and Lightning Protection Installations,Installation of galvanized steel earthing rebar tied to reinforcement of 4 marked columns (1st floor),,,,30II,Anexo I (p.67),Instalações preventivas,Instalação de re-bar de aço galvanizado junto a armadura dos 4 pilares marcados (1º pvto)
+405,Activity,Fire and Lightning Protection Installations,Installation of galvanized steel earthing rebar tied to reinforcement of 4 marked columns (2nd floor),,,,39II,Anexo I (p.67),Instalações preventivas,Instalação de re-bar de aço galvanizado junto a armadura dos 4 pilares marcados (2º pvto)
+406,Activity,Fire and Lightning Protection Installations,Installation of galvanized steel earthing rebar tied to reinforcement of 4 marked columns (3rd floor),,,,48II,Anexo I (p.67),Instalações preventivas,Instalação de re-bar de aço galvanizado junto a armadura dos 4 pilares marcados (3º pvto)
+407,Activity,Fire and Lightning Protection Installations,Installation of galvanized steel earthing rebar tied to reinforcement of 4 marked columns (4th floor),,,,57II,Anexo I (p.67),Instalações preventivas,Instalação de re-bar de aço galvanizado junto a armadura dos 4 pilares marcados (4º pvto)
+408,Activity,Fire and Lightning Protection Installations,Installation of earthing inspection boxes next to 4 marked columns,,,,407,Anexo I (p.67),Instalações preventivas,Instalação de caixas de aterramento junto aos 4 pilares marcados
+409,Activity,Fire and Lightning Protection Installations,Installation of equipotential bonding bar / box,,,,408,Anexo I (p.67),Instalações preventivas,Instalação do quadro de equalização
+410,Activity,Fire and Lightning Protection Installations,Installation of earthing grid interconnecting the 4 boxes,,,,409,Anexo I (p.67),Instalações preventivas,"Instalação da malha de aterramento, interligando as 4 caixas"
+411,Activity,Fire and Lightning Protection Installations,Installation of brackets and placement of 12 dry chemical powder (ABC/PQS) 4kg fire extinguishers,,,,95,Anexo I (p.67),Instalações preventivas,Instalação de suporte e colocação de 12 extintores PQS 4kg
+412,Activity,Fire and Lightning Protection Installations,Installation of emergency lighting,,,,95,Anexo I (p.67),Instalações preventivas,Instalação de iluminação de emergência
+413,Stage Summary,Complementary Works,Complementary Works,5,2015-09-25,2015-10-02,273,Anexo I (p.67) & Quadro 14 (p.47),Serviços complementares,Serviços complementares
+414,Activity,Complementary Works,Landscaping,,,,,Anexo I (p.67),Serviços complementares,Paisagismo
+415,Activity,Complementary Works,Final cleaning,,,,,Anexo I (p.67),Serviços complementares,Limpeza final

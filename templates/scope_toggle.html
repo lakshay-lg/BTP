@@ -1,0 +1,4 @@
+<nav class="scope-toggle" aria-label="Evidence pool">
+{% for option,label in [('india','India only'),('mixed','Mixed')] %}
+<a href="{% if request.endpoint=='residential_page' %}{{ url_for('residential_page',scope=option,project=project if domestic or option=='mixed' else 'cumbum',view=view) }}{% else %}{{ url_for(request.endpoint,scope=option) }}{% endif %}" {% if scope==option %}aria-current="true"{% endif %}>{{ label }}</a>
+{% endfor %}</nav>

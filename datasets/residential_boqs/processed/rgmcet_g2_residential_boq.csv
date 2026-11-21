@@ -1,0 +1,15 @@
+Item,Section,Description,Unit,Quantity,Rate,Amount,Crew_Resources,Primavera_Activity_ID,Notes
+1,Substructure,Earthwork excavation in foundation,cum,56.628,,,Labour: 15,A1020,Matches Ch 6.4 & Fig 8.2
+2,Substructure,Foundation masonry / C.C. bed (1:4:8) and trapezoidal RCC footing,cum,22.398,,,"Mason: 20, Labour: 35",A1030,18.87 m3 CC bed + 3.528 m3 footing = 22.398 m3
+3,Superstructure - Structural,Plinth beam / sand filling in plinth,cum,30.12,,,"Mason: 8, Labour: 25",A1040,Labeled 'Plinth beam' in Fig 8.2; equals Ch 6.4 sand filling in plinth
+4,Superstructure - Structural,Column formwork (G+2),sqm,115.128,,,Carpenter: 6,A1050,From Fig 8.2
+5,Superstructure - Structural,Column reinforcement steel work,kg,1026.0,,,Steel fixer: 6,A1060,From Fig 8.2
+6,Superstructure - Structural,Column concrete work,cum,7.82,,,"Mason: 4, Labour: 14",A1070,From Fig 8.2
+7,Superstructure - Structural,"Brickwork masonry in superstructure (GF, 1F, 2F, parapet)",cum,88.178,,,"Mason: 17, Labour: 28",A1080,Matches Ch 6.4 (31.782+27.328+27.328+1.74)
+8,Superstructure - Structural,Slab & beam formwork,sqm,9403.4,,,Carpenter: 20,A1090,Verbatim from Fig 8.2 (reported as 9403.4 sq.m in source table)
+9,Superstructure - Structural,Slab & beam reinforcement steel work,kg,561.11,,,Steel fixer: 15,A1100,From Fig 8.2
+10,Superstructure - Structural,R.C.C. (1:2:4) for roof slabs and terrace,cum,26.7,,,,A1170,From Ch 6.4 (8.80 + 6.32 + 6.32 + 5.26 lime concrete terrace)
+11,Architectural / Finishes,"Cement plastering 20mm thick CM (1:6) on walls and ceilings (GF, 1F, 2F)",sqm,1323.27,,,"Mason: 80, Labour: 80",A1110,Matches Ch 6.4 & Fig 8.2
+12,Architectural / Finishes,Flooring work (GF 58.32 + 1F 46.8 + 2F 46.8),sqm,151.92,,,"Mason: 6, Labour: 26",A1120,Matches Ch 6.4 & Fig 8.2
+13,Architectural / Finishes,Window & door fixing,sqm,9.3,,,Window & door fixer: 18,A1130,From Fig 8.2
+14,Architectural / Finishes,White washing (1306.082 sqm) and colour washing (1154.162 sqm),sqm,2460.244,,,Painter: 48,A1140,Matches Ch 6.4 & Fig 8.2

@@ -1,0 +1,141 @@
+WBS_Code,WBS_Name,P6_WBS_Path,Activity_ID,Activity_Name,Activity_Status,Input_Duration_Days,P6_Scheduled_Working_Days_5d,Calendar,Start_Date,Finish_Date,Predecessors,Predecessor_Count
+1.0,Preliminary & Mobilization,GT10BLDG.1,PRE-010,Site Survey & Layout,Not Started,5,5,6-Day Week,2026-10-01,2026-10-07,,0
+1.0,Preliminary & Mobilization,GT10BLDG.1,PRE-020,Mobilization of Labor/Equipment,Not Started,7,5,6-Day Week,2026-10-08,2026-10-14,PRE-010 (FS),1
+1.0,Preliminary & Mobilization,GT10BLDG.1,PRE-030,Temporary Site Office & Fencing,Not Started,5,5,6-Day Week,2026-10-15,2026-10-21,PRE-020 (FS),1
+2.1,Excavation,GT10BLDG.2.1,SUB-010,Excavation for Foundation,Not Started,10,10,6-Day Week,2026-10-22,2026-11-04,PRE-030 (FS),1
+2.2,PCC & Footing,GT10BLDG.2.1,SUB-020,Anti-termite Treatment,Not Started,2,2,6-Day Week,2026-11-05,2026-11-06,SUB-010 (FS),1
+2.2,PCC & Footing,GT10BLDG.2.1,SUB-030,PCC below Footing,Not Started,3,3,6-Day Week,2026-11-09,2026-11-11,SUB-020 (FS),1
+2.2,PCC & Footing,GT10BLDG.2.1,SUB-040,Footing Reinforcement,Not Started,5,5,6-Day Week,2026-11-12,2026-11-18,SUB-030 (FS),1
+2.2,PCC & Footing,GT10BLDG.2.1,SUB-050,Footing Concrete,Not Started,3,3,6-Day Week,2026-11-19,2026-11-23,SUB-040 (FS),1
+2.3,Foundation & Plinth,GT10BLDG.2.1,SUB-060,Backfilling,Not Started,4,4,6-Day Week,2026-11-27,2026-12-02,SUB-050 (FS+0d),1
+2.3,Foundation & Plinth,GT10BLDG.2.1,SUB-070,Plinth Beam Reinforcement & Casting,Not Started,6,6,6-Day Week,2026-12-03,2026-12-10,SUB-060 (FS),1
+3.1,Ground Floor,GT10BLDG.2.1,SUP-GF-01,Column Reinforcement - GF,Not Started,3,3,6-Day Week,2026-12-11,2026-12-15,SUB-070 (FS),1
+3.1,Ground Floor,GT10BLDG.2.1,SUP-GF-02,Column Concreting - GF,Not Started,1,1,6-Day Week,2026-12-16,2026-12-16,SUP-GF-01 (FS),1
+3.1,Ground Floor,GT10BLDG.2.1,SUP-GF-03,Slab Shuttering - GF,Not Started,4,4,6-Day Week,2026-12-18,2026-12-23,SUP-GF-02 (FS+0d),1
+3.1,Ground Floor,GT10BLDG.2.1,SUP-GF-04,Slab Reinforcement - GF,Not Started,4,4,6-Day Week,2026-12-22,2026-12-25,SUP-GF-03 (SS+0d),1
+3.1,Ground Floor,GT10BLDG.2.1,SUP-GF-05,Slab Concreting - GF,Not Started,1,1,6-Day Week,2026-12-28,2026-12-28,SUP-GF-04 (FS),1
+3.1,Ground Floor,GT10BLDG.2.1,SUP-GF-06,De-shuttering - GF,Not Started,2,2,6-Day Week,2027-01-07,2027-01-08,SUP-GF-05 (FS+0d),1
+3.2,Floor 1,GT10BLDG.2.1,SUP-F1-01,Column Reinforcement - F1,Not Started,3,3,6-Day Week,2027-01-11,2027-01-13,SUP-GF-06 (FS),1
+3.2,Floor 1,GT10BLDG.2.1,SUP-F1-02,Column Concreting - F1,Not Started,1,1,6-Day Week,2027-01-14,2027-01-14,SUP-F1-01 (FS),1
+3.2,Floor 1,GT10BLDG.2.1,SUP-F1-03,Slab Shuttering - F1,Not Started,4,4,6-Day Week,2027-01-18,2027-01-21,SUP-F1-02 (FS+0d),1
+3.2,Floor 1,GT10BLDG.2.1,SUP-F1-04,Slab Reinforcement - F1,Not Started,4,4,6-Day Week,2027-01-20,2027-01-25,SUP-F1-03 (SS+0d),1
+3.2,Floor 1,GT10BLDG.2.1,SUP-F1-05,Slab Concreting - F1,Not Started,1,5,6-Day Week,2027-01-26,2027-02-01,SUP-F1-04 (FS),1
+3.2,Floor 1,GT10BLDG.2.1,SUP-F1-06,De-shuttering - F1,Not Started,2,5,6-Day Week,2027-02-11,2027-02-17,SUP-F1-05 (FS+0d),1
+3.3,Floor 2,GT10BLDG.2.1,SUP-F2-01,Column Reinforcement - F2,Not Started,3,3,6-Day Week,2027-02-18,2027-02-22,SUP-F1-06 (FS),1
+3.3,Floor 2,GT10BLDG.2.1,SUP-F2-02,Column Concreting - F2,Not Started,1,1,6-Day Week,2027-02-23,2027-02-23,SUP-F2-01 (FS),1
+3.3,Floor 2,GT10BLDG.2.1,SUP-F2-03,Slab Shuttering - F2,Not Started,4,4,6-Day Week,2027-02-25,2027-03-02,SUP-F2-02 (FS+0d),1
+3.3,Floor 2,GT10BLDG.2.1,SUP-F2-04,Slab Reinforcement - F2,Not Started,4,4,6-Day Week,2027-03-01,2027-03-04,SUP-F2-03 (SS+0d),1
+3.3,Floor 2,GT10BLDG.2.1,SUP-F2-05,Slab Concreting - F2,Not Started,1,1,6-Day Week,2027-03-05,2027-03-05,SUP-F2-04 (FS),1
+3.3,Floor 2,GT10BLDG.2.1,SUP-F2-06,De-shuttering - F2,Not Started,2,2,6-Day Week,2027-03-17,2027-03-18,SUP-F2-05 (FS+0d),1
+3.4,Floor 3,GT10BLDG.2.1,SUP-F3-01,Column Reinforcement - F3,Not Started,3,3,6-Day Week,2027-03-19,2027-03-23,SUP-F2-06 (FS),1
+3.4,Floor 3,GT10BLDG.2.1,SUP-F3-02,Column Concreting - F3,Not Started,1,1,6-Day Week,2027-03-24,2027-03-24,SUP-F3-01 (FS),1
+3.4,Floor 3,GT10BLDG.2.1,SUP-F3-03,Slab Shuttering - F3,Not Started,4,4,6-Day Week,2027-03-26,2027-03-31,SUP-F3-02 (FS+0d),1
+3.4,Floor 3,GT10BLDG.2.1,SUP-F3-04,Slab Reinforcement - F3,Not Started,4,4,6-Day Week,2027-03-30,2027-04-02,SUP-F3-03 (SS+0d),1
+3.4,Floor 3,GT10BLDG.2.1,SUP-F3-05,Slab Concreting - F3,Not Started,1,1,6-Day Week,2027-04-05,2027-04-05,SUP-F3-04 (FS),1
+3.4,Floor 3,GT10BLDG.2.1,SUP-F3-06,De-shuttering - F3,Not Started,2,2,6-Day Week,2027-04-15,2027-04-16,SUP-F3-05 (FS+0d),1
+3.5,Floor 4,GT10BLDG.2.1,SUP-F4-01,Column Reinforcement - F4,Not Started,3,3,6-Day Week,2027-04-19,2027-04-21,SUP-F3-06 (FS),1
+3.5,Floor 4,GT10BLDG.2.1,SUP-F4-02,Column Concreting - F4,Not Started,1,1,6-Day Week,2027-04-22,2027-04-22,SUP-F4-01 (FS),1
+3.5,Floor 4,GT10BLDG.2.1,SUP-F4-03,Slab Shuttering - F4,Not Started,4,4,6-Day Week,2027-04-26,2027-04-29,SUP-F4-02 (FS+0d),1
+3.5,Floor 4,GT10BLDG.2.1,SUP-F4-04,Slab Reinforcement - F4,Not Started,4,4,6-Day Week,2027-04-28,2027-05-03,SUP-F4-03 (SS+0d),1
+3.5,Floor 4,GT10BLDG.2.1,SUP-F4-05,Slab Concreting - F4,Not Started,1,1,6-Day Week,2027-05-04,2027-05-04,SUP-F4-04 (FS),1
+3.5,Floor 4,GT10BLDG.2.1,SUP-F4-06,De-shuttering - F4,Not Started,2,2,6-Day Week,2027-05-14,2027-05-17,SUP-F4-05 (FS+0d),1
+3.6,Floor 5,GT10BLDG.2.1,SUP-F5-01,Column Reinforcement - F5,Not Started,3,3,6-Day Week,2027-05-18,2027-05-20,SUP-F4-06 (FS),1
+3.6,Floor 5,GT10BLDG.2.1,SUP-F5-02,Column Concreting - F5,Not Started,1,1,6-Day Week,2027-05-21,2027-05-21,SUP-F5-01 (FS),1
+3.6,Floor 5,GT10BLDG.2.1,SUP-F5-03,Slab Shuttering - F5,Not Started,4,4,6-Day Week,2027-05-25,2027-05-28,SUP-F5-02 (FS+0d),1
+3.6,Floor 5,GT10BLDG.2.1,SUP-F5-04,Slab Reinforcement - F5,Not Started,4,4,6-Day Week,2027-05-27,2027-06-01,SUP-F5-03 (SS+0d),1
+3.6,Floor 5,GT10BLDG.2.1,SUP-F5-05,Slab Concreting - F5,Not Started,1,1,6-Day Week,2027-06-02,2027-06-02,SUP-F5-04 (FS),1
+3.6,Floor 5,GT10BLDG.2.1,SUP-F5-06,De-shuttering - F5,Not Started,2,2,6-Day Week,2027-06-14,2027-06-15,SUP-F5-05 (FS+0d),1
+3.7,Floor 6,GT10BLDG.2.1,SUP-F6-01,Column Reinforcement - F6,Not Started,3,3,6-Day Week,2027-06-16,2027-06-18,SUP-F5-06 (FS),1
+3.7,Floor 6,GT10BLDG.2.1,SUP-F6-02,Column Concreting - F6,Not Started,1,5,6-Day Week,2027-06-21,2027-06-25,SUP-F6-01 (FS),1
+3.7,Floor 6,GT10BLDG.2.1,SUP-F6-03,Slab Shuttering - F6,Not Started,4,5,6-Day Week,2027-06-29,2027-07-05,SUP-F6-02 (FS+0d),1
+3.7,Floor 6,GT10BLDG.2.1,SUP-F6-04,Slab Reinforcement - F6,Not Started,4,5,6-Day Week,2027-07-01,2027-07-07,SUP-F6-03 (SS+0d),1
+3.7,Floor 6,GT10BLDG.2.1,SUP-F6-05,Slab Concreting - F6,Not Started,1,2,6-Day Week,2027-07-08,2027-07-09,SUP-F6-04 (FS),1
+3.7,Floor 6,GT10BLDG.2.1,SUP-F6-06,De-shuttering - F6,Not Started,2,2,6-Day Week,2027-07-21,2027-07-22,SUP-F6-05 (FS+0d),1
+3.8,Floor 7,GT10BLDG.2.1,SUP-F7-01,Column Reinforcement - F7,Not Started,3,3,6-Day Week,2027-07-23,2027-07-27,SUP-F6-06 (FS),1
+3.8,Floor 7,GT10BLDG.2.1,SUP-F7-02,Column Concreting - F7,Not Started,1,1,6-Day Week,2027-07-28,2027-07-28,SUP-F7-01 (FS),1
+3.8,Floor 7,GT10BLDG.2.1,SUP-F7-03,Slab Shuttering - F7,Not Started,4,4,6-Day Week,2027-07-30,2027-08-04,SUP-F7-02 (FS+0d),1
+3.8,Floor 7,GT10BLDG.2.1,SUP-F7-04,Slab Reinforcement - F7,Not Started,4,4,6-Day Week,2027-08-03,2027-08-06,SUP-F7-03 (SS+0d),1
+3.8,Floor 7,GT10BLDG.2.1,SUP-F7-05,Slab Concreting - F7,Not Started,1,1,6-Day Week,2027-08-09,2027-08-09,SUP-F7-04 (FS),1
+3.8,Floor 7,GT10BLDG.2.1,SUP-F7-06,De-shuttering - F7,Not Started,2,2,6-Day Week,2027-08-19,2027-08-20,SUP-F7-05 (FS+0d),1
+3.9,Floor 8,GT10BLDG.2.1,SUP-F8-01,Column Reinforcement - F8,Not Started,3,3,6-Day Week,2027-08-23,2027-08-25,SUP-F7-06 (FS),1
+3.9,Floor 8,GT10BLDG.2.1,SUP-F8-02,Column Concreting - F8,Not Started,1,1,6-Day Week,2027-08-26,2027-08-26,SUP-F8-01 (FS),1
+3.9,Floor 8,GT10BLDG.2.1,SUP-F8-03,Slab Shuttering - F8,Not Started,4,4,6-Day Week,2027-08-30,2027-09-02,SUP-F8-02 (FS+0d),1
+3.9,Floor 8,GT10BLDG.2.1,SUP-F8-04,Slab Reinforcement - F8,Not Started,4,4,6-Day Week,2027-09-01,2027-09-06,SUP-F8-03 (SS+0d),1
+3.9,Floor 8,GT10BLDG.2.1,SUP-F8-05,Slab Concreting - F8,Not Started,1,1,6-Day Week,2027-09-07,2027-09-07,SUP-F8-04 (FS),1
+3.9,Floor 8,GT10BLDG.2.1,SUP-F8-06,De-shuttering - F9,Not Started,2,2,6-Day Week,2027-09-17,2027-09-20,SUP-F8-05 (FS+0d),1
+3.10,Floor 9,GT10BLDG.2.1,SUP-F9-01,Column Reinforcement - F9,Not Started,3,3,6-Day Week,2027-09-21,2027-09-23,SUP-F8-06 (FS),1
+3.10,Floor 9,GT10BLDG.2.1,SUP-F9-02,Column Concreting - F9,Not Started,1,1,6-Day Week,2027-09-24,2027-09-24,SUP-F9-01 (FS),1
+3.10,Floor 9,GT10BLDG.2.1,SUP-F9-03,Slab Shuttering - F9,Not Started,4,4,6-Day Week,2027-09-28,2027-10-01,SUP-F9-02 (FS+0d),1
+3.10,Floor 9,GT10BLDG.2.1,SUP-F9-04,Slab Reinforcement - F9,Not Started,4,4,6-Day Week,2027-09-30,2027-10-05,SUP-F9-03 (SS+0d),1
+3.10,Floor 9,GT10BLDG.2.1,SUP-F9-05,Slab Concreting - F9,Not Started,1,1,6-Day Week,2027-10-06,2027-10-06,SUP-F9-04 (FS),1
+3.10,Floor 9,GT10BLDG.2.1,SUP-F9-06,De-shuttering - F9,Not Started,2,2,6-Day Week,2027-10-18,2027-10-19,SUP-F9-05 (FS+0d),1
+3.11,Floor 10,GT10BLDG.2.1,SUP-F10-01,Column Reinforcement - F10,Not Started,3,3,6-Day Week,2027-10-15,2027-10-19,SUP-F9-06 (FF),1
+3.11,Floor 10,GT10BLDG.2.1,SUP-F10-02,Column Concreting - F10,Not Started,1,1,6-Day Week,2027-10-20,2027-10-20,SUP-F10-01 (FS),1
+3.11,Floor 10,GT10BLDG.2.1,SUP-F10-03,Slab Shuttering - F10,Not Started,4,4,6-Day Week,2027-10-22,2027-10-27,SUP-F10-02 (FS+0d),1
+3.11,Floor 10,GT10BLDG.2.1,SUP-F10-04,Slab Reinforcement - F10,Not Started,4,4,6-Day Week,2027-10-26,2027-10-29,SUP-F10-03 (SS+0d),1
+3.11,Floor 10,GT10BLDG.2.1,SUP-F10-05,Slab Concreting - F10,Not Started,1,1,6-Day Week,2027-11-01,2027-11-01,SUP-F10-04 (FS),1
+3.11,Floor 10,GT10BLDG.2.1,SUP-F10-06,De-shuttering - F10,Not Started,2,2,6-Day Week,2027-11-11,2027-11-12,SUP-F10-05 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-GF-01,Block Work - GF,Not Started,6,6,6-Day Week,2027-01-18,2027-01-25,SUP-GF-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-GF-02,Internal Plastering - GF,Not Started,5,5,6-Day Week,2027-01-29,2027-02-04,MAS-GF-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F1-01,Block Work - F1,Not Started,6,6,6-Day Week,2027-02-25,2027-03-04,SUP-F1-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F1-02,Internal Plastering - F1,Not Started,5,5,6-Day Week,2027-03-10,2027-03-16,MAS-F1-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F2-01,Block Work - F2,Not Started,6,6,6-Day Week,2027-03-26,2027-04-02,SUP-F2-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F2-02,Internal Plastering - F2,Not Started,5,5,6-Day Week,2027-04-08,2027-04-14,MAS-F2-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F3-01,Block Work - F3,Not Started,6,6,6-Day Week,2027-04-26,2027-05-03,SUP-F3-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F3-02,Internal Plastering - F3,Not Started,5,5,6-Day Week,2027-05-07,2027-05-13,MAS-F3-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F4-01,Block Work - F4,Not Started,6,6,6-Day Week,2027-05-25,2027-06-01,SUP-F4-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F4-02,Internal Plastering - F4,Not Started,5,5,6-Day Week,2027-06-07,2027-06-11,MAS-F4-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F5-01,Block Work - F5,Not Started,6,6,6-Day Week,2027-06-23,2027-06-30,SUP-F5-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F5-02,Internal Plastering - F5,Not Started,5,5,6-Day Week,2027-07-06,2027-07-12,MAS-F5-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F6-01,Block Work - F6,Not Started,6,6,6-Day Week,2027-07-30,2027-08-06,SUP-F6-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F6-02,Internal Plastering - F6,Not Started,5,5,6-Day Week,2027-08-12,2027-08-18,MAS-F6-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F7-01,Block Work - F7,Not Started,6,6,6-Day Week,2027-08-30,2027-09-06,SUP-F7-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F7-02,Internal Plastering - F7,Not Started,5,5,6-Day Week,2027-09-10,2027-09-16,MAS-F7-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F8-01,Block Work - F8,Not Started,6,6,6-Day Week,2027-09-28,2027-10-05,SUP-F8-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F8-02,Internal Plastering - F8,Not Started,5,5,6-Day Week,2027-10-11,2027-10-15,MAS-F8-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F9-01,Block Work - F9,Not Started,6,6,6-Day Week,2027-10-27,2027-11-03,SUP-F9-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F9-02,Internal Plastering - F9,Not Started,5,5,6-Day Week,2027-11-09,2027-11-15,MAS-F9-01 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F10-01,Block Work - F10,Not Started,6,6,6-Day Week,2027-11-22,2027-11-29,SUP-F10-06 (FS+0d),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-F10-02,Internal Plastering - F10,Not Started,5,5,6-Day Week,2027-11-30,2027-12-06,MAS-F10-01 (FS),1
+4.0,Masonry & Plastering,GT10BLDG.3,MAS-EXT,External Plastering,Not Started,20,20,6-Day Week,2027-12-07,2028-01-03,MAS-F10-02 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-GF-01,Electrical Conduiting - GF,Not Started,4,4,6-Day Week,2027-01-26,2027-01-29,MAS-GF-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-GF-02,Plumbing Rough-in - GF,Not Started,4,4,6-Day Week,2027-01-26,2027-01-29,MAS-GF-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F1-01,Electrical Conduiting - F1,Not Started,4,4,6-Day Week,2027-03-05,2027-03-10,MAS-F1-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F1-02,Plumbing Rough-in - F1,Not Started,4,4,6-Day Week,2027-03-05,2027-03-10,MAS-F1-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F2-01,Electrical Conduiting - F2,Not Started,4,4,6-Day Week,2027-04-05,2027-04-08,MAS-F2-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F2-02,Plumbing Rough-in - F2,Not Started,4,4,6-Day Week,2027-04-05,2027-04-08,MAS-F2-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F3-01,Electrical Conduiting - F3,Not Started,4,4,6-Day Week,2027-05-04,2027-05-07,MAS-F3-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F3-02,Plumbing Rough-in - F3,Not Started,4,4,6-Day Week,2027-05-04,2027-05-07,MAS-F3-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F4-01,Electrical Conduiting - F4,Not Started,4,4,6-Day Week,2027-06-02,2027-06-07,MAS-F4-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F4-02,Plumbing Rough-in - F4,Not Started,4,4,6-Day Week,2027-06-02,2027-06-07,MAS-F4-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F5-01,Electrical Conduiting - F5,Not Started,4,4,6-Day Week,2027-07-01,2027-07-06,MAS-F5-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F5-02,Plumbing Rough-in - F5,Not Started,4,4,6-Day Week,2027-07-01,2027-07-06,MAS-F5-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F6-01,Electrical Conduiting - F6,Not Started,4,4,6-Day Week,2027-08-09,2027-08-12,MAS-F6-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F6-02,Plumbing Rough-in - F6,Not Started,4,4,6-Day Week,2027-08-09,2027-08-12,MAS-F6-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F7-01,Electrical Conduiting - F7,Not Started,4,4,6-Day Week,2027-09-07,2027-09-10,MAS-F7-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F7-02,Plumbing Rough-in - F7,Not Started,4,4,6-Day Week,2027-09-07,2027-09-10,MAS-F7-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F8-01,Electrical Conduiting - F8,Not Started,4,4,6-Day Week,2027-10-06,2027-10-11,MAS-F8-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F8-02,Plumbing Rough-in - F8,Not Started,4,4,6-Day Week,2027-10-06,2027-10-11,MAS-F8-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F9-01,Electrical Conduiting - F9,Not Started,4,4,6-Day Week,2027-11-04,2027-11-09,MAS-F9-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F9-02,Plumbing Rough-in - F9,Not Started,4,4,6-Day Week,2027-11-04,2027-11-09,MAS-F9-01 (FS),1
+5.1,Electrical,GT10BLDG.4.1,MEP-F10-01,Electrical Conduiting - F10,Not Started,4,4,6-Day Week,2027-11-30,2027-12-03,MAS-F10-01 (FS),1
+5.2,Plumbing,GT10BLDG.4.2,MEP-F10-02,Plumbing Rough-in - F10,Not Started,4,4,6-Day Week,2027-11-30,2027-12-03,MAS-F10-01 (FS),1
+5.3,HVAC / Fire Fighting,GT10BLDG.4.3,MEP-HVAC,HVAC Ducting,Not Started,15,15,6-Day Week,2027-11-15,2027-12-03,SUP-F10-06 (FS),1
+5.3,HVAC / Fire Fighting,GT10BLDG.4.3,MEP-FF,Fire Fighting Piping,Not Started,10,10,6-Day Week,2027-11-15,2027-11-26,SUP-F10-06 (FS),1
+6.1,Flooring,GT10BLDG.5.1,FIN-GF-01,Flooring (Tiling/Granite) - GF,Not Started,6,6,6-Day Week,2027-02-12,2027-02-19,MAS-GF-02 (FS+0d); MEP-GF-01 (FS); MEP-GF-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F1-01,Flooring (Tiling/Granite) - F1,Not Started,6,6,6-Day Week,2027-03-24,2027-03-31,MAS-F1-02 (FS+0d); MEP-F1-01 (FS); MEP-F1-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F2-01,Flooring (Tiling/Granite) - F2,Not Started,6,6,6-Day Week,2027-04-22,2027-04-29,MAS-F2-02 (FS+0d); MEP-F2-01 (FS); MEP-F2-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F3-01,Flooring (Tiling/Granite) - F3,Not Started,6,6,6-Day Week,2027-05-21,2027-05-28,MAS-F3-02 (FS+0d); MEP-F3-01 (FS); MEP-F3-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F4-01,Flooring (Tiling/Granite) - F4,Not Started,6,6,6-Day Week,2027-06-21,2027-06-28,MAS-F4-02 (FS+0d); MEP-F4-01 (FS); MEP-F4-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F5-01,Flooring (Tiling/Granite) - F5,Not Started,6,6,6-Day Week,2027-07-20,2027-07-27,MAS-F5-02 (FS+0d); MEP-F5-01 (FS); MEP-F5-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F6-01,Flooring (Tiling/Granite) - F6,Not Started,6,6,6-Day Week,2027-08-26,2027-09-02,MAS-F6-02 (FS+0d); MEP-F6-01 (FS); MEP-F6-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F7-01,Flooring (Tiling/Granite) - F7,Not Started,6,6,6-Day Week,2027-09-24,2027-10-01,MAS-F7-02 (FS+0d); MEP-F7-01 (FS); MEP-F7-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F8-01,Flooring (Tiling/Granite) - F8,Not Started,6,6,6-Day Week,2027-10-25,2027-11-01,MAS-F8-02 (FS+0d); MEP-F8-01 (FS); MEP-F8-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F9-01,Flooring (Tiling/Granite) - F9,Not Started,6,6,6-Day Week,2027-11-23,2027-11-30,MAS-F9-02 (FS+0d); MEP-F9-01 (FS); MEP-F9-02 (FS),3
+6.1,Flooring,GT10BLDG.5.1,FIN-F10-01,Flooring (Tiling/Granite) - F10,Not Started,6,6,6-Day Week,2027-12-14,2027-12-21,MAS-F10-02 (FS+0d); MEP-F10-01 (FS); MEP-F10-02 (FS),3
+6.2,Painting,GT10BLDG.5.2,FIN-PAINT-IN,Painting - Internal,Not Started,10,10,6-Day Week,2027-12-22,2028-01-04,FIN-GF-01 (FS); FIN-F1-01 (FS); FIN-F2-01 (FS); FIN-F3-01 (FS); FIN-F4-01 (FS); FIN-F5-01 (FS); FIN-F6-01 (FS); FIN-F7-01 (FS); FIN-F8-01 (FS); FIN-F9-01 (FS); FIN-F10-01 (FS),11
+6.2,Painting,GT10BLDG.5.2,FIN-PAINT-EX,Painting - External,Not Started,15,15,6-Day Week,2028-01-04,2028-01-24,MAS-EXT (FS),1
+6.3,Doors / Windows,GT10BLDG.5.3,FIN-DOORS,Doors & Windows Fixing,Not Started,10,10,6-Day Week,2028-01-05,2028-01-18,FIN-PAINT-IN (FS),1
+7.0,Handover & Testing,GT10BLDG.6,HO-010,MEP Testing & Commissioning,Not Started,10,10,6-Day Week,2027-12-06,2027-12-17,MEP-FF (FS); MEP-HVAC (FS); MEP-F10-01 (FS); MEP-F10-02 (FS),4
+7.0,Handover & Testing,GT10BLDG.6,HO-020,Snagging & Final Cleaning,Not Started,7,7,6-Day Week,2028-01-25,2028-02-02,HO-010 (FS); FIN-DOORS (FS); FIN-PAINT-EX (FS),3
+7.0,Handover & Testing,GT10BLDG.6,HO-030,Final Handover,Not Started,2,2,6-Day Week,2028-02-03,2028-02-04,HO-020 (FS),1

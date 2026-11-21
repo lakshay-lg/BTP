@@ -1,0 +1,28 @@
+{% macro rs(n) %}₹{{ "{:,.2f}".format(n) }}{% endmacro %}
+<section class="sheet cash-report">
+  <div class="sheet-tools"><div><h2>Monthly cash flow</h2><p>Work is billed at month end. Receipts follow {{ fields.lag }} days later with {{ fields.retention }}% retention.</p></div><a class="text-action" href="#review">Edit forecast inputs</a></div>
+  <dl class="metrics">
+    <div><dt>Scheduled work value</dt><dd>{{ rs(cash.dated) }}</dd></div>
+    <div><dt>Value awaiting dates or allocation</dt><dd>{{ rs(cash.undated) }}</dd></div>
+    <div><dt>Rows awaiting INR prices</dt><dd>{{ cash.unpriced }}</dd></div>
+  </dl>
+  {% if cash.months %}
+  {% set scale = [cash.months|map(attribute='work')|map('abs')|max, cash.months|map(attribute='receipts')|map('abs')|max, 1]|max %}
+  {% set signed = cash.months|selectattr('work','lt',0)|list or cash.months|selectattr('receipts','lt',0)|list %}
+  <figure class="plot"><div class="plot-title"><h3>Billing and receipts</h3><div class="plot-key"><span>Work billed</span><span>Receipts</span></div></div>
+    <div class="monthly-plot" tabindex="0" aria-label="Monthly billing and receipts chart">
+    {% for m in cash.months %}<div class="month-line"><strong>{{ m.month.strftime('%b %Y') }}</strong><div>
+      {% for key,label in [('work','Work billed'),('receipts','Receipts')] %}{% set value=m[key] %}
+      <div class="cash-track {{ 'signed' if signed }}" title="{{ label }} · {{ rs(value) }}"><i class="{{ key }}" style="width:{{ (50 if signed else 100)*value|abs/scale }}%;{{ 'right:50%' if value<0 else 'left:50%' if signed else 'left:0' }}"></i><span class="sr">{{ label }} {{ rs(value) }}</span></div>
+      {% endfor %}</div></div>{% endfor %}
+    </div><figcaption class="plot-foot">Scale {{ rs(-scale) if signed else '₹0' }} to {{ rs(scale) }} · {{ fields.week }} working days per week from {{ fields.start }}</figcaption>
+  </figure>
+  <dl class="metrics compact"><div><dt>Forecast receipts</dt><dd>{{ rs(cash.receipts) }}</dd></div>
+  {% if cash.retained %}<div><dt>Retention outstanding</dt><dd>{{ rs(cash.retained) }}</dd></div>{% endif %}
+  {% if cash.funding is not none %}<div><dt>Peak month-end funding need</dt><dd>{{ rs(cash.funding) }}</dd></div>{% endif %}</dl>
+  {% else %}<p class="empty">Monthly amounts become available when a dated package has a known INR value. <a href="#schedule">Check package timing</a> or <a href="#review">review the source rates</a>.</p>{% endif %}
+</section>
+{% if cash.months %}<section class="sheet"><div class="sheet-tools"><div><h2>Monthly ledger</h2><p>All amounts in Indian rupees.</p></div></div>
+<div class="data-scroll ledger" aria-label="Monthly forecast figures" tabindex="0"><table><thead><tr><th>Month</th><th>Work billed</th><th>Receipts</th><th>Retention withheld</th><th>Retention released</th>{% if cash.funding is not none %}<th>Estimated spend</th><th>Net flow</th><th>Closing balance</th>{% endif %}</tr></thead>
+<tbody>{% for m in cash.months %}<tr><th scope="row">{{ m.month.strftime('%b %Y') }}</th>{% for key in ['work','receipts','held','released'] %}<td>{{ rs(m[key]) }}</td>{% endfor %}{% if cash.funding is not none %}{% for key in ['cost','net','balance'] %}<td>{{ rs(m[key]) }}</td>{% endfor %}{% endif %}</tr>{% endfor %}</tbody></table></div>
+</section>{% endif %}

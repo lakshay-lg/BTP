@@ -10,3 +10,13 @@ exports/
 .playwright-cli/
 .worktrees/
 .DS_Store
+
+# Kept local only: documentation, report, raw source files, private data
+docs/
+report/
+datasets/**/raw/
+datasets/**/*.md
+datasets/testing_boqs/dwss_office_staff_quarter_boq.csv
+.agents/
+.aws/
+.codex/

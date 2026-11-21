@@ -1,0 +1,41 @@
+<form method="post" action="{{ url_for(request.endpoint) }}" enctype="multipart/form-data" class="review-form"
+      data-schedule-url="{{ url_for('residential_predict') }}" data-cash-url="{{ url_for('residential_cashflow') }}">
+  <input type="hidden" name="building" value="{{ building }}">
+  <input type="hidden" name="scope" value="{{ scope }}"><input type="hidden" name="boq" value="{{ name }}"><input type="hidden" name="fingerprint" value="{{ result.fingerprint }}">
+  <section class="sheet settings"><h2>Forecast assumptions</h2>
+    {% include 'cash_terms.html' %}
+    {% if not result.library_boq %}<label class="check"><input type="checkbox" name="source_inr" {% if declared_inr %}checked{% endif %}> Uploaded prices are in INR</label>{% endif %}
+    {% if needs_upload %}<label class="field">Reattach the original BOQ to apply changes <input type="file" name="file" accept=".csv,.xlsx,.xlsm" required></label>{% endif %}
+    <button class="primary">Recalculate schedule and cash flow</button>
+  </section>
+  <section class="sheet"><div class="sheet-tools"><div><h2>Source row review</h2><p>For unresolved rows, Ask Gemini sends the description, headings and unit to Google. Stage or edit its suggestion, preview schedule changes, then apply your decisions.</p></div></div>
+    <div class="review-filter" hidden>
+      <label class="field">Show rows <select id="review-filter"><option value="all">All rows</option><option value="mapping">Mapping needed</option>{% if cash %}<option value="price">INR price needed</option>{% endif %}<option value="norm">Duration evidence needed</option></select></label>
+      <output id="visible-count" aria-live="polite"></output>
+    </div>
+    <div class="data-scroll review-table" tabindex="0" aria-label="Source items and editable decisions"><table><thead><tr><th>Source item</th><th>Mapping and duration evidence</th><th>Valuation</th><th>Approved INR unit rate</th><th>Package override</th></tr></thead>
+    <tbody>{% for r in result.rows %}
+      {% set value = cash.valuation[r.id] if cash else none %}
+      <tr data-flags="{{ 'mapping' if not r.package }} {{ 'price' if value and value.amount is none }} {{ 'norm' if r.effort is defined and r.effort is none }}">
+        <td><small>{{ r.id }}</small>{{ r.name }}{% if r.context %}<small>Heading · {{ r.context }}</small>{% endif %}{% if r.quantity is not none %}<small>{{ r.quantity }} {{ r.source_unit }} ({{ r.unit }})</small>{% endif %}</td>
+        <td><strong>{{ r.package|replace('_',' ')|title if r.package else 'Needs mapping' }}</strong><small>{{ r.activity or '' }} {{ r.reason }}</small>
+        {% if r.effort is defined %}<small>{{ r.norm_code ~ ' · ' ~ r.effort|round(3) ~ ' gang-days' if r.effort is not none else 'Duration norm pending' }}</small>{% endif %}</td>
+        <td data-label="Valuation">{{ r.amount if r.amount is not none else 'Unpriced' }} <small>Source amount</small>{% if value %}<small>{% if value.amount is not none %}₹{{ "{:,.2f}".format(value.amount) }} · {% endif %}{{ value.basis }} · {{ value.timing }}</small>{% endif %}</td>
+        <td data-label="Approved INR unit rate">{% if r.quantity is not none %}<input aria-label="INR rate for {{ r.id }}" type="number" min="0" step="any" name="rate:{{ r.id }}" value="{{ rates.get(r.id,'') }}">{% else %}No quantity{% endif %}</td>
+        <td data-label="Package override"><input aria-label="Package for {{ r.id }}" name="review:{{ r.id }}" list="package-choices" value="{{ (draft_packages|default(result.reviewed)).get(r.id,'') }}">
+          {% if not r.package %}<button type="button" class="ask-gemini" data-row='{{ dict(description=r.name,context=r.context,unit=r.unit)|tojson }}'>Ask Gemini</button>
+          <label class="scope-clarification" hidden>Scope from drawing or specification<textarea maxlength="1500" placeholder="Add the confirmed detail, then ask Gemini again."></textarea></label>
+          <output class="suggestion" aria-live="polite"></output><button type="button" class="stage-suggestion" hidden>Stage suggested package</button>{% endif %}
+          {% if r.quantity and r.quantity > 0 and r.unit %}<details><summary>Planner assumptions</summary>
+          <label>Approved crew output ({{ r.unit }}/gang-day)<input type="number" min="0" step="any" name="output:{{ r.id }}" value="{{ outputs.get(r.id,'') }}"></label>
+          <label>Quantity split (source units)<textarea name="split:{{ r.id }}" rows="3" placeholder="4 | SUBSTRUCTURE | footing | F1">{{ splits.get(r.id,'') }}</textarea></label>
+          <small>One line per allocation: quantity | zone | element | work area. Together they must equal {{ r.quantity }}. Elements: footing, column, beam/slab, wall, stairs. Element and area can be blank. Zones: FLOOR_0, FLOOR_1, …, SUBSTRUCTURE, PLINTH, SUPERSTRUCTURE, ROOF_TERRACE, EXTERNAL, PRECON, UNSPECIFIED.</small></details>{% endif %}</td>
+      </tr>{% endfor %}</tbody></table></div>
+    <datalist id="package-choices">{% for p in result.packages %}<option value="{{ p }}">{% endfor %}</datalist>
+    <div class="save-row"><button type="button" id="preview-decisions">Preview date changes</button>
+    <div id="date-changes" role="status"></div><button class="primary">Apply row changes</button></div>
+  </section>
+</form>
+{% if name and boq_rows %}<details class="evidence"><summary>Original BOQ · {{ boq_rows|length }} rows</summary>{% include 'boq_table.html' %}</details>{% endif %}
+
+<script type="application/json" id="current-dates">[{% for n in result.graph.nodes.values() %}{{ [n.name,[n.es,n.ef]]|tojson }}{{ "," if not loop.last }}{% endfor %}]</script>

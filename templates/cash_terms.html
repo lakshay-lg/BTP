@@ -1,0 +1,8 @@
+<div class="terms-grid">
+  <label class="field">Project start <input type="date" name="start" value="{{ fields.start }}" required></label>
+  <label class="field">Working week <select name="week">{% for n in ['5','6','7'] %}<option value="{{ n }}" {% if fields.week==n %}selected{% endif %}>{{ n }} days, from Monday</option>{% endfor %}</select></label>
+  <label class="field">Payment delay (days after month end) <input type="number" name="lag" value="{{ fields.lag }}" min="0" required></label>
+  <label class="field">Retention (%) <input type="number" name="retention" value="{{ fields.retention }}" min="0" max="100" step="any" required></label>
+  <label class="field">Retention release (optional) <input type="date" name="release" value="{{ fields.release }}"></label>
+  <label class="field">Cost as % of work value (optional) <input type="number" name="cost" min="0" step="any" value="{{ fields.cost }}"></label>
+</div>

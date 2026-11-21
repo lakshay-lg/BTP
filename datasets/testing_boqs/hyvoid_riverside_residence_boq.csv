@@ -1,0 +1,32 @@
+Item,Section,Description,Unit,Quantity,Rate,Amount,Waste_Rate,Material_Rate,Labour_Rate,Equip_Sub_Rate,Drawing_Ref,Location
+EX-001,01 - Excavation & Earthwork,"Site strip topsoil (6"" depth) & stockpile on site",sq ft,3200.0,1.3,4160.0,0.05,0.0,0.45,0.85,C-101,Site Footprint
+EX-002,01 - Excavation & Earthwork,Basement bulk excavation & ramp formation,cu yd,460.0,16.7,7682.0,0.05,0.0,2.5,14.2,S-101,Basement Level
+EX-003,01 - Excavation & Earthwork,Granular B backfill around foundation & compaction,ton,185.0,43.0768,7969.21,0.08,24.5,6.0,8.5,S-102,Perimeter Wall
+FT-001,02 - Concrete & Footings,"Continuous strip footings (24""x10"", 25 MPa Concrete)",cu yd,24.0,314.13,7539.12,0.05,195.0,65.0,28.0,S-103,Perimeter Foundation
+FT-002,02 - Concrete & Footings,15M reinforcing rebar for footings & column pads,lf,1420.0,3.3179,4711.39,0.06,1.85,1.2,0.0,S-103,Foundation Footings
+FW-001,03 - Foundation Walls,"Poured concrete foundation walls (8"" thick, 8ft height)",cu yd,48.0,381.4879,18311.42,0.04,215.0,95.0,45.0,S-104,Basement Enclosure
+FW-002,03 - Foundation Walls,Bituminous damp-proofing & dimple drainage membrane,sq ft,1680.0,2.5943,4358.42,0.05,1.45,0.95,0.0,A-201,Exterior Wall Faces
+SL-001,04 - Concrete Slab,"Basement concrete floor slab (4"" thick with 6x6 wire mesh)",sq ft,1050.0,9.2932,9757.86,0.05,4.8,2.75,1.1,S-105,Basement Floor
+SL-002,04 - Concrete Slab,"4"" crushed stone sub-base layer & 10 mil poly vapor retarder",sq ft,1050.0,2.5746,2703.37,0.08,1.35,0.65,0.35,S-105,Under Slab
+FR-001,05 - Wood Framing & Structure,"2x6 exterior load-bearing wall framing @ 16"" O.C.",sq ft,2450.0,12.1159,29683.86,0.07,6.85,4.2,0.0,A-102,1st & 2nd Floors
+FR-002,05 - Wood Framing & Structure,"Engineered I-Joist floor system (11-7/8"" with 3/4"" T&G subfloor)",sq ft,1850.0,13.1256,24282.36,0.05,8.4,3.6,0.0,S-201,Main & Upper Floor
+FR-003,05 - Wood Framing & Structure,"Engineered wood roof truss package & 1/2"" OSB sheathing",sq ft,1450.0,17.1864,24920.28,0.05,9.6,4.8,1.5,S-202,Roof Structure
+RF-001,06 - Roofing & Waterproofing,Architectural asphalt shingles (30-year lifetime rating),sq ft,1650.0,5.2482,8659.53,0.1,2.65,2.1,0.0,A-301,Pitched Roof Area
+RF-002,06 - Roofing & Waterproofing,"Synthetic underlayment, ice & water shield, drip edges",sq ft,1650.0,1.7273,2850.05,0.05,0.95,0.65,0.0,A-301,Eaves & Valleys
+IN-001,07 - Thermal Insulation & Vapor Barrier,R-24 batt insulation for 2x6 exterior walls + 6 mil poly,sq ft,2450.0,2.8345,6944.53,0.05,1.75,0.85,0.0,A-401,Exterior Envelope
+IN-002,07 - Thermal Insulation & Vapor Barrier,R-50 blown-in cellulose attic insulation,sq ft,1250.0,2.8144,3518.0,0.05,1.6,0.75,0.25,A-401,Attic Space
+DW-001,08 - Drywall & Gypsum Board,"1/2"" drywall on walls & ceilings (taped, 3-coat finish to Level 4)",sq ft,6800.0,3.308,22494.4,0.08,1.25,1.85,0.0,A-501,All Living Spaces
+FN-001,09 - Interior & Exterior Finishes,Engineered hardwood flooring (main floor living & dining),sq ft,950.0,11.7981,11208.18,0.08,7.2,3.4,0.0,A-502,Main Level
+FN-002,09 - Interior & Exterior Finishes,Porcelain floor & wall tile in master & powder bathrooms,sq ft,380.0,16.898,6421.24,0.1,8.5,6.8,0.0,A-503,Bathrooms
+FN-003,09 - Interior & Exterior Finishes,"Interior trim package (doors, baseboard 5-1/4"", casings, hardware)",lot,1.0,14325.6,14325.6,0.05,8400.0,4800.0,0.0,A-504,Throughout House
+PL-001,10 - Plumbing Systems,Complete rough-in piping (PEX water lines & PVC DWV stacks),lot,1.0,11012.8,11012.8,0.05,4200.0,5600.0,650.0,M-101,Basement to 2nd Flr
+PL-002,10 - Plumbing Systems,"Fixture trim package (toilets, sinks, tubs, faucets, tankless water heater)",lot,1.0,10111.2,10111.2,0.05,6800.0,2400.0,0.0,M-102,Kitchen & Baths
+HV-001,11 - HVAC & Ventilation,High-efficiency 96% AFUE gas furnace & 2.5-ton AC condenser,lot,1.0,11314.8,11314.8,0.05,7200.0,2800.0,350.0,M-201,Mechanical Room
+HV-002,11 - HVAC & Ventilation,Supply & return sheet metal ductwork + HRV system installation,lot,1.0,7282.4,7282.4,0.05,3600.0,3200.0,0.0,M-202,Distribution Run
+EL-001,12 - Electrical & Low Voltage,"200A main service panel, copper wiring, standard LED recessed pots",lot,1.0,13940.6,13940.6,0.05,5900.0,6800.0,450.0,E-101,Whole House
+EL-002,12 - Electrical & Low Voltage,"Low voltage structured cabling (Cat6, TV, security pre-wire)",lot,1.0,2844.3,2844.3,0.05,1450.0,1200.0,0.0,E-102,Whole House
+EX-CL01,13 - Exterior Cladding & Windows,Triple-pane Low-E vinyl window package & insulated exterior doors,lot,1.0,23111.0,23111.0,0.05,16500.0,3800.0,600.0,A-202,Exterior Openings
+EX-CL02,13 - Exterior Cladding & Windows,Fiber cement lap siding & stone veneer accent on front elevation,sq ft,2200.0,9.8023,21565.02,0.06,4.85,4.25,0.0,A-203,Exterior Facades
+DK-001,14 - Deck & Porch Construction,Rear composite deck (14x16 ft) with aluminum baluster railing,sq ft,224.0,41.783,9359.39,0.05,24.5,14.0,0.0,A-105,Rear Yard
+DR-001,15 - Driveway & Concrete Flatwork,Poured concrete double driveway with broom finish & front walkway,sq ft,750.0,12.0308,9023.1,0.05,6.2,3.8,1.2,C-102,Front Approach
+LS-001,16 - Landscaping & Site Finishes,"Final grading, premium Kentucky Bluegrass sodding & foundation shrubs",lot,1.0,7305.6,7305.6,0.05,3400.0,2800.0,650.0,L-101,Front & Rear Yards

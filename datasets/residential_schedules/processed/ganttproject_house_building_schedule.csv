@@ -1,0 +1,17 @@
+Task_ID,WBS_Phase,Task_Name,Is_Milestone,Duration_Days,Start_Date,Completion_Pct,Predecessors,Assigned_Resources
+9,Architectural design,Create draft of architecture,False,10,2024-05-27,100,,Jack House (50.0%); Michelangelo (100.0%)
+10,Architectural design,Prepare construction documents,False,15,2024-06-10,75,9 (FS),Michelangelo (100.0%)
+17,Architectural design,Agreement on architectural plan,True,0,2024-07-01,0,10 (FS),
+12,Interior design,Pre-design,False,5,2024-06-10,100,9 (FS),Jack House (100.0%); Michelangelo (50.0%)
+13,Interior design,Furniture selection,False,5,2024-06-17,0,12 (FS),Jack House (100.0%)
+14,Interior design,Equipment planning,False,5,2024-06-17,0,12 (FS),Jack House (50.0%); Michelangelo (50.0%)
+1,Construction phase,Foundation building,False,15,2024-07-01,0,17 (FS),John Black (100.0%); Tom White (100.0%); George Brown (100.0%); John Silver (100.0%)
+2,Construction phase,Ground Floor building,False,20,2024-07-22,0,1 (FS),Tom White (100.0%); Peter Green (100.0%); George Brown (100.0%); John Silver (100.0%)
+4,Construction phase,First Floor building,False,20,2024-08-19,0,2 (FS),Tom White (100.0%); Peter Green (100.0%); George Brown (100.0%); John Silver (100.0%)
+5,Construction phase,Roof,False,10,2024-09-16,0,4 (FS),Tom White (100.0%); John Silver (100.0%)
+16,Construction phase,Connect to communications,False,10,2024-09-30,0,18 (FS),John Black (100.0%); Peter Green (100.0%)
+18,Construction phase,Construction completed,True,0,2024-09-30,0,5 (FS),
+6,Decoration phase,Walls,False,5,2024-09-30,0,11 (FS); 18 (FS),Tom White (100.0%); Peter Green (100.0%); George Brown (100.0%); John Silver (100.0%)
+15,Decoration phase,Furniture,False,3,2024-10-07,0,6 (FS),Jack House (100.0%); Tom White (100.0%)
+20,Decoration phase,Bring your family here,True,0,2024-10-14,0,7 (FS); 15 (FS),
+49,Root,GanttProject 3.3,True,0,2024-05-27,0,,

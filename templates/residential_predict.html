@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Cash flow' if cash_mode else 'BOQ model' }} · BuildFlow</title>
+  <link rel="icon" href="data:,">
+  {% for css in ['residential','workspace-nav','analysis'] %}<link rel="stylesheet" href="{{ url_for('static', filename=css ~ '.css') }}">{% endfor %}
+  <script defer src="{{ url_for('static', filename='analysis.js') }}"></script>
+</head>
+<body class="analysis-page">
+<a class="skip" href="#main">Skip to analysis</a>
+{% include 'workspace_nav.html' %}
+<main id="main" class="analysis" data-default="{{ 'review' if result and error else 'cash-flow' if cash_mode else 'schedule' }}">
+{% if error %}<p class="problem" role="alert">{{ error }}</p>{% endif %}
+{% if not result %}
+  <header class="analysis-head"><h1>{{ 'Residential cash flow' if cash_mode else 'BOQ schedule model' }}</h1>
+    <p>{{ 'Forecast when residential work is billed and when payments arrive.' if cash_mode else 'Build a package schedule from a residential bill of quantities and published project schedules.' }}</p>
+  </header>
+  <div class="intake-layout">
+    <form id="boq-intake" class="intake sheet" method="post" enctype="multipart/form-data">
+      <h2>Choose a bill of quantities</h2>
+      <fieldset class="choice"><legend>Schedule evidence</legend>
+        {% for value,label in [('india','India only'),('mixed','Mixed')] %}
+        <label><input type="radio" name="scope" value="{{ value }}" {% if scope==value %}checked{% endif %}>{{ label }}</label>{% endfor %}
+        <small>Mixed includes international schedules. Cash flow uses INR in both modes.</small>
+      </fieldset>
+      <fieldset class="choice"><legend>BOQ source</legend>
+        {% for value,label in [('library','Project library'),('upload','Upload file')] %}
+        <label><input type="radio" name="source" value="{{ value }}" {% if source==value %}checked{% endif %}>{{ label }}</label>{% endfor %}
+      </fieldset>
+      <div data-source="library"><label class="field">Library project
+        <select name="boq"><option value="">Select a residential BOQ</option>
+        {% for testing, label in [(true, 'Testing BOQs · no published schedule'), (false, 'BOQs with published schedules')] %}
+        <optgroup label="{{ label }}">
+          {% for file in titles if (file in testing_files) == testing %}<option value="{{ file }}" data-domestic="{{ 'yes' if file in domestic_files else 'no' }}" {% if name==file %}selected{% endif %}>{{ titles[file] }}</option>{% endfor %}
+        </optgroup>
+        {% endfor %}
+        </select></label></div>
+      <div data-source="upload"><label class="field">BOQ file <input type="file" name="file" accept=".csv,.xlsx,.xlsm"></label>
+        {% if buildings %}<label class="field">Building <select name="building">{% for b in buildings %}<option value="{{ b }}">{{ b or "Other rows" }}</option>{% endfor %}</select></label>{% endif %}
+        <small>CSV or Excel workbook (.xlsx, .xlsm), up to 20 MB.</small>
+        <label class="check"><input type="checkbox" name="source_inr" {% if declared_inr %}checked{% endif %}> Uploaded prices are in INR</label>
+      </div>
+      {% if cash_mode %}<details class="assumptions" {% if error %}open{% endif %}><summary>Forecast assumptions</summary>{% include 'cash_terms.html' %}</details>{% endif %}
+      <button class="primary">{{ 'Forecast cash flow' if cash_mode else 'Predict schedule' }}</button>
+    </form>
+    {% if preview_rows %}
+    <section class="sample">
+      <div><span class="sample-type">{{ 'Selected project' if name else 'Sample BOQ' }}</span><h2>{{ titles[preview] }}</h2>
+      <p>{{ preview_rows|length }} source rows</p></div>
+      <table><caption>First {{ [3, preview_rows|length]|min }} items</caption><thead><tr><th>Work description</th><th>Quantity</th></tr></thead><tbody>
+      {% for r in preview_rows[:3] %}<tr><td>{{ r.Description|truncate(95,true) }}</td><td>{{ r.Quantity or '—' }} {{ r.Unit or '' }}</td></tr>{% endfor %}
+      </tbody></table>
+      <div><button type="submit" form="boq-intake" name="sample" value="{{ preview }}" class="sample-action">{{ 'Forecast this BOQ' if cash_mode else 'Model this BOQ' }}</button></div>
+    </section>
+    {% endif %}
+  </div>
+  {% if name and boq_rows %}<details class="evidence"><summary>Full source BOQ</summary>{% include 'boq_table.html' %}</details>{% endif %}
+{% else %}
+  <header class="analysis-head report-head"><div><p class="source-line">Residential BOQ · {{ 'India only' if scope=='india' else 'Mixed evidence' }}</p><h1>{{ titles.get(filename, filename) }}</h1><small>{{ filename }}{% if building %} · {{ building }}{% endif %} · {{ result.rows|length }} extracted rows</small></div>
+    <a class="secondary-action" href="{{ url_for(request.endpoint, scope=scope) }}">Choose another BOQ</a>
+  </header>
+  <nav class="report-nav" aria-label="Analysis views">
+    {% for id,label in [('schedule','Package schedule'),('network','CPM network'),('cash-flow','Cash flow'),('review','Review inputs')] %}
+    <a href="#{{ id }}">{{ label }}</a>{% endfor %}
+  </nav>
+  <div id="schedule" data-panel>{% include 'package_schedule.html' %}</div>
+  <div id="network" data-panel>
+    {% with graph=result.display_graph if not result.display_graph.error else result.graph,issues=result.issues %}{% include 'network.html' %}{% endwith %}
+    <details class="evidence"><summary>Proposed dependencies ({{ result.edges|length }})</summary>
+    <ul>{% for e in result.edges %}<li>{{ e.p }} → {{ e.s }} · {{ e.rel }} · {{ 'lag pending' if e.pending else ('%+g days'|format(e.lag)) }} · {{ e.evidence }}</li>{% else %}<li>No published links transferred to these packages.</li>{% endfor %}</ul></details>
+    {% if result.reference_skips %}<details class="evidence"><summary>Skipped reference links</summary>{% for project, skips in result.reference_skips.items() %}<details><summary>{{ project }} · {{ skips|length }}</summary><ul>{% for skip in skips %}<li>{{ skip }}</li>{% endfor %}</ul></details>{% endfor %}</details>{% endif %}
+  </div>
+  <div id="cash-flow" data-panel>{% if cash %}{% include 'residential_cashflow.html' %}{% else %}<p class="problem">Update the forecast inputs to calculate monthly amounts. <a href="#review">Review inputs</a></p>{% endif %}</div>
+  <div id="review" data-panel>{% include 'forecast_review.html' %}</div>
+{% endif %}
+</main>
+</body></html>

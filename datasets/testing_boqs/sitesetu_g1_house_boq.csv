@@ -1,0 +1,49 @@
+Item,Section,Description,Unit,Quantity,Rate,Amount,Notes
+1.1,1. Earthwork,Excavation in pits for footings,m³,314.041,,,"derived from footing boxes — footing plan + 0.3 m working space each side, ground z=0.0 to underside of blinding Assumption: natural ground level not printed — assumed at project ±0.00; confirm"
+1.2,1. Earthwork,PCC blinding 50 mm under footings,m³,18.331,,,derived — pit plan x blinding thickness
+1.3,1. Earthwork,Backfill around footings,m³,240.579,,,derived — excavation - footing - blinding
+2.1,2. Reinforced concrete,Isolated footings,m³,55.397,,,structural footing layout — sum of 73 mesh volumes
+2.2,2. Reinforced concrete,Columns — Foundation,m³,1.896,,,column keys + column details — sum of 22 mesh volumes
+2.3,2. Reinforced concrete,Columns — Ground floor,m³,3.3,,,column keys + column details — sum of 17 mesh volumes
+2.4,2. Reinforced concrete,Columns — First floor,m³,1.56,,,column keys + column details — sum of 9 mesh volumes
+2.5,2. Reinforced concrete,First-floor beams 200x450,m³,5.211,,,structural slab/beam sheets and beam details — sum of 11 mesh volumes
+2.6,2. Reinforced concrete,Roof beams 200x300,m³,2.148,,,structural slab/beam sheets and beam details — sum of 5 mesh volumes
+2.7,2. Reinforced concrete,Slab — Ground floor,m³,22.139,,,structural slab sheets (net of beam and column footprints) — sum of 7 mesh volumes
+2.8,2. Reinforced concrete,Slab — First floor,m³,22.347,,,structural slab sheets (net of beam and column footprints) — sum of 24 mesh volumes
+2.9,2. Reinforced concrete,Slab — Roof,m³,11.293,,,structural slab sheets (net of beam and column footprints) — sum of 14 mesh volumes
+2.10,2. Reinforced concrete,RC stairs (flights + landings),m³,4.127,,,architectural plans and section; structural stair sheet quarantined — sum of 5 mesh volumes
+3.1,3. Formwork / shuttering,Footing sides,m²,249.586,,,derived from element boxes — 4 sides x depth
+3.2,3. Formwork / shuttering,Column faces,m²,119.375,,,derived from element boxes — 4 faces x height
+3.3,3. Formwork / shuttering,Beam sides and soffit,m²,493.686,,,derived from element boxes — 2 sides + soffit x length
+3.4,3. Formwork / shuttering,Slab soffit and edges,m²,884.023,,,derived from element boxes — soffit + edges
+4.1,4. Masonry walls,Walls — Ground floor,m³,58.938,,,architectural plans — sum of 32 mesh volumes
+4.2,4. Masonry walls,Walls — First floor,m³,43.406,,,architectural plans — sum of 22 mesh volumes
+4.3,4. Masonry walls,Walls — Roof,m³,9.036,,,architectural plans — sum of 5 mesh volumes
+4.4,4. Masonry walls,"Wall plaster area, both faces (gross)",m²,1345.196,,,"derived — 2 x length x height per wall, openings not deducted"
+5.1,5. Doors and windows,Door 900 x 2400 mm,nos,7.0,,,traced on calibrated plans — count
+5.2,5. Doors and windows,Door 800 x 2400 mm,nos,4.0,,,traced on calibrated plans — count
+5.3,5. Doors and windows,Door 802 x 2400 mm,nos,1.0,,,traced on calibrated plans — count
+5.4,5. Doors and windows,Door 6467 x 3140 mm,nos,1.0,,,traced on calibrated plans — count
+5.5,5. Doors and windows,Door 2400 x 2400 mm,nos,1.0,,,traced on calibrated plans — count
+5.6,5. Doors and windows,Door 736 x 2400 mm,nos,1.0,,,traced on calibrated plans — count
+5.7,5. Doors and windows,Door 1300 x 2400 mm,nos,1.0,,,traced on calibrated plans — count
+5.8,5. Doors and windows,Window 800 x 400 mm,nos,3.0,,,traced on calibrated plans — count
+5.9,5. Doors and windows,Window 2460 x 600 mm,nos,2.0,,,traced on calibrated plans — count
+5.10,5. Doors and windows,Window 3000 x 600 mm,nos,2.0,,,traced on calibrated plans — count
+5.11,5. Doors and windows,Window 2600 x 600 mm,nos,2.0,,,traced on calibrated plans — count
+5.12,5. Doors and windows,Window 387 x 3140 mm,nos,2.0,,,traced on calibrated plans — count
+5.13,5. Doors and windows,Window 368 x 3140 mm,nos,2.0,,,traced on calibrated plans — count
+5.14,5. Doors and windows,Window 1500 x 400 mm,nos,2.0,,,traced on calibrated plans — count
+5.15,5. Doors and windows,Window 600 x 2950 mm,nos,2.0,,,traced on calibrated plans — count
+5.16,5. Doors and windows,Window 1206 x 2000 mm,nos,2.0,,,traced on calibrated plans — count
+5.17,5. Doors and windows,Window 1800 x 2000 mm,nos,2.0,,,traced on calibrated plans — count
+5.18,5. Doors and windows,Window 2400 x 2000 mm,nos,2.0,,,traced on calibrated plans — count
+5.19,5. Doors and windows,Window 1160 x 2750 mm,nos,2.0,,,traced on calibrated plans — count
+5.20,5. Doors and windows,Window 1200 x 2000 mm,nos,2.0,,,traced on calibrated plans — count
+5.21,5. Doors and windows,Window 4274 x 2000 mm,nos,1.0,,,traced on calibrated plans — count
+5.22,5. Doors and windows,Window 2500 x 1600 mm,nos,1.0,,,traced on calibrated plans — count
+5.23,5. Doors and windows,Window 4000 x 2000 mm,nos,1.0,,,traced on calibrated plans — count
+5.24,5. Doors and windows,Window 2400 x 2100 mm,nos,1.0,,,traced on calibrated plans — count
+5.25,5. Doors and windows,Window 2400 x 1600 mm,nos,1.0,,,traced on calibrated plans — count
+6.1,6. Railings and balustrades,Railings and balustrades,m,43.677,,,architectural plans/elevations — run length
+7.1,7. Roof,Roof and canopy members,m,48.851,,,plans + elevations — member length

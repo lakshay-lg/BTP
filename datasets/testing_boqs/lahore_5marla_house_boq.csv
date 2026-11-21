@@ -1,0 +1,25 @@
+Item,Section,Description,Unit,Quantity,Rate,Amount,Source_Rate,Rate_Basis
+1,excavation,excavation,cft,935.516,7.6193,7128.02,7623.55,1000 cft
+2,conrete,conrete,cft,915.34,229.7775,210324.54,22977.75,100cft
+3,"Pacca brick work in foundation and plinth in:-(cement, sand mortar(1:4))","Pacca brick work in foundation and plinth in:-(cement, sand mortar(1:4))",cft,1065.228,270.275,287904.5,27027.5,100cft
+4,paint exterior coat 2,paint exterior coat 2,sft,1520.21,9.6085,14606.94,960.85,100sft
+5,paint exterior coat 1,paint exterior coat 1,sft,1520.21,19.574,29756.59,1957.4,100sft
+6,"Pacca brick work in ground floor (cement, sand mortar(1:4))","Pacca brick work in ground floor (cement, sand mortar(1:4))",cft,1402.532,237.076,332506.68,23707.6,100cft
+7,paint interior coat 2,paint interior coat 2,sft,3249.21,0.6126,1990.5,446.15,100sft
+8,paint interior coat 1,paint interior coat 1,sft,3249.21,8.655,28121.91,865.5,100sft
+9,wood work,wood work,square ft,119.0,3774.0,449106.0,3774,sft
+10,glasswork+aluminium,glasswork+aluminium,square ft,115.83,477.0,55250.91,477,sft
+11,plaster,plaster,sft,4356.69,21.538,93834.39,2153.8,100 sft
+12,steel,steel,lb,4165.61,72.2362,300907.67,8090.45,cwt=112lb
+13,marble,marble,sft,903.072,92.2645,83321.49,9226.45,100sft
+14,tiles,tiles,sft,283.2,49.7135,14078.86,4971.35,100sft
+15,D.P.C,D.P.C,sft,11.8267,5112.35,60462.06,5112.35,sft
+16,backfilling,backfilling,cft,149.712,7.6235,1141.34,7623.55,1000cft
+17,skirting tiles,skirting tiles,sft,78.5614,122.8725,9653.04,12287.25,100sft
+18,"Pacca Brick Work in Roof (cement, sand mortar(1:4))","Pacca Brick Work in Roof (cement, sand mortar(1:4))",cft,36.6273,246.6805,9035.24,24668.05,100cft
+19,Main gate,Main gate,sft,48.0,1251.95,60093.6,1251.95,per sft
+20,Two coats of bitumen,Two coats of bitumen,sft,903.056,21.377,19304.63,2137.7,100sft
+21,Two layers of Polythen sheet,Two layers of Polythen sheet,sft,903.056,108.659,98125.16,10865.9,100sft
+22,"4"" Mud plaster","4"" Mud plaster",,301.0186,,,,
+23,Well compacetd earth,Well compacetd earth,cft,2108.78,3.5165,7415.52,3516.5,1000cft
+24,"6"" Sand filling","6"" Sand filling",cft,490.53,21.0315,10316.58,2103.15,100Cft

@@ -1,0 +1,73 @@
+Task_ID,Row_Type,WBS_Section,Task_Name,Duration_Days,Start_Date,Finish_Date,Predecessors,Resource_Names,Cost_INR,Source_Figure_Ref
+2,Activity,E-BLOCK / Site Prep,Clearing plot,2 days,Fri 7/3/20,Sat 7/4/20,,"J.C.B, Junior engineer...",7800.00,img-002
+3,Activity,E-BLOCK / Site Prep,Planning,2 days,Fri 7/3/20,Sat 7/4/20,2SS,"Senior engineer, Ju...",9000.00,img-002
+4,Activity,E-BLOCK / Site Prep,Marking excavation portion,1 day,Sat 7/4/20,Sat 7/4/20,3,"Senior engineer, Surveyor, Withing...",7045.00,img-002
+5,Activity,E-BLOCK / Site Prep,Excavation,6 days,Sat 7/4/20,Wed 7/8/20,4SS,"Excavator, Dumpers...",81000.00,img-002
+6,WBS Summary,CONCRETE WORK,CONCRETE WORK,193 days,Wed 7/8/20,Fri 12/25/20,,,18841012.50,img-002
+7,WBS Summary,CONCRETE WORK > BASEMENT,BASMENT,29 days,Wed 7/8/20,Fri 7/31/20,,,2250460.50,img-002
+8,Activity,CONCRETE WORK > BASEMENT,p.c.c,1 day,Wed 7/8/20,Thu 7/9/20,5,"Karigar, Male labour...",95050.00,img-002
+9,WBS Summary,"BASEMENT > Footing, column and lift padi","Footing, column and lift padi",15 days,Thu 7/9/20,Tue 7/21/20,,,1167080.50,img-002
+10,Activity,"BASEMENT > Footing, column and lift padi",Reinforcement marking,1 day,Thu 7/9/20,Fri 7/10/20,8,Bar bending and tying karigar,2300.00,img-002
+11,Activity,"BASEMENT > Footing, column and lift padi",Bar cutting,2 days,Thu 7/9/20,Sat 7/11/20,10SS,Bar bending and ty...,201105.00,img-002
+12,Activity,"BASEMENT > Footing, column and lift padi",Bar bending,1 day,Sat 7/11/20,Sat 7/11/20,11,Bar bending and ty...,4700.00,img-002
+13,Activity,"BASEMENT > Footing, column and lift padi",Reinforcement placing,2 days,Sat 7/11/20,Sun 7/12/20,12,Bar bending and tying karigar,13800.00,img-002
+14,Activity,"BASEMENT > Footing, column and lift padi",Bar tying,2 days,Sat 7/11/20,Sun 7/12/20,13SS,Bar bending and ty...,12657.50,img-002
+15,Activity,"BASEMENT > Footing, column and lift padi",Formwork,2 days,Sun 7/12/20,Tue 7/14/20,14,"Farma, Key, Teka, Na...",8906.00,img-002
+16,Activity,"BASEMENT > Footing, column and lift padi",Concreting,1 day,Tue 7/14/20,Wed 7/15/20,15,"Karigar, Male labour...",919862.00,img-002
+17,Activity,"BASEMENT > Footing, column and lift padi",Sides opening,1 day,Wed 7/15/20,Thu 7/16/20,16,Formwork labour[...,2700.00,img-002
+18,Activity,"BASEMENT > Footing, column and lift padi",Curing,7 days,Wed 7/15/20,Tue 7/21/20,17SS,Male labour[50%],1050.00,img-002
+19,WBS Summary,"BASEMENT > Slab, beam, starter and stair","Slab, beam, starter and stair",19 days,Thu 7/16/20,Fri 7/31/20,,,988330.00,img-003
+20,Activity,"BASEMENT > Slab, beam, starter and stair",Formwork,4 days,Thu 7/16/20,Sun 7/19/20,17,Formwork labour[...,26845.00,img-003
+21,Activity,"BASEMENT > Slab, beam, starter and stair",Bar cutting,2 days,Sun 7/19/20,Tue 7/21/20,20,Bar bending and ty...,43495.00,img-003
+22,Activity,"BASEMENT > Slab, beam, starter and stair",Bar bending,2 days,Tue 7/21/20,Thu 7/23/20,21,Bar bending and ty...,9400.00,img-003
+23,Activity,"BASEMENT > Slab, beam, starter and stair",Reinforcement placing,3 days,Tue 7/21/20,Fri 7/24/20,22,Bar bending and tying karigar,23100.00,img-003
+24,Activity,"BASEMENT > Slab, beam, starter and stair",Bar tying,3 days,Mon 7/20/20,Thu 7/23/20,23,Bar bending and ty...,14230.00,img-003
+25,Activity,"BASEMENT > Slab, beam, starter and stair",Electirc pipe and celling point placing,2 days,Thu 7/23/20,Fri 7/24/20,24,"Electric pvc pipe [56 per m], Fan point box[9...",4910.00,img-003
+26,Activity,"BASEMENT > Slab, beam, starter and stair",Concreting,2 days,Fri 7/24/20,Sat 7/25/20,25,"Karigar[200%], Mal...",862000.00,img-003
+27,Activity,"BASEMENT > Slab, beam, starter and stair",Curing,7 days,Sat 7/25/20,Thu 7/30/20,26,Mason labour[50%...,1050.00,img-003
+28,Activity,"BASEMENT > Slab, beam, starter and stair",Formwork opening,1 day,Fri 7/31/20,Fri 7/31/20,27,"Breaker, Formwork...",3300.00,img-003
+29,WBS Summary,CONCRETE WORK > GROUND FLOOR,GROUND FLOOR,27 days,Sat 7/25/20,Sat 8/15/20,,,2068344.00,img-003
+30,WBS Summary,GROUND FLOOR > Column and lift padi,Column and lift padi,14 days,Sat 7/25/20,Tue 8/4/20,,,1080014.00,img-003
+31,Activity,GROUND FLOOR > Column and lift padi,Bar cutting,2 days,Sat 7/25/20,Sun 7/26/20,26,Bar bending and ty...,111930.00,img-003
+32,Activity,GROUND FLOOR > Column and lift padi,Bar bending,2 days,Sun 7/26/20,Mon 7/27/20,31,Bar bending and ty...,9400.00,img-003
+33,Activity,GROUND FLOOR > Column and lift padi,Reinforcement placing,2 days,Sun 7/26/20,Mon 7/27/20,32SS,Bar bending and tying karigar,15400.00,img-003
+34,Activity,GROUND FLOOR > Column and lift padi,Bar tying,2 days,Sun 7/26/20,Mon 7/27/20,33SS,Bar bending and ty...,10570.00,img-003
+35,Activity,GROUND FLOOR > Column and lift padi,Formwork,2 days,Tue 7/28/20,Wed 7/29/20,34,"Farma, Key, Teka, Na...",8906.00,img-003
+36,Activity,GROUND FLOOR > Column and lift padi,Concreting,1 day,Thu 7/30/20,Thu 7/30/20,35,"Karigar, Male labou...",919458.00,img-003
+37,Activity,GROUND FLOOR > Column and lift padi,Side opening,1 day,Fri 7/31/20,Fri 7/31/20,36,Formwork placer[...,3300.00,img-003
+38,Activity,GROUND FLOOR > Column and lift padi,Curing,7 days,Fri 7/31/20,Tue 8/4/20,37SS,Male labour[50%],1050.00,img-003
+169,WBS Summary,CONCRETE WORK > 7TH FLOOR,7TH FLOOR,31 days,Wed 11/11/20,Fri 12/25/20,,,2112144.00,img-011
+170,WBS Summary,7TH FLOOR > Column and lift padi,Column and lift padi,19 days,Wed 11/11/20,Tue 12/15/20,,,1123814.00,img-011
+171,Activity,7TH FLOOR > Column and lift padi,Bar cutting,5 days,Wed 11/11/20,Sat 12/5/20,168,Bar bending and ty...,135630.00,img-011
+172,Activity,7TH FLOOR > Column and lift padi,Bar bending,2 days,Sat 12/5/20,Sun 12/6/20,171,Bar bending and ty...,9400.00,img-011
+173,Activity,7TH FLOOR > Column and lift padi,Reinforcement placing,4 days,Sat 12/5/20,Sun 12/6/20,172SS,Bar bending and tying karigar,30800.00,img-011
+174,Activity,7TH FLOOR > Column and lift padi,Bar tying,3 days,Sat 12/5/20,Sun 12/6/20,173SS,Bar bending and ty...,15270.00,img-011
+175,Activity,7TH FLOOR > Column and lift padi,Formwork,2 days,Sun 12/6/20,Mon 12/7/20,174,"Farma, Key, Teka, Na...",8906.00,img-011
+176,Activity,7TH FLOOR > Column and lift padi,Concreting,1 day,Tue 12/8/20,Tue 12/8/20,175,"Karigar, Male labou...",919458.00,img-011
+177,Activity,7TH FLOOR > Column and lift padi,Sides opening,1 day,Wed 12/9/20,Wed 12/9/20,176,Formwork placer[...,3300.00,img-011
+178,Activity,7TH FLOOR > Column and lift padi,Curing,7 days,Thu 12/10/20,Tue 12/15/20,177,Male labour[50%],1050.00,img-011
+218,WBS Summary,MASONRY WORK > 4TH FLOOR,4TH FLOOR,24 days,Tue 1/12/21,Sun 1/31/21,,,816780.00,img-012
+219,Activity,MASONRY WORK > 4TH FLOOR,Masonry upto lintel,8 days,Tue 1/12/21,Tue 1/19/21,216,"Brick [46,460 per nos]...",406250.00,img-012
+220,Activity,MASONRY WORK > 4TH FLOOR,Lintle formwork,1 day,Tue 1/19/21,Wed 1/20/21,219,"Farma, Formwork l...",4500.00,img-012
+221,Activity,MASONRY WORK > 4TH FLOOR,Lintle bar cutting and bending,1 day,Wed 1/20/21,Thu 1/21/21,220,Bar bending and tying karigar,19530.00,img-012
+222,Activity,MASONRY WORK > 4TH FLOOR,Lintel concreting,1 day,Thu 1/21/21,Fri 1/22/21,221,Aggregate 4 mm[6...,168900.00,img-012
+223,Activity,MASONRY WORK > 4TH FLOOR,Masonry lintel to beam bottom,6 days,Fri 1/22/21,Tue 1/26/21,222,"Brick [24,380 per nos], Ceme...",216550.00,img-012
+224,Activity,MASONRY WORK > 4TH FLOOR,Curing,7 days,Tue 1/26/21,Sun 1/31/21,223,Male labour[50%],1050.00,img-012
+247,WBS Summary,OUTER PLASTER WORK,OUTER PLASTER WORK,30 days,Mon 3/1/21,Thu 4/8/21,,,401400.00,img-013
+248,WBS Summary,OUTER PLASTER WORK > EAST,EAST,6 days,Mon 3/1/21,Sat 3/6/21,,,77400.00,img-013
+249,Activity,OUTER PLASTER WORK > EAST,H-frame scaffolding part 1,2 days,Mon 3/1/21,Tue 3/2/21,245,"H-frame, H-frame...",10200.00,img-013
+250,Activity,OUTER PLASTER WORK > EAST,Part 1 plaster,1 day,Wed 3/3/21,Wed 3/3/21,249,Cement p.p.c[37 p...,28500.00,img-013
+251,Activity,OUTER PLASTER WORK > EAST,H-frame scaffolding part 2,2 days,Thu 3/4/21,Fri 3/5/21,250,"H-frame, H-frame...",10200.00,img-013
+252,Activity,OUTER PLASTER WORK > EAST,Part 2 plaster,1 day,Sat 3/6/21,Sat 3/6/21,251,Cement p.p.c[37 p...,28500.00,img-013
+253,WBS Summary,OUTER PLASTER WORK > WEST,WEST,6 days,Sat 3/6/21,Wed 3/10/21,,,77400.00,img-013
+254,Activity,OUTER PLASTER WORK > WEST,H-frame scaffolding part 1,2 days,Sat 3/6/21,Sun 3/7/21,252,"H-frame, H-frame...",10200.00,img-013
+255,Activity,OUTER PLASTER WORK > WEST,Part 1 plaster,1 day,Sun 3/7/21,Sun 3/7/21,254,Cement p.p.c[37 p...,28500.00,img-013
+256,Activity,OUTER PLASTER WORK > WEST,H-frame scaffolding part 2,2 days,Sun 3/7/21,Tue 3/9/21,255,"H-frame, H-frame...",10200.00,img-013
+257,Activity,OUTER PLASTER WORK > WEST,Part 2 plaster,1 day,Tue 3/9/21,Wed 3/10/21,256,Cement p.p.c[37 p...,28500.00,img-013
+258,WBS Summary,OUTER PLASTER WORK > NORTH,NORTH,9 days,Wed 3/10/21,Fri 3/19/21,,,123300.00,img-013
+259,Activity,OUTER PLASTER WORK > NORTH,H-frame scaffolding part 1,2 days,Wed 3/10/21,Fri 3/12/21,257,"H-frame, H-frame...",10200.00,img-013
+260,Activity,OUTER PLASTER WORK > NORTH,Part 1 plaster,1 day,Fri 3/12/21,Sun 3/14/21,259,Cement p.p.c[42 p...,30900.00,img-013
+261,Activity,OUTER PLASTER WORK > NORTH,H-frame scaffolding part 2,2 days,Sun 3/14/21,Mon 3/15/21,260,"H-frame, H-frame...",10200.00,img-013
+262,Activity,OUTER PLASTER WORK > NORTH,Part 2 plaster,1 day,Mon 3/15/21,Tue 3/16/21,261,Cement p.p.c[42 p...,30900.00,img-013
+263,Activity,OUTER PLASTER WORK > NORTH,H-frame scaffolding part 3,2 days,Tue 3/16/21,Thu 3/18/21,262,"H-frame, H-frame...",10200.00,img-013
+264,Activity,OUTER PLASTER WORK > NORTH,Part 3 plaster,1 day,Thu 3/18/21,Fri 3/19/21,263,Cement p.p.c[42 p...,30900.00,img-013

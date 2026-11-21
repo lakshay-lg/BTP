@@ -1,0 +1,96 @@
+Task_ID,Row_Type,WBS_Section,Task_Name,Duration_Days,Start_Date,Finish_Date,Predecessors,Assigned_Resources,SecondFloor_Baseline_Cost_INR,Crunched_Duration_Days,Crunched_Cost_INR,Crashed_Duration_Days,Crashed_Cost_INR,Source_Ref,Notes
+1,Project Summary,Project Total,RESIDENTIAL BUILDING,226,2015-01-01,2015-11-12,2,,,,,,,MS Project Schedule (p.3),
+2,Milestone,Project Milestone,Start PROJECT,0,2015-01-01,2015-01-01,,,,,,,,MS Project Schedule (p.3),
+3,Summary,Sub structure foundation & basement,Sub structure foundation & basement,89,2015-01-01,2015-05-05,,,,,,,,MS Project Schedule (p.3),
+4,Activity,Sub structure foundation & basement,site cleaning & marking,4,2015-01-01,2015-01-06,,"unskilled[600%],ma...",,,,,,MS Project Schedule (p.3),Assigned_Resources column width clipped in MS Project screenshot.
+5,Activity,Sub structure foundation & basement,Earth work excavation,5,2015-01-07,2015-01-13,4,"unskilled[700%],ma...",,,,,,MS Project Schedule (p.3),Assigned_Resources column width clipped in MS Project screenshot.
+6,Activity,Sub structure foundation & basement,sand filling &PCC,2,2015-01-14,2015-01-15,5,"unskilled,mazdoor",,,,,,MS Project Schedule (p.3),
+7,Activity,Sub structure foundation & basement,Raft slab barbending & shuttering,10,2015-01-16,2015-01-29,6,"mason[600%],mazd...",,,,,,MS Project Schedule (p.3),Assigned_Resources column width clipped in MS Project screenshot.
+8,Activity,Sub structure foundation & basement,raft slab concreting,6,2015-01-27,2015-02-03,7FS-3 days,"unskilled[300%],ma...",,,,,,MS Project Schedule (p.3),Assigned_Resources column width clipped in MS Project screenshot.
+9,Activity,Sub structure foundation & basement,RC wall shuttering & barbending,5,2015-01-29,2015-02-04,8SS+2 days,"Barbender[400%],C...",,,,,,MS Project Schedule (p.3),Assigned_Resources column width clipped in MS Project screenshot.
+10,Activity,Sub structure foundation & basement,RC wall& column concreting,5,2015-02-26,2015-03-04,9SS+20 days,"unskilled[400%],ma...",,,,,,MS Project Schedule (p.3),Assigned_Resources column width clipped in MS Project screenshot.
+11,Activity,Sub structure foundation & basement,basement roof shuttering,7,2015-03-02,2015-03-10,10FS-3 days,Carpenter[200%],,,,,,MS Project Schedule (p.3),
+12,Activity,Sub structure foundation & basement,basement roof barbending,6,2015-03-06,2015-03-13,11FS-3 days,Barbender[200%],,,,,,MS Project Schedule (p.3),
+13,Activity,Sub structure foundation & basement,Roof electrical conduit laying work,2,2015-03-10,2015-03-11,12FS-4 days,,,,,,,MS Project Schedule (p.3),
+14,Activity,Sub structure foundation & basement,basement roof concrete,3,2015-03-11,2015-03-13,11,"mazdoor[400%],un...",,,,,,MS Project Schedule (p.3),Assigned_Resources column width clipped in MS Project screenshot.
+15,Activity,Sub structure foundation & basement,roof deshuttering,4,2015-03-31,2015-04-03,14FS+11 days,Carpenter[200%],,,,,,MS Project Schedule (p.3),
+16,Activity,Sub structure foundation & basement,ceiling plastering,3,2015-04-02,2015-04-06,15SS+2 days,"mason[400%],masz...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+17,Activity,Sub structure foundation & basement,brick work,8,2015-04-03,2015-04-14,16FS-2 days,"mason[700%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+18,Activity,Sub structure foundation & basement,doors & windows frame fixing,2,2015-04-06,2015-04-07,17SS+1 day,"rpenter[200%],unsk...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+19,Activity,Sub structure foundation & basement,electrical conduit laying work,2,2015-04-07,2015-04-08,18FS-1 day,,,,,,,MS Project Schedule (p.4),
+20,Activity,Sub structure foundation & basement,inner wall plastering,7,2015-04-08,2015-04-16,18,"mason[800%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+21,Activity,Sub structure foundation & basement,basement flooring,5,2015-04-17,2015-04-23,20,"mason[400%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+22,Activity,Sub structure foundation & basement,painting & finishing,4,2015-04-24,2015-04-29,21,"painter[300%],unsk...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+23,Activity,Sub structure foundation & basement,cleaning & handing over,2,2015-04-30,2015-05-01,22,unskilled[300%],,,,,,MS Project Schedule (p.4),
+24,Summary,SUPER STRUCTURE,SUPER STRUCTURE,171,2015-03-09,2015-11-02,,,,,,,,MS Project Schedule (p.4),
+25,Summary,GROUND FLOOR,GROUND FLOOR,67,2015-03-09,2015-06-09,,,,,,,,MS Project Schedule (p.4),
+26,Activity,GROUND FLOOR,column upto lintel level,3,2015-03-18,2015-03-20,14FS+2 days,"Barbender[300%],C...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+27,Activity,GROUND FLOOR,lintel cum sunshade,3,2015-03-23,2015-03-25,26,"Carpenter,Barbend...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+28,Activity,GROUND FLOOR,column upto roof level,4,2015-03-26,2015-03-31,27,"Barbender[200%],u...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+29,Activity,GROUND FLOOR,roof shuttering,5,2015-04-01,2015-04-07,28,"Carpenter[200%],u...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+30,Activity,GROUND FLOOR,roof barbending,6,2015-04-08,2015-04-15,29,"Barbender[300%],u...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+31,Activity,GROUND FLOOR,electrical conduit laying,2,2015-04-16,2015-04-17,30,,,,,,,MS Project Schedule (p.4),
+32,Activity,GROUND FLOOR,roof concrete,2,2015-04-08,2015-04-09,29,"mazdoor[400%],un...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+33,Activity,GROUND FLOOR,roof deshuttering,4,2015-04-27,2015-04-30,32FS+11 days,"unskilled,Carpente...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+34,Activity,GROUND FLOOR,ceiling plastering,4,2015-04-29,2015-05-04,33SS+2 days,"mason[400%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+35,Activity,GROUND FLOOR,brick work,6,2015-05-01,2015-05-08,34SS+2 days,"mason[700%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+36,Activity,GROUND FLOOR,doors&windows frame fixing,1,2015-05-11,2015-05-11,35,"Carpenter[200%],u...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+37,Activity,GROUND FLOOR,electrical conduit laying work,3,2015-05-11,2015-05-13,36SS,mason,,,,,,MS Project Schedule (p.4),
+38,Activity,GROUND FLOOR,inner wall plastering,6,2015-05-14,2015-05-21,37,"mason[800%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+39,Activity,GROUND FLOOR,flooring,4,2015-05-22,2015-05-27,38,"mason[400%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+40,Activity,GROUND FLOOR,painting 1st coat,6,2015-05-28,2015-06-04,39,painter[300%],,,,,,MS Project Schedule (p.4),
+41,Activity,GROUND FLOOR,shutters fixing,2,2015-06-05,2015-06-08,40,"Carpenter,unskille...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+42,Activity,GROUND FLOOR,final fixture fixing,2,2015-06-09,2015-06-10,41,Carpenter,,,,,,MS Project Schedule (p.4),
+43,Activity,GROUND FLOOR,painting final coat,4,2015-06-11,2015-06-16,42,"painter[300%],unsk...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+44,Activity,GROUND FLOOR,cleaning & handling over,2,2015-06-17,2015-06-18,43,unskilled[300%],,,,,,MS Project Schedule (p.4),
+45,Summary,FIRST FLOOR,FIRST FLOOR,72,2015-04-09,2015-07-17,,,,,,,,MS Project Schedule (p.4),
+46,Activity,FIRST FLOOR,column upto lintel level,3,2015-04-14,2015-04-16,32FS+2 days,"Barbender[300%],C...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+47,Activity,FIRST FLOOR,lintel cum sunshade,3,2015-04-17,2015-04-21,46,"Carpenter,Barbend...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+48,Activity,FIRST FLOOR,column upto roof level,4,2015-04-22,2015-04-27,47,"Barbender[200%],C...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+49,Activity,FIRST FLOOR,roof shuttering,5,2015-04-28,2015-05-04,48,"Carpenter[200%],u...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+50,Activity,FIRST FLOOR,roof barbending,6,2015-05-05,2015-05-12,49,"Barbender[300%],u...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+51,Activity,FIRST FLOOR,electrical conduit laying,2,2015-05-13,2015-05-14,50,Barbender,,,,,,MS Project Schedule (p.4),
+52,Activity,FIRST FLOOR,roof concrete,2,2015-05-05,2015-05-06,49,"mazdoor[400%],un...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+53,Activity,FIRST FLOOR,roof deshuttering,4,2015-05-07,2015-05-12,52,"Carpenter[200%],u...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+54,Activity,FIRST FLOOR,ceiling plastering,5,2015-05-11,2015-05-15,53SS+2 days,"mason[400%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+55,Activity,FIRST FLOOR,brick work,6,2015-05-13,2015-05-20,54SS+2 days,"mason[700%],mazd...",,,,,,MS Project Schedule (p.4),Assigned_Resources column width clipped in MS Project screenshot.
+56,Activity,FIRST FLOOR,doors & windows frame fixing,2,2015-05-21,2015-05-22,55,"Carpenteer[200%],...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+57,Activity,FIRST FLOOR,electrical conduit laying work,3,2015-05-25,2015-05-27,56,Carpenter,,,,,,MS Project Schedule (p.5),
+58,Activity,FIRST FLOOR,inner wall plastering,12,2015-05-28,2015-06-12,57,"mason[800%],mazd...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+59,Activity,FIRST FLOOR,flooring,5,2015-06-15,2015-06-19,58,"mason[400%],mazd...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+60,Activity,FIRST FLOOR,painting 1st coat,6,2015-06-22,2015-06-29,59,"painter[300%],unsk...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+61,Activity,FIRST FLOOR,shutters fixing,3,2015-06-30,2015-07-02,60,"Carpenter,unskille...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+62,Activity,FIRST FLOOR,final fixture fixing,3,2015-07-03,2015-07-07,61,Carpenter,,,,,,MS Project Schedule (p.5),
+63,Activity,FIRST FLOOR,painting final coat,5,2015-07-08,2015-07-14,62,"painter[300%],unsk...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+64,Activity,FIRST FLOOR,cleaning & handling over,2,2015-07-15,2015-07-16,63,unskilled[300%],,,,,,MS Project Schedule (p.5),
+65,Summary,SECOND FLOOR,SECOND FLOOR,99,2015-04-21,2015-09-04,,,,,,,,MS Project Schedule (p.5),
+66,Activity,SECOND FLOOR,column upto lintel level,3,2015-05-11,2015-05-13,52FS+2 days,"Barbender[300%],C...",23643.75,2,17200.00,2,22481.21,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+67,Activity,SECOND FLOOR,lintel cum sunshade,3,2015-05-14,2015-05-18,66,"Carpenter,Barbend...",10612.50,3,10050.00,2,11732.11,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+68,Activity,SECOND FLOOR,column upto roof level,4,2015-05-19,2015-05-22,67,"Barbender[200%],C...",18900.00,3,13800.00,3,19080.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+69,Activity,SECOND FLOOR,roof shuttering,6,2015-05-25,2015-06-01,68,"Carpenter[200%],u...",14400.00,4,9600.00,2,9440.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+70,Activity,SECOND FLOOR,roof barbending,7,2015-06-02,2015-06-10,69,"Barbender[300%],u...",20787.50,5,14687.50,5,22254.56,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+71,Activity,SECOND FLOOR,electrical conduit laying,2,2015-06-11,2015-06-12,70,,0.00,1,0.00,1,0.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",
+72,Activity,SECOND FLOOR,roof concrete,2,2015-06-02,2015-06-03,69,"mazdoor[400%],un...",7600.00,2,7150.00,2,8043.87,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+73,Activity,SECOND FLOOR,roof deshuttering,4,2015-06-19,2015-06-24,72FS+11 days,"Carpenter[200%],u...",6400.00,3,4800.00,2,5520.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+74,Activity,SECOND FLOOR,ceiling plastering,5,2015-06-23,2015-06-29,73SS+2 days,"mason[400%],mazd...",18750.00,4,15000.00,3,16227.78,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+75,Activity,SECOND FLOOR,brick work,8,2015-06-25,2015-07-06,74SS+2 days,"mason[700%],mazd...",69968.75,6,51468.75,6,64635.95,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot. Schedule Crunching p.7 shows blank Baseline Duration cell (8d in main schedule & p.9).
+76,Activity,SECOND FLOOR,doors & windows frame fixing,2,2015-07-07,2015-07-08,75,"Carpenteer[200%],...",4800.00,1,2400.00,1,2400.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+77,Activity,SECOND FLOOR,electrical conduit laying work,3,2015-07-09,2015-07-13,76,,0.00,2,0.00,1,0.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",
+78,Activity,SECOND FLOOR,inner wall plastering,12,2015-07-14,2015-07-29,77,"mason[800%],mazd...",100800.00,9,75600.00,6,60141.82,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)","Assigned_Resources column width clipped in MS Project screenshot. Second Floor Baseline Cost prints Rs 100,800.00 on p.7 (Crunching) vs Rs 37,900.00 on p.9 (Crashing)."
+79,Activity,SECOND FLOOR,flooring,6,2015-07-30,2015-08-06,78,"mason[400%],mazd...",22575.00,4,14175.00,4,50911.29,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+80,Activity,SECOND FLOOR,painting 1st coat,7,2015-08-07,2015-08-17,79,"painter[300%],unsk...",18900.00,4,10800.00,3,14820.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+81,Activity,SECOND FLOOR,shutters fixing,3,2015-08-18,2015-08-20,80,"Carpenter,unskille...",4200.00,2,2800.00,1,3720.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+82,Activity,SECOND FLOOR,final fixture fixing,3,2015-08-21,2015-08-25,81,Carpenter,1800.00,2,1200.00,1,600.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",
+83,Activity,SECOND FLOOR,painting final coat,1,2015-08-26,2015-08-26,82,"painter[300%],unsk...",13500.00,5,10500.00,4,14213.79,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",Assigned_Resources column width clipped in MS Project screenshot.
+84,Activity,SECOND FLOOR,cleaning &handling over,1,2015-08-27,2015-08-27,83,unskilled[300%],2400.00,1,1200.00,1,1720.00,"MS Project Schedule (p.5) & Second Floor Opt. Tables (p.7, p.9)",
+85,Summary,TERRACE FLOOR,TERRACE FLOOR,32,2015-06-20,2015-08-03,,,,,,,,MS Project Schedule (p.5),
+86,Activity,TERRACE FLOOR,Dummy column,5,2015-06-19,2015-06-25,73SS,"Barbender[200%],C...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+87,Activity,TERRACE FLOOR,parapet wall brick work,4,2015-06-24,2015-06-29,86SS+3 days,"mason[200%],unsk...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+88,Activity,TERRACE FLOOR,weathering course,5,2015-06-30,2015-07-06,87,"mason[200%],mazd...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+89,Activity,TERRACE FLOOR,pressed tiles,6,2015-07-03,2015-07-10,88FS-2 days,"mason[300%],mazd...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+90,Summary,EXTERNAL WORKS,EXTERNAL WORKS,59,2015-06-15,2015-09-03,,,,,,,,MS Project Schedule (p.5),
+91,Activity,EXTERNAL WORKS,External plastering,10,2015-07-30,2015-08-12,82FS+10 days,"mason[400%],mazd...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+92,Activity,EXTERNAL WORKS,external painting,8,2015-08-13,2015-08-24,91,"unskilled[300%],pa...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+93,Activity,EXTERNAL WORKS,compound wall,8,2015-08-21,2015-09-01,92,"mason[300%],mazd...",,,,,,MS Project Schedule (p.5),Assigned_Resources column width clipped in MS Project screenshot.
+94,Activity,EXTERNAL WORKS,cleaning & handling over,2,2015-09-02,2015-09-03,93,unskilled[200%],,,,,,MS Project Schedule (p.5),
+95,Milestone,Project Milestone,End of the project,0,2015-09-03,2015-09-03,94,,,,,,,MS Project Schedule (p.5),

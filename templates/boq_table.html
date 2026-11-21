@@ -1,0 +1,3 @@
+<section class="sheet"><div class="sheet-tools"><div><h2>Source BOQ</h2><small>{{ boq_name or name }} · {{ boq_rows|length }} rows</small></div>
+{% if boq_name %}<a href="{{ url_for('residential_predict',scope=scope,boq=boq_name) }}">Use in BOQ model →</a>{% endif %}</div>
+<div class="data-scroll"><table><thead><tr>{% for h in ['Item','Section','Description','Quantity','Unit'] %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for row in boq_rows %}<tr>{% for h in ['Item','Section','Description','Quantity','Unit'] %}<td>{{ row.get(h) or '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></section>

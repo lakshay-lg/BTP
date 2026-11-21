@@ -1,0 +1,56 @@
+Row_No,Row_Type,WBS_Section,Activity_ID,Activity_Name,Original_Duration_Days,Start_Date,Finish_Date,Budgeted_Total_Cost_INR
+1,WBS_Summary,APPARTMENT BUILDING G+4,,APPARTMENT BUILDING G+4,359.0,01-Jun-2019 A,27-Jul-2020,28715514.66
+2,WBS_Summary,Earthwork excavation in ordinary soil,,Earthwork excavation in ordinary soil,4.0,01-Jun-2019 A,06-Jun-2019 A,56000.0
+3,Activity,Earthwork excavation in ordinary soil,A1000,Earthwork excavation,4.0,01-Jun-2019 A,06-Jun-2019 A,56000.0
+4,WBS_Summary,Plain cement concrete work,,Plain cement concrete work,10.0,07-Jun-2019 A,19-Jun-2019 A,310000.0
+5,Activity,Plain cement concrete work,A1010,GROUND FLOOR,10.0,07-Jun-2019 A,19-Jun-2019 A,310000.0
+6,WBS_Summary,Earth filling & foundation,,Earth filling & foundation,24.0,01-Jul-2019 A,27-Jul-2019 A,108576.0
+7,Activity,Earth filling & foundation,A1020,GROUND FLOOR,24.0,01-Jul-2019 A,27-Jul-2019 A,108576.0
+8,WBS_Summary,Reinforced Cement concrete work,,Reinforced Cement concrete work,105.0,29-Jul-2019 A,28-Nov-2019 A,6657564.0
+9,Activity,Reinforced Cement concrete work,A1030,GROUND FLOOR,25.0,29-Jul-2019 A,27-Aug-2019 A,1666000.0
+10,Activity,Reinforced Cement concrete work,A1040,FIRST FLOOR,20.0,28-Aug-2019 A,19-Sep-2019 A,957950.0
+11,Activity,Reinforced Cement concrete work,A1050,SECOND FLOOR,20.0,20-Sep-2019 A,12-Oct-2019 A,1101666.0
+12,Activity,Reinforced Cement concrete work,A1060,THIRD FLOOR,20.0,14-Oct-2019 A,05-Nov-2019 A,1266900.0
+13,Activity,Reinforced Cement concrete work,A1070,FORTH FLOOR& STAIR ROOM,20.0,06-Nov-2019 A,28-Nov-2019 A,1665048.0
+14,WBS_Summary,"Brick work- Solid cement block 6""",,"Brick work- Solid cement block 6""",40.0,29-Nov-2019 A,14-Jan-2020 A,2955402.01
+15,Activity,"Brick work- Solid cement block 6""",A1080,GROUND FLOOR,8.0,29-Nov-2019 A,07-Dec-2019 A,322500.0
+16,Activity,"Brick work- Solid cement block 6""",A1090,FIRST FLOOR,8.0,09-Dec-2019 A,17-Dec-2019 A,508874.0
+17,Activity,"Brick work- Solid cement block 6""",A1100,SECOND FLOOR,8.0,18-Dec-2019 A,26-Dec-2019 A,585220.0
+18,Activity,"Brick work- Solid cement block 6""",A1110,THIRD FLOOR,8.0,27-Dec-2019 A,04-Jan-2020 A,673020.0
+19,Activity,"Brick work- Solid cement block 6""",A1120,FORTH FLOOR& STAIR ROOM,8.0,06-Jan-2020 A,14-Jan-2020 A,865788.0
+20,WBS_Summary,Supplying and fitting 30mm thick solid pvc door,,Supplying and fitting 30mm thick solid pvc door,3.0,15-Jan-2020 A,17-Jan-2020 A,95000.0
+21,Activity,Supplying and fitting 30mm thick solid pvc door,A1130,GROUND FLOOR,1.0,15-Jan-2020 A,15-Jan-2020 A,15000.0
+22,Activity,Supplying and fitting 30mm thick solid pvc door,A1140,FIRST FLOOR,1.0,15-Jan-2020 A,15-Jan-2020 A,20000.0
+23,Activity,Supplying and fitting 30mm thick solid pvc door,A1150,SECOND FLOOR,1.0,16-Jan-2020 A,16-Jan-2020 A,20000.0
+24,Activity,Supplying and fitting 30mm thick solid pvc door,A1160,THIRD FLOOR,1.0,16-Jan-2020 A,16-Jan-2020 A,20000.0
+25,Activity,Supplying and fitting 30mm thick solid pvc door,A1170,FORTH FLOOR& STAIR ROOM,1.0,17-Jan-2020 A,17-Jan-2020 A,20000.0
+26,WBS_Summary,Electrification &plumbing,,Electrification &plumbing,20.0,18-Jan-2020 A,10-Feb-2020 A,3130653.0
+27,Activity,Electrification &plumbing,A1180,Electrification & Plumbing,20.0,18-Jan-2020 A,10-Feb-2020 A,3130653.0
+28,WBS_Summary,Plastering,,Plastering,29.0,11-Feb-2020 A,14-Mar-2020,3565445.0
+29,Activity,Plastering,A1190,GROUND FLOOR,5.0,11-Feb-2020 A,15-Feb-2020 A,430090.0
+30,Activity,Plastering,A1200,FIRST FLOOR,5.0,17-Feb-2020 A,21-Feb-2020 A,620680.0
+31,Activity,Plastering,A1210,SECOND FLOOR,5.0,22-Feb-2020 A,06-Mar-2020,714045.0
+32,Activity,Plastering,A1220,THIRD FLOOR,5.0,28-Feb-2020 A,09-Mar-2020,820560.0
+33,Activity,Plastering,A1230,FORTH FLOOR& STAIR ROOM,5.0,09-Mar-2020,14-Mar-2020,980070.0
+34,WBS_Summary,Wood work for joinery (teak wood),,Wood work for joinery (teak wood),25.0,14-Mar-2020,13-Apr-2020,6987236.0
+35,Activity,Wood work for joinery (teak wood),A1240,GROUND FLOOR,5.0,14-Mar-2020,20-Mar-2020,230000.0
+36,Activity,Wood work for joinery (teak wood),A1250,FIRST FLOOR,5.0,20-Mar-2020,26-Mar-2020,1772150.0
+37,Activity,Wood work for joinery (teak wood),A1260,SECOND FLOOR,5.0,26-Mar-2020,01-Apr-2020,2038006.0
+38,Activity,Wood work for joinery (teak wood),A1270,THIRD FLOOR,5.0,01-Apr-2020,07-Apr-2020,2343660.0
+39,Activity,Wood work for joinery (teak wood),A1280,FORTH FLOOR& STAIR ROOM,5.0,07-Apr-2020,13-Apr-2020,603420.0
+40,WBS_Summary,White washing and colour washing,,White washing and colour washing,29.0,13-Apr-2020,16-May-2020,1261974.05
+41,Activity,White washing and colour washing,A1290,GROUND FLOOR,5.0,13-Apr-2020,18-Apr-2020,146550.0
+42,Activity,White washing and colour washing,A1300,FIRST FLOOR,6.0,18-Apr-2020,25-Apr-2020,223343.03
+43,Activity,White washing and colour washing,A1310,SECOND FLOOR,6.0,25-Apr-2020,02-May-2020,256908.92
+44,Activity,White washing and colour washing,A1320,THIRD FLOOR,6.0,02-May-2020,09-May-2020,295639.05
+45,Activity,White washing and colour washing,A1330,FORTH FLOOR& STAIR ROOM,6.0,09-May-2020,16-May-2020,339533.05
+46,WBS_Summary,"Supplying,paving and polishing with tiles",,"Supplying,paving and polishing with tiles",26.0,16-May-2020,16-Jun-2020,2143112.6
+47,Activity,"Supplying,paving and polishing with tiles",A1340,GROUND FLOOR,6.0,16-May-2020,23-May-2020,247002.6
+48,Activity,"Supplying,paving and polishing with tiles",A1350,FIRST FLOOR,5.0,23-May-2020,29-May-2020,379730.0
+49,Activity,"Supplying,paving and polishing with tiles",A1360,SECOND FLOOR,5.0,29-May-2020,04-Jun-2020,436626.0
+50,Activity,"Supplying,paving and polishing with tiles",A1370,THIRD FLOOR,5.0,04-Jun-2020,10-Jun-2020,502158.0
+51,Activity,"Supplying,paving and polishing with tiles",A1380,FORTH FLOOR& STAIR ROOM,5.0,10-Jun-2020,16-Jun-2020,577596.0
+52,WBS_Summary,LIFT,,LIFT,20.0,16-Jun-2020,09-Jul-2020,800000.0
+53,Activity,LIFT,A1390,LIFT,20.0,16-Jun-2020,09-Jul-2020,800000.0
+54,WBS_Summary,Unforeseen item if any,,Unforeseen item if any,15.0,09-Jul-2020,27-Jul-2020,644552.0
+55,Activity,Unforeseen item if any,A1400,Unforeseen item,15.0,09-Jul-2020,27-Jul-2020,644552.0

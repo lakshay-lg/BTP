@@ -1,0 +1,103 @@
+Task_ID,WBS_EDT,Row_Type,Section,Task_Name,Duration_Days,Start_Date,Finish_Date,Predecessors,Source_Ref,Section_Original,Task_Name_Original
+0,0,Project Summary,Project Total,Araguari Residential Condominium,105.95,2022-09-26,2023-03-13,,Apendice A (p.46),Project Total,Condomínio Residencial Araguari
+1,1,Summary,Preliminary Works,Preliminary Works,3.5,2022-09-26,2022-09-29,,Figura 6 (p.21),Serviços Preliminares,Serviços Preliminares
+2,1.1,Summary,Preliminary Works,Site clearing,3.5,2022-09-26,2022-09-29,,Figura 6 (p.21),Serviços Preliminares,Limpeza de terreno
+3,1.1.1,Activity,Preliminary Works,Brush clearing and weeding,2,2022-09-26,2022-09-28,,Figura 6 (p.21),Serviços Preliminares,Capina
+4,1.1.2,Activity,Preliminary Works,Debris removal,1.5,2022-09-28,2022-09-29,3,Figura 6 (p.21),Serviços Preliminares,Retirada de entulho
+5,2,Summary,Earthworks,Earthworks,11,2022-09-29,2022-10-18,,Figura 6 (p.21),Terraplenagem,Terraplenagem
+6,2.1,Activity,Earthworks,Topographical survey,1,2022-09-29,2022-09-30,1,Figura 6 (p.21),Terraplenagem,Topografia
+7,2.2,Activity,Earthworks,Site grading and levelling,10,2022-09-30,2022-10-18,6,Figura 6 (p.21),Terraplenagem,Acerto de terreno
+8,3,Summary,Site Setup,Site Setup,26,2022-10-19,2022-11-28,,Figura 6 (p.21),Canteiro,Canteiro
+9,3.1,Activity,Site Setup,Temporary utility connections,2.5,2022-10-19,2022-10-21,5TI+1 dia,Figura 6 (p.21),Canteiro,Ligações provisórias
+10,3.2,Activity,Site Setup,Perimeter boundary wall construction,26,2022-10-19,2022-11-28,9II;5,Figura 6 (p.21),Canteiro,Execução do muro
+11,3.3,Activity,Site Setup,Site signage board,1,2022-11-25,2022-11-28,10TI-1 dia,Figura 6 (p.21),Canteiro,Placa de obra
+12,3.4,Activity,Site Setup,Site welfare facilities,5,2022-11-17,2022-11-24,10TI-7 dias,Figura 6 (p.21),Canteiro,Área de vivência
+13,3.5,Activity,Site Setup,Batter boards / setting-out frame,2,2022-11-24,2022-11-28,12,Figura 6 (p.21),Canteiro,Gabarito
+14,4,Summary,Site Infrastructure,Site Infrastructure,15,2022-11-28,2022-12-20,,Figura 6 (p.21),Infraestrutura,Infraestrutura
+15,4.1,Activity,Site Infrastructure,Electrical Infrastructure,15,2022-11-28,2022-12-20,13,Figura 6 (p.21),Infraestrutura,Elétrica
+16,4.2,Activity,Site Infrastructure,Plumbing / Hydraulic Infrastructure,15,2022-11-28,2022-12-20,15II,Figura 6 (p.21),Infraestrutura,Hidráulica
+17,5,Summary,House 1,House 1,25.25,2022-12-21,2023-02-01,,Figura 7 (p.22-23),Casa 1,Casa 1
+18,5.1,Summary,House 1,Foundations and Underground Installations,3.7,2022-12-21,2023-01-02,,Figura 7 (p.22-23),Casa 1,Fundação e Instalações Subterrâneas
+19,5.1.1,Activity,House 1,Edge beam excavation,1,2022-12-21,2022-12-22,14TI+1 dia,Figura 7 (p.22-23),Casa 1,Escavação das vigas de borda
+20,5.1.2,Summary,House 1,Underground Installations,1.5,2022-12-21,2022-12-22,,Figura 7 (p.22-23),Casa 1,Instalações Subterrâneas
+21,5.1.2.1,Activity,House 1,Excavation,0.5,2022-12-21,2022-12-21,19II,Figura 7 (p.22-23),Casa 1,Escavação
+22,5.1.2.2,Activity,House 1,MEP Installations,0.5,2022-12-21,2022-12-22,21,Figura 7 (p.22-23),Casa 1,Instalações
+23,5.1.2.3,Activity,House 1,Backfilling,0.5,2022-12-22,2022-12-22,22,Figura 7 (p.22-23),Casa 1,Aterro
+24,5.1.3,Activity,House 1,Steel Reinforcement,0.7,2022-12-23,2022-12-23,19TI+1 dia,Figura 7 (p.22-23),Casa 1,Armação
+25,5.1.4,Activity,House 1,Starter dowel bars,0.3,2022-12-23,2022-12-23,24II,Figura 7 (p.22-23),Casa 1,Arranques
+26,5.1.5,Activity,House 1,Concreting,1,2022-12-23,2023-01-02,25;24,Figura 7 (p.22-23),Casa 1,Concretagem
+27,5.2,Summary,House 1,Perimeter Sidewalk,1,2023-01-03,2023-01-04,,Figura 7 (p.22-23),Casa 1,Calçada
+28,5.2.1,Activity,House 1,Site grading and levelling,0.5,2023-01-03,2023-01-04,26TI+1 dia,Figura 7 (p.22-23),Casa 1,Acerto de terreno
+29,5.2.2,Activity,House 1,Concreting,0.5,2023-01-04,2023-01-04,28,Figura 7 (p.22-23),Casa 1,Concretagem
+30,5.3,Summary,House 1,Cast-in-Place Concrete Wall Structure,2.3,2023-01-05,2023-01-10,,Figura 7 (p.22-23),Casa 1,Estrutura Parede de Concreto
+31,5.3.1,Summary,House 1,House concrete wall structure,1.5,2023-01-05,2023-01-09,,Figura 7 (p.22-23),Casa 1,Estrutura da casa
+32,5.3.1.1,Activity,House 1,Steel Reinforcement,0.5,2023-01-05,2023-01-06,29TI+1 dia,Figura 7 (p.22-23),Casa 1,Armação
+33,5.3.1.2,Activity,House 1,MEP Installations,0.5,2023-01-05,2023-01-06,32II,Figura 7 (p.22-23),Casa 1,Instalações
+34,5.3.1.3,Activity,House 1,Formwork assembly,0.5,2023-01-06,2023-01-06,33,Figura 7 (p.22-23),Casa 1,Montagem das fôrmas
+35,5.3.1.4,Activity,House 1,Concreting,0.5,2023-01-06,2023-01-09,34,Figura 7 (p.22-23),Casa 1,Concretagem
+36,5.3.2,Summary,House 1,Parapet,0.8,2023-01-09,2023-01-10,,Figura 7 (p.22-23),Casa 1,Platibanda
+37,5.3.2.1,Activity,House 1,Steel Reinforcement,0.2,2023-01-09,2023-01-09,35,Figura 7 (p.22-23),Casa 1,Armação
+38,5.3.2.2,Activity,House 1,MEP Installations,0.1,2023-01-09,2023-01-09,37II,Figura 7 (p.22-23),Casa 1,Instalações
+39,5.3.2.3,Activity,House 1,Formwork assembly,0.3,2023-01-09,2023-01-09,38,Figura 7 (p.22-23),Casa 1,Montagem das fôrmas
+40,5.3.2.4,Activity,House 1,Concreting,0.4,2023-01-09,2023-01-10,39,Figura 7 (p.22-23),Casa 1,Concretagem
+41,5.4,Activity,House 1,"Washing of walls, ceiling and floor",0.3,2023-01-11,2023-01-11,40TI+1 dia,Figura 7 (p.22-23),Casa 1,"Lavagem de paredes, teto e piso"
+42,5.5,Activity,House 1,Waterproofing,0.3,2023-01-11,2023-01-11,41,Figura 7 (p.22-23),Casa 1,Impermeabilização
+43,5.6,Activity,House 1,Subfloor screed,0.5,2023-01-16,2023-01-17,42TI+3 dias,Figura 7 (p.22-23),Casa 1,Contrapiso
+44,5.7,Summary,House 1,Installation of aluminium window/door frames,0.7,2023-01-18,2023-01-19,,Figura 7 (p.22-23),Casa 1,Assentamento de esquadrias de alumínio
+45,5.7.1,Activity,House 1,Door installation,0.5,2023-01-18,2023-01-18,43TI+1 dia,Figura 7 (p.22-23),Casa 1,Assentamento de portas
+46,5.7.2,Activity,House 1,Window sill installation,0.2,2023-01-18,2023-01-18,45II,Figura 7 (p.22-23),Casa 1,Assentamento de peitoris
+47,5.7.3,Activity,House 1,Window installation,0.5,2023-01-18,2023-01-19,46,Figura 7 (p.22-23),Casa 1,Assentamento de janelas
+48,5.8,Summary,House 1,Floor and Wall Ceramic Tiling,3,2023-01-19,2023-01-24,,Figura 7 (p.22-23),Casa 1,Piso e Azulejo
+49,5.8.1,Activity,House 1,Wall ceramic tile installation,1,2023-01-19,2023-01-20,47,Figura 7 (p.22-23),Casa 1,Assentamento de azulejos
+50,5.8.2,Activity,House 1,Floor ceramic tile installation,1,2023-01-20,2023-01-23,49,Figura 7 (p.22-23),Casa 1,Assentamento de pisos
+51,5.8.3,Activity,House 1,Skirting,0.5,2023-01-23,2023-01-23,50,Figura 7 (p.22-23),Casa 1,Rodapés
+52,5.8.4,Activity,House 1,Tile grouting,0.5,2023-01-23,2023-01-24,51,Figura 7 (p.22-23),Casa 1,Rejuntamento
+53,5.9,Activity,House 1,Installation of glass window/door assemblies,0.2,2023-01-24,2023-01-24,52,Figura 7 (p.22-23),Casa 1,Assentamento de esquadrias de vidro
+54,5.10,Summary,House 1,Painting,3,2023-01-24,2023-01-27,,Figura 7 (p.22-23),Casa 1,Pintura
+55,5.10.1,Activity,House 1,Levelling filler compound application,1,2023-01-24,2023-01-25,53,Figura 7 (p.22-23),Casa 1,Aplicação de massa niveladora
+56,5.10.2,Activity,House 1,PVA wall putty application,1,2023-01-25,2023-01-26,55,Figura 7 (p.22-23),Casa 1,Aplicação de massa PVA
+57,5.10.3,Activity,House 1,Sanding,0.5,2023-01-26,2023-01-26,56,Figura 7 (p.22-23),Casa 1,Lixamento
+58,5.10.4,Activity,House 1,1st coat of painting,0.5,2023-01-27,2023-01-27,57,Figura 7 (p.22-23),Casa 1,1ª demão de pintura
+59,5.11,Summary,House 1,Finishing Works,0.2,2023-01-30,2023-01-30,,Figura 7 (p.22-23),Casa 1,Acabamentos
+60,5.11.1,Activity,House 1,Electrical Fittings / Finishing,0.2,2023-01-30,2023-01-30,58TI+1 dia,Figura 7 (p.22-23),Casa 1,Elétrico
+61,5.11.2,Activity,House 1,Countertops and sanitary fixtures,0.2,2023-01-30,2023-01-30,60II,Figura 7 (p.22-23),Casa 1,Bancadas e louças
+62,5.11.3,Activity,House 1,Plumbing brassware / trim,0.2,2023-01-30,2023-01-30,60II,Figura 7 (p.22-23),Casa 1,Metais
+63,5.12,Activity,House 1,Installation of timber doors,0.5,2023-01-30,2023-01-31,58TI+1 dia,Figura 7 (p.22-23),Casa 1,Assentamento de portas de madeira
+64,5.13,Activity,House 1,2nd coat of painting,0.5,2023-01-31,2023-01-31,63,Figura 7 (p.22-23),Casa 1,2ª demão de pintura
+65,5.14,Activity,House 1,Cleaning,0.25,2023-02-01,2023-02-01,64TI+1 dia,Figura 7 (p.22-23),Casa 1,Limpeza
+66,5.15,Summary,House 1,Water Tank,0.5,2023-01-11,2023-01-11,,Figura 7 (p.22-23),Casa 1,Caixa d'água
+67,5.15.1,Activity,House 1,Water tank positioning,0.25,2023-01-11,2023-01-11,40TI+1 dia,Figura 7 (p.22-23),Casa 1,Posicionamento
+68,5.15.2,Activity,House 1,Water tank piping assembly,0.25,2023-01-11,2023-01-11,67,Figura 7 (p.22-23),Casa 1,Montagem de tubulações
+69,5.16,Summary,House 1,Roofing,2,2023-01-11,2023-01-13,,Figura 7 (p.22-23),Casa 1,Telhado
+70,5.16.1,Activity,House 1,Timber roof framing,0.5,2023-01-11,2023-01-11,40TI+1 dia,Figura 7 (p.22-23),Casa 1,Estrutura de madeira
+71,5.16.2,Activity,House 1,Rainwater gutter installation,0.5,2023-01-11,2023-01-12,70,Figura 7 (p.22-23),Casa 1,Instalação de calhas
+72,5.16.3,Activity,House 1,Roof tile installation,0.5,2023-01-12,2023-01-12,71;68,Figura 7 (p.22-23),Casa 1,Instalação de telhas
+73,5.16.4,Activity,House 1,Flashing installation,0.5,2023-01-12,2023-01-13,72,Figura 7 (p.22-23),Casa 1,Instalação dos rufos
+74,5.17,Summary,House 1,Garage Roof,1.5,2023-01-11,2023-01-12,,Figura 7 (p.22-23),Casa 1,Telhado garagem
+75,5.17.1,Activity,House 1,Metal roof framing,0.5,2023-01-11,2023-01-11,40TI+1 dia,Figura 7 (p.22-23),Casa 1,Estrutura de metal
+76,5.17.2,Activity,House 1,Galvanized zinc roof sheet installation,0.5,2023-01-11,2023-01-12,75,Figura 7 (p.22-23),Casa 1,Instalação de telhas de zinco
+77,5.17.3,Activity,House 1,Garage roof flashing installation,0.5,2023-01-12,2023-01-12,76,Figura 7 (p.22-23),Casa 1,Instalação de rufos
+78,5.18,Activity,House 1,External Painting,1,2023-01-12,2023-01-13,74,Figura 7 (p.22-23),Casa 1,Pintura externa
+79,6,Summary,House 2,House 2,25.55,2022-12-22,2023-02-03,,Apendice A (p.46) (Task_ID=79 follows 62-row Casa block pattern from Fig 7/8),Casa 2,Casa 2
+141,7,Summary,House 3,House 3,25.05,2022-12-23,2023-02-03,,Apendice A (p.46) (Task_ID=141 follows 62-row Casa block pattern from Fig 7/8),Casa 3,Casa 3
+203,8,Summary,House 4,House 4,25.25,2023-01-02,2023-02-06,,Apendice A (p.46) (Task_ID=203 follows 62-row Casa block pattern from Fig 7/8),Casa 4,Casa 4
+265,9,Summary,House 5,House 5,25.25,2023-01-03,2023-02-07,,Apendice A (p.46) (Task_ID=265 follows 62-row Casa block pattern from Fig 7/8),Casa 5,Casa 5
+327,10,Summary,House 6,House 6,25.25,2023-01-04,2023-02-08,,Apendice A (p.46) (Task_ID=327 follows 62-row Casa block pattern from Fig 7/8),Casa 6,Casa 6
+389,11,Summary,House 7,House 7,25.25,2023-01-05,2023-02-09,,Apendice A (p.46) (Task_ID=389 follows 62-row Casa block pattern from Fig 7/8),Casa 7,Casa 7
+451,12,Summary,House 8,House 8,25.25,2023-01-06,2023-02-13,,Apendice A (p.46) (Task_ID=451 follows 62-row Casa block pattern from Fig 7/8),Casa 8,Casa 8
+513,13,Summary,House 9,House 9,26.25,2023-01-09,2023-02-15,,Apendice A (p.46) (Task_ID=513 follows 62-row Casa block pattern from Fig 7/8),Casa 9,Casa 9
+575,14,Summary,House 10,House 10,25.75,2023-01-10,2023-02-15,,Apendice A (p.46) (Task_ID=575 follows 62-row Casa block pattern from Fig 7/8),Casa 10,Casa 10
+637,15,Summary,House 11,House 11,25.25,2023-01-11,2023-02-16,,Apendice A (p.46) (Task_ID=637 follows 62-row Casa block pattern from Fig 7/8),Casa 11,Casa 11
+699,16,Summary,House 12,House 12,24.95,2023-01-12,2023-02-16,,Apendice A (p.46) (Task_ID=699 follows 62-row Casa block pattern from Fig 7/8),Casa 12,Casa 12
+761,17,Summary,House 13,House 13,24.45,2023-01-13,2023-02-23,,Apendice A (p.46) (Task_ID=761 follows 62-row Casa block pattern from Fig 7/8),Casa 13,Casa 13
+823,18,Summary,House 14,House 14,24.45,2023-01-16,2023-02-24,,Apendice A (p.46) (Task_ID=823 follows 62-row Casa block pattern from Fig 7/8),Casa 14,Casa 14
+885,19,Summary,House 15,House 15,24.45,2023-01-17,2023-02-27,,Apendice A (p.46) (Task_ID=885 follows 62-row Casa block pattern from Fig 7/8),Casa 15,Casa 15
+947,20,Summary,House 16,House 16,24.45,2023-01-18,2023-02-28,,Apendice A (p.46); Task_ID=947 confirmed in Figura 8 (p.23),Casa 16,Casa 16
+1009,21,Summary,Paving,Paving,7,2023-01-31,2023-02-09,,Figura 8 (p.23),Pavimentação,Pavimentação
+1010,21.1,Activity,Paving,Subgrade levelling with crushed stone dust,5,2023-01-31,2023-02-07,970TI+1 dia,Figura 8 (p.23),Pavimentação,Nivelamento do solo com pó de brita
+1011,21.2,Activity,Paving,Interlocking concrete paver block laying,5,2023-01-31,2023-02-07,1010II,Figura 8 (p.23),Pavimentação,Assentamento de blocos intertravados
+1012,21.3,Activity,Paving,Compaction,2,2023-02-07,2023-02-09,1011,Figura 8 (p.23),Pavimentação,Compactação
+1013,22,Activity,Pedestrian Crosswalk Marking,Pedestrian Crosswalk Marking,1,2023-02-28,2023-03-01,947,Figura 8 (p.23),Demarcação de faixas de pedestres,Demarcação de faixas de pedestres
+1014,23,Activity,Landscaping,Landscaping,3,2023-03-01,2023-03-06,947TI+1 dia,Figura 8 (p.23),Paisagismo,Paisagismo
+1015,24,Activity,Final Cleaning,Final Cleaning,5,2023-03-06,2023-03-13,1014;1009;1013,Figura 8 (p.23),Limpeza final,Limpeza final
+1016,25,Milestone,Project Completion,Project Completion,0,2023-03-13,2023-03-13,1015,Figura 8 (p.23),Conclusão da obra,Conclusão da obra

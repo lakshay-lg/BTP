@@ -1,0 +1,22 @@
+{% set timed = result.graph.nodes.values()|sort(attribute='es') %}
+<section class="sheet">
+  <div class="sheet-tools"><div><h2>Package schedule</h2><p>Working days from project start, assuming one crew per activity. Independent packages can start on day zero.</p></div></div>
+  <dl class="metrics">
+    <div><dt>Mapped work rows</dt><dd>{{ result.matched }} <small>/ {{ result.rows|length }}</small></dd></div>
+    <div><dt>Packages with dates</dt><dd>{{ timed|length }} <small>/ {{ result.groups|length }}</small></dd></div>
+    <div><dt>Rows needing mapping</dt><dd><a href="#review">{{ result.review|length }}</a></dd></div>
+  </dl>
+  {% if timed %}
+  {% set end = timed|map(attribute='ef')|max %}
+  <div class="plot schedule-plot"><div class="plot-title"><h3>Working-day timeline</h3><span>Day 0 – {{ '%g'|format(end) }}</span></div>
+    {% for n in timed %}<div class="schedule-line"><div>{{ n.package|replace('_',' ')|title }}<small>{{ n.zone|replace('_',' ')|title }} {{ n.allocation_element or '' }} {{ n.area }}</small></div>
+    <div class="day-track" aria-hidden="true"><i class="{{ 'critical' if n.critical }}" style="left:{{ 100*n.es/end }}%;width:{{ 100*(n.ef-n.es)/end }}%"></i></div>
+    <span>{{ '%g'|format(n.es) }}–{{ '%g'|format(n.ef) }}</span></div>{% endfor %}
+    <p class="plot-foot">Orange marks zero float within the dated packages. Pending work can change the overall finish.</p>
+  </div>
+  {% else %}<p class="empty">No packages have working-day dates yet. Check the duration evidence and unresolved dependencies.</p>{% endif %}
+</section>
+<section class="sheet"><div class="sheet-tools"><div><h2>Package breakdown</h2><p>Known amounts use the source BOQ currency. {{ result.nonscheduled|length }} rows are resources or surcharges.</p></div></div>
+{% if result.groups %}<div class="data-scroll" tabindex="0" aria-label="Package details"><table><thead><tr><th>Package / zone</th><th>Source rows</th><th>Quantities</th><th>Known amount</th><th>Working days</th><th>Duration evidence</th></tr></thead><tbody>
+{% for g in result.groups %}<tr><td><strong>{{ g.package|replace('_',' ')|title }}</strong><small>{{ g.id }} · {{ g.zone }} {{ g.allocation_element or '' }} {{ g.area }}</small></td><td>{{ g.source_rows|length }}</td><td>{% for unit,q in g.quantities.items() %}{{ q }} {{ unit }}<br>{% endfor %}</td><td>{{ '{:,.2f}'.format(g.amount) }}{% if g.missing_prices %} (partial){% endif %}</td><td>{{ g.duration or 'Pending' }}</td><td>{{ g.basis }}{% if not g.duration and g.known_effort %} · {{ g.known_effort|round(2) }} gang-days accounted for{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty"><a href="#review">Review source mappings</a> to assign work packages.</p>{% endif %}</section>

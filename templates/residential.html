@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ projects[project][0] }} · BuildFlow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='residential.css') }}">
+  <script src="{{ url_for('static', filename='residential.js') }}" defer></script>
+  <link rel="stylesheet" href="/static/workspace-nav.css">
+</head>
+<body>
+  <a class="skip" href="#schedule">Skip to project schedule</a>
+  {% include 'workspace_nav.html' %}
+  <div class="layout">
+    <aside aria-label="Project library">
+      {% include "scope_toggle.html" %}
+      <h2>Project library <span>{{ projects|length }}</span></h2>
+      <nav class="project-list" aria-label="Residential projects">
+        {% for key, info in projects.items() %}<a href="{{ url_for('residential_page', project=key, scope=scope, view=view) }}" {% if key == project %}aria-current="page"{% endif %}>
+          <strong>{{ info[0] }}</strong><small>{{ info[3] }}</small>
+        </a>{% endfor %}
+      </nav>
+      <form class="mobile-picker" method="get"><input type="hidden" name="scope" value="{{ scope }}"><input type="hidden" name="view" value="{{ view }}"><label for="choose-project">Project library</label>
+        <select name="project" id="choose-project">{% for key, info in projects.items() %}<option value="{{ key }}" {% if key == project %}selected{% endif %}>{{ info[0] }}</option>{% endfor %}</select>
+        <button>Open</button>
+      </form>
+    </aside>
+    <main id="schedule">
+    {% if chart %}
+      <section class="project-overview" aria-labelledby="project-title">
+        <div><p class="context">Published schedule</p><h1 id="project-title">{{ chart.title }}</h1>
+          <p class="place">{{ chart.state }}{% if domestic %}, India{% endif %}</p>
+          <p class="range">Recorded dates <strong>{% if chart.first %}{{ chart.first.strftime('%d %b %Y') }} – {{ chart.last.strftime('%d %b %Y') }}{% else %}Unavailable{% endif %}</strong></p>
+        </div>
+        {% if chart.months %}<figure class="starts">
+          <figcaption>Recorded activity starts <span>per month</span></figcaption>
+          <div class="columns">{% for month, n in chart.months %}<div title="{{ month.strftime('%b %Y') }} · {{ n }} starts"><i style="height:{{ (n * 100 / chart.peak) if chart.peak else 0 }}%"></i><span class="sr">{{ month.strftime('%B %Y') }}: {{ n }}</span></div>{% endfor %}</div>
+          <div class="end-labels"><span>{{ chart.months[0][0].strftime('%b %Y') }}</span><span>{{ chart.months[-1][0].strftime('%b %Y') }}</span></div>
+        </figure>{% endif %}
+      </section>
+      <nav class="view-links" aria-label="Project views">{% for tab,title in [('timeline','Timeline'),('network','CPM network'),('boq','Paired BOQ')] %}<a href="{{ url_for('residential_page',project=project,scope=scope,view=tab) }}" {% if view==tab %}aria-current="page"{% endif %}>{{ title }}</a>{% endfor %}</nav>
+      {% if view=='network' %}{% include "network.html" %}
+      {% elif view=='boq' %}{% include "boq_table.html" %}
+      {% else %}<section class="sheet" aria-labelledby="timeline-title">
+        <div class="sheet-tools"><div><h2 id="timeline-title">Activity timeline</h2><span id="row-count" role="status">{{ chart.rows|length }} source rows</span></div>
+          <div class="filters" hidden><label class="sr" for="search">Find activity by name or ID</label><input id="search" type="search" placeholder="Find activity or ID">
+          <label class="sr" for="phase">Filter by phase</label><select id="phase"><option value="">All phases</option>{% for phase in chart.rows|map(attribute='phase')|select|unique %}<option>{{ phase }}</option>{% endfor %}</select></div>
+        </div>
+        {% if chart.partial %}<p class="notice">Dates are partial. A dot marks a single recorded date.{% if not chart.has_links %} This source omits predecessor links.{% endif %}</p>{% endif %}
+        <div class="timeline-scroll" tabindex="0" aria-label="Schedule timeline">
+          <div class="timeline">
+            <div class="timeline-head"><span>Source ID · Activity</span><div class="axis">{% for label, pos in chart.ticks %}<span style="left:{{ pos }}%">{{ label }}</span>{% endfor %}</div></div>
+            {% for row in chart.rows %}
+            <details class="task{% if row.summary %} rollup{% endif %}" data-phase="{{ row.phase or '' }}">
+              <summary>
+                <span class="task-name"><small>{{ row.id }}</small><span>{{ row.name }}</span></span>
+                <span class="track">
+                  {% for label, pos in chart.ticks %}<i class="grid-line" style="left:{{ pos }}%" aria-hidden="true"></i>{% endfor %}
+                  {% if row.left is undefined %}<span class="undated">Dates unavailable</span>
+                  {% elif row.milestone %}<span class="mark milestone" style="left:{{ row.left }}%" title="Milestone · {{ row.start or row.finish }}"></span>
+                  {% elif row.width is defined %}<span class="bar" style="left:{{ row.left }}%;width:{{ row.width }}%" title="{{ row.start }} to {{ row.finish }}"></span>
+                  {% else %}<span class="mark" style="left:{{ row.left }}%" title="Recorded date · {{ row.start or row.finish }}"></span>{% endif %}
+                </span>
+              </summary>
+              <dl>{% for key, val in [('Phase', row.phase), ('Start', row.start), ('Finish', row.finish), ('Duration (days)', row.duration), ('Predecessors', (row.predecessors or 'None listed') if chart.has_links else 'Field unavailable')] %}<div><dt>{{ key }}</dt><dd>{{ val or 'Unavailable' }}</dd></div>{% endfor %}</dl>
+            </details>
+            {% endfor %}
+          </div>
+        </div>
+        <div id="no-match" hidden>No matching activities. <button type="button">Clear filters</button></div>
+        <footer class="sheet-foot"><div class="legend"><span><i></i>Activity</span>{% if chart.rows|selectattr('summary')|first %}<span><i class="sum-key"></i>Summary</span>{% endif %}{% if chart.rows|selectattr('milestone')|first %}<span><i class="mile-key"></i>Milestone</span>{% endif %}</div>
+          <details class="source"><summary>Source file</summary><code>{{ chart.filename }}</code></details>
+        </footer>
+      </section>{% endif %}
+    {% else %}<h1>{{ projects[project][0] }}</h1><p role="alert">The source CSV for this project is unavailable.</p>{% endif %}
+    </main>
+  </div>
+</body>
+</html>

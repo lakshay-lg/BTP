@@ -1,0 +1,4 @@
+Stage,Payment_Release,Release_Share,Timing_or_Condition,Contract_Duration_Months,Estimated_Cost_INR
+Stage 1,1st Release,10% of approved contract amount,"Upon acceptance of Work Order (Mobilisation Advance, adjustable in succeeding bills)",6,2449184.18
+Stage 2,2nd Release till Last,Pro-rata per Measurement Book (MB),Interim running bills within 6-month completion window according to work done by contractor,6,2449184.18
+Stage 3,Refund of Security Deposit,Security deposit retention release,4 months after completion of work or final bill release (subject to defect-free inspection),6,2449184.18

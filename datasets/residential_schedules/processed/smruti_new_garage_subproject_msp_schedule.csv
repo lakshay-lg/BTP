@@ -1,0 +1,19 @@
+Task_ID,Row_Type,WBS_Code,Task_Name,Duration_Text,Duration_Days,Start_Date,Finish_Date,Predecessors
+1,WBS_Summary,1,New Garage,69.88 days,69.88,Mon 6/16/25,Mon 9/22/25,
+2,WBS_Summary,1.1,Garage Prep-Work,9.88 days,9.88,Mon 6/16/25,Fri 6/27/25,
+3,Activity,1.1.1,Site Survey,2 days,2.0,Mon 6/16/25,Tue 6/17/25,
+4,Activity,1.1.2,Site Exavation,2 days,2.0,Wed 6/18/25,Thu 6/19/25,3
+5,Activity,1.1.3,Prepare Foundation Footing,6 days,6.0,Fri 6/20/25,Fri 6/27/25,4
+6,WBS_Summary,1.2,Procurement Plan,20 days,20.0,Wed 6/18/25,Wed 7/16/25,
+7,Activity,1.2.1,Order Lumber Supplies,5 days,5.0,Wed 6/18/25,Wed 6/25/25,3SS
+8,Activity,1.2.2,Order Garage Door,15 days,15.0,Wed 6/25/25,Wed 7/16/25,3SS
+9,WBS_Summary,1.3,Garage Foundation,8 days,8.0,Mon 6/30/25,Wed 7/9/25,
+10,Activity,1.3.1,Pour Concrete Footing,2 days,2.0,Mon 6/30/25,Tue 7/1/25,5
+11,Activity,1.3.2,Build Foundation,4 days,4.0,Wed 7/2/25,Mon 7/7/25,"10,7"
+12,Activity,1.3.3,Build Garage floor,2 days,2.0,Tue 7/8/25,Wed 7/9/25,11
+13,WBS_Summary,1.4,Construction,52 days,52.0,Thu 7/10/25,Mon 9/22/25,
+14,Activity,1.4.1,Install Garage Frame,36 days,36.0,Thu 7/10/25,Thu 8/28/25,"12,7"
+15,Activity,1.4.2,Roof Installation,10 days,10.0,Fri 8/29/25,Fri 9/12/25,"14,7"
+16,Activity,1.4.3,Install Windows,2 days,2.0,Wed 7/16/25,Fri 7/18/25,"8,12"
+17,Activity,1.4.4,Install Electricals,4 days,4.0,Mon 9/15/25,Thu 9/18/25,15
+18,Activity,1.4.5,Garage door & door opener installation,2 days,2.0,Fri 9/19/25,Mon 9/22/25,17

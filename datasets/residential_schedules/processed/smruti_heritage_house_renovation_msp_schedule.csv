@@ -1,0 +1,103 @@
+Task_ID,Row_Type,WBS_Code,Task_Name,Duration_Text,Duration_Days,Start_Date,Finish_Date,Predecessors
+1,WBS_Summary,1,Rural Heritage Renovation Project,269.79 days?,269.79,Mon 3/3/25,Fri 3/27/26,
+2,WBS_Summary,1.1,Project Initiation,91 days?,91.0,Mon 3/3/25,Fri 7/11/25,
+3,WBS_Summary,1.1.1,Hire a Architect,27 days,27.0,Mon 3/3/25,Fri 4/11/25,
+4,Activity,1.1.1.1,Architectural Drawing,20 days,20.0,Mon 3/3/25,Wed 4/2/25,
+5,Activity,1.1.1.2,Arhitectural Plan Review,5 days,5.0,Wed 4/2/25,Wed 4/9/25,4
+6,Activity,1.1.1.3,Work Site Survey,2 days,2.0,Wed 4/9/25,Fri 4/11/25,5
+7,WBS_Summary,1.1.2,Hire Contractor,33 days,33.0,Fri 4/11/25,Wed 5/28/25,
+8,Activity,1.1.2.1,Project Biding,30 days,30.0,Fri 4/11/25,Fri 5/23/25,6
+9,Activity,1.1.2.2,Sign Contract,2 days,2.0,Fri 5/23/25,Tue 5/27/25,8
+10,Activity,1.1.2.3,Final Site Survey,1 day,1.0,Tue 5/27/25,Wed 5/28/25,9
+11,WBS_Summary,1.1.3,Permit acquisition,31 days?,31.0,Wed 5/28/25,Fri 7/11/25,
+12,Activity,1.1.3.1,Permit application submission,1 day?,1.0,Wed 5/28/25,Thu 5/29/25,10
+13,Activity,1.1.3.2,Permit Approval,30 days,30.0,Thu 5/29/25,Fri 7/11/25,12
+14,WBS_Summary,1.1.4,Loan,30 days,30.0,Wed 5/28/25,Thu 7/10/25,
+15,Activity,1.1.4.1,Loan appliation,5 days,5.0,Wed 5/28/25,Wed 6/4/25,10
+16,Activity,1.1.4.2,Loan approval,25 days,25.0,Wed 6/4/25,Thu 7/10/25,15
+17,WBS_Summary,1.2,Project Planning,124.67 days?,124.67,Thu 5/29/25,Mon 11/24/25,
+18,WBS_Summary,1.2.1,Scope identification,1 day,1.0,Thu 5/29/25,Fri 5/30/25,
+19,Activity,1.2.1.1,Condition of Satisfaction,1 day,1.0,Thu 5/29/25,Fri 5/30/25,13SS
+20,Activity,1.2.1.2,Quality Plan,1 day,1.0,Thu 5/29/25,Fri 5/30/25,13SS
+21,WBS_Summary,1.2.2,WBS,4 days,4.0,Fri 5/30/25,Thu 6/5/25,
+22,Activity,1.2.2.1,Task Finalization,2 days,2.0,Fri 5/30/25,Tue 6/3/25,"19,20"
+23,Activity,1.2.2.2,Develop WBS,2 days,2.0,Tue 6/3/25,Thu 6/5/25,22
+24,WBS_Summary,1.2.3,Resource Management Plan,10 days,10.0,Thu 6/5/25,Thu 6/19/25,
+25,Activity,1.2.3.1,Skill Assesment,1 day,1.0,Thu 6/5/25,Fri 6/6/25,23
+26,Activity,1.2.3.2,Hire Sub-contractor,7 days,7.0,Fri 6/6/25,Tue 6/17/25,"23,25"
+27,Activity,1.2.3.3,Sequence Activity,2 days,2.0,Tue 6/17/25,Thu 6/19/25,26
+28,WBS_Summary,1.2.4,Schedule management,8 days,8.0,Thu 6/19/25,Tue 7/1/25,
+29,Activity,1.2.4.1,Duration Estimaton,2 days,2.0,Thu 6/19/25,Mon 6/23/25,27
+30,Activity,1.2.4.2,Cost Estimation,3 days,3.0,Mon 6/23/25,Thu 6/26/25,29
+31,Activity,1.2.4.3,Develop Activity Schedule,2 days,2.0,Thu 6/26/25,Mon 6/30/25,"30,29"
+32,Activity,1.2.4.4,Schedule Review,1 day,1.0,Mon 6/30/25,Tue 7/1/25,31
+33,WBS_Summary,1.2.5,Procurement Plan,92.67 days,92.67,Tue 7/1/25,Tue 11/11/25,
+34,Activity,1.2.5.1,Material identification,3 days,3.0,Tue 7/1/25,Mon 7/7/25,32
+35,Activity,1.2.5.2,Contract with the suppliers,7 days,7.0,Mon 7/7/25,Tue 11/11/25,34
+36,WBS_Summary,1.2.6,Cost Management Plan,111.67 days?,111.67,Tue 6/17/25,Mon 11/24/25,
+37,Activity,1.2.6.1,Material Budget,5 days,5.0,Tue 11/11/25,Tue 11/18/25,"34,35"
+38,Activity,1.2.6.2,Labor cost estimation,95.79 days,95.79,Tue 6/17/25,Thu 10/30/25,"25,26"
+39,Activity,1.2.6.3,Project Budget Estimation,2 days,2.0,Tue 11/18/25,Thu 11/20/25,"37,38,22"
+40,Activity,1.2.6.4,Budget Review,1 day,1.0,Thu 11/20/25,Fri 11/21/25,39
+41,Activity,1.2.6.5,Milestone Review 1,1 day?,1.0,Fri 11/21/25,Mon 11/24/25,40
+42,WBS_Summary,1.3,Project Execution,178.79 days?,178.79,Mon 6/16/25,Tue 3/3/26,
+43,WBS_Summary,1.3.1,Site Prep,15.88 days,15.88,Fri 7/11/25,Fri 8/1/25,
+44,Activity,1.3.1.1,Kickoff meeting,1 day,1.0,Fri 7/11/25,Mon 7/14/25,"13,16"
+45,Activity,1.3.1.2,Demolition,10 days,10.0,Mon 7/14/25,Fri 7/25/25,44
+46,Activity,1.3.1.3,Digging Foundation,2 days,2.0,Mon 7/28/25,Tue 7/29/25,45
+47,Activity,1.3.1.4,Site Exavation,3 days,3.0,Wed 7/30/25,Fri 8/1/25,46
+48,WBS_Summary,1.3.2,Procurement Plan,25 days,25.0,Fri 7/11/25,Fri 8/15/25,
+49,Activity,1.3.2.1,Order Windows & Doors,25 days,25.0,Fri 7/11/25,Fri 8/15/25,44SS
+50,Activity,1.3.2.2,"Order Porch, Plumbing & Electric supply",8 days,8.0,Fri 7/11/25,Wed 7/23/25,44SS
+51,Activity,1.3.2.3,Masonry Blocks,5 days,5.0,Fri 7/11/25,Fri 7/18/25,44SS
+52,Activity,1.3.2.4,Order concrete,2 days,2.0,Fri 7/11/25,Tue 7/15/25,44SS
+53,WBS_Summary,1.3.3,Foundation,68.88 days?,68.88,Mon 6/16/25,Mon 9/22/25,
+54,Activity,1.3.3.1,New Garage,69.88 days,69.88,Mon 6/16/25,Mon 9/22/25,
+55,Activity,1.3.3.2,Footing,4 days,4.0,Wed 7/30/25,Mon 8/4/25,46
+56,Activity,1.3.3.3,Pour Concrete footing,2 days,2.0,Tue 8/5/25,Wed 8/6/25,55
+57,Activity,1.3.3.4,Build basement foundation,22.5 days,22.5,Thu 8/7/25,Thu 9/4/25,56
+58,Activity,1.3.3.5,Milestone Review 2,1 day?,1.0,Fri 9/5/25,Fri 9/5/25,57
+59,WBS_Summary,1.3.4,Construction,151.67 days?,151.67,Fri 7/18/25,Wed 2/25/26,
+60,Activity,1.3.4.1,Front Porch,37.5 days,37.5,Thu 9/4/25,Tue 10/28/25,"50,57"
+61,Activity,1.3.4.2,New Roof,20 days,20.0,Fri 7/18/25,Mon 8/11/25,"51,52"
+62,Activity,1.3.4.3,Fireplace,6.67 days,6.67,Mon 8/11/25,Tue 8/19/25,"51,52,61"
+63,Activity,1.3.4.4,Milestone Review 3,1 day?,1.0,Tue 8/19/25,Wed 8/20/25,62
+64,Activity,1.3.4.5,Bath/Kitchen Fixtures tiles order,20 days,20.0,Tue 8/19/25,Wed 9/17/25,63SS
+65,Activity,1.3.4.6,Order Flooring,30 days,30.0,Tue 8/19/25,Wed 10/1/25,63SS
+66,Activity,1.3.4.7,Order Lighting,15 days,15.0,Tue 8/19/25,Wed 9/10/25,63SS
+67,Activity,1.3.4.8,Order Kitchen Cabinets,30 days,30.0,Tue 8/19/25,Wed 10/1/25,63SS
+68,Activity,1.3.4.9,Order Granite Countertops,30 days,30.0,Tue 8/19/25,Wed 10/1/25,63SS
+69,Activity,1.3.4.10,Order Heating & Air conditioning,10 days,10.0,Tue 8/19/25,Wed 9/3/25,63SS
+70,Activity,1.3.4.11,Order Dry Wall,2 days,2.0,Tue 8/19/25,Thu 8/21/25,63SS
+71,Activity,1.3.4.12,Order Insulation,2 days,2.0,Tue 8/19/25,Thu 8/21/25,63SS
+72,Activity,1.3.4.13,Window/Door Installation,9.6 days,9.6,Tue 8/19/25,Wed 10/1/25,"49,62"
+73,Activity,1.3.4.14,Electric Installation,15 days,15.0,Wed 10/1/25,Wed 10/22/25,"0,72"
+74,Activity,1.3.4.15,Plumbing Installation,15 days,15.0,Wed 10/22/25,Wed 11/12/25,"50,73"
+75,Activity,1.3.4.16,Heating & Air Conditioning Installation,13.33 days,13.33,Wed 11/12/25,Mon 12/1/25,"69,74"
+76,Activity,1.3.4.17,Installl Insulation,15 days,15.0,Thu 8/21/25,Thu 9/11/25,71
+77,Activity,1.3.4.18,Install Dry Wall,18.75 days,18.75,Thu 9/11/25,Thu 10/2/25,"70,76"
+78,Activity,1.3.4.19,Tape & Plastering Dry Wall,7.5 days,7.5,Thu 10/2/25,Fri 10/10/25,77
+79,Activity,1.3.4.20,Order Paint,3 days,3.0,Thu 10/2/25,Tue 10/7/25,77
+80,Activity,1.3.4.21,Paint Interior walls & ceiling,15 days,15.0,Fri 10/10/25,Fri 10/31/25,"79,78"
+81,Activity,1.3.4.22,Install Siding,30 days,30.0,Tue 10/7/25,Tue 11/18/25,79
+82,Activity,1.3.4.23,Milestone Review 4,1 day?,1.0,Tue 11/18/25,Wed 11/19/25,81
+83,Activity,1.3.4.24,Install Bathroom Fixture,6 days,6.0,Wed 11/19/25,Thu 11/27/25,"64,82"
+84,Activity,1.3.4.25,Install Kitchen Cabinets,20 days,20.0,Wed 11/19/25,Wed 12/17/25,"67,82"
+85,Activity,1.3.4.26,Build & Install Interior Molding,9.67 days,9.67,Wed 12/17/25,Wed 12/31/25,84
+86,Activity,1.3.4.27,Install Kitchen & Bathroom Counte tops,3 days,3.0,Wed 12/17/25,Mon 12/22/25,"68,84"
+87,Activity,1.3.4.28,Install tiles,9 days,9.0,Mon 12/22/25,Fri 1/2/26,"64,83,86"
+88,Activity,1.3.4.29,Install lighting,10 days,10.0,Fri 1/2/26,Fri 1/16/26,"66,87"
+89,Activity,1.3.4.30,Install Hardwood Flooring,20 days,20.0,Fri 1/16/26,Fri 2/13/26,"65,88"
+90,Activity,1.3.4.31,Install Kitchen Appliances,2 days,2.0,Fri 2/13/26,Tue 2/17/26,89
+91,Activity,1.3.4.32,Clean up Worksite,6.25 days,6.25,Tue 2/17/26,Tue 2/24/26,90
+92,Activity,1.3.4.33,Milestone Review 5,1 day?,1.0,Tue 2/24/26,Wed 2/25/26,91
+93,WBS_Summary,1.3.5,Exterior,4.13 days,4.13,Wed 2/25/26,Tue 3/3/26,
+94,Activity,1.3.5.1,Touch-up Paint,1 day,1.0,Wed 2/25/26,Thu 2/26/26,92
+95,Activity,1.3.5.2,Install Rain gutters,3.13 days,3.13,Thu 2/26/26,Tue 3/3/26,94
+96,WBS_Summary,1.4,Project Close Out,18 days?,18.0,Tue 3/3/26,Fri 3/27/26,
+97,Activity,1.4.1,Inspection - Village Inspector & Contractor,1 day,1.0,Tue 3/3/26,Wed 3/4/26,95
+98,Activity,1.4.2,Issue Certificate of Occupancy,1 day,1.0,Wed 3/4/26,Thu 3/5/26,97
+99,Activity,1.4.3,Walk Through,1 day,1.0,Thu 3/5/26,Fri 3/6/26,98
+100,Activity,1.4.4,Billing,10 days,10.0,Fri 3/6/26,Fri 3/20/26,99
+101,Activity,1.4.5,Document Gathering,4 days,4.0,Fri 3/20/26,Thu 3/26/26,100
+102,Activity,1.4.6,Milestone Review 6,1 day?,1.0,Thu 3/26/26,Fri 3/27/26,101

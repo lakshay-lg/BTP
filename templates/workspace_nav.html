@@ -1,0 +1,6 @@
+<header class="site-head">
+  <a class="bf-brand" href="/"><i class="bf-symbol" aria-hidden="true"><b></b><b></b><b></b></i>BuildFlow</a>
+  <nav aria-label="Workspace">{% for endpoint, path, title in [('residential_page','/','Schedules'),('residential_predict','/residential/predict','BOQ model'),('residential_cashflow','/residential/cash-flow','Cash flow')] %}
+    <a href="{% if result and endpoint in ['residential_cashflow','residential_predict'] %}{{ '#cash-flow' if endpoint=='residential_cashflow' else '#schedule' }}{% else %}{{ url_for(endpoint, scope=scope or 'india') }}{% endif %}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ title }}</a>{% endfor %}
+  </nav>
+</header>

@@ -1,0 +1,23 @@
+Item,Section,Description,Unit,Quantity,Rate,Amount
+1,Residential House Civil & MEP,Site clearance & layout marking,L.S,1.0,12000.0,12000.0
+2,Residential House Civil & MEP,Excavation for foundation,Cu.m,20.0,450.0,9000.0
+3,Residential House Civil & MEP,Backfilling with soil,Cu.m,12.0,300.0,3600.0
+4,Residential House Civil & MEP,PCC below footing,Cu.m,3.5,6500.0,22750.0
+5,Residential House Civil & MEP,RCC in footings,Cu.m,4.2,8500.0,35700.0
+6,Residential House Civil & MEP,RCC in columns,Cu.m,2.8,9000.0,25200.0
+7,Residential House Civil & MEP,RCC in slab,Cu.m,4.2,9000.0,37800.0
+8,Residential House Civil & MEP,Centering & shuttering,Sq.m,120.0,950.0,114000.0
+9,Residential House Civil & MEP,TMT Steel reinforcement,Kg,1300.0,75.0,97500.0
+10,Residential House Civil & MEP,Brickwork,Cu.m,32.0,8000.0,256000.0
+11,Residential House Civil & MEP,Internal plaster,Sq ft,3200.0,45.0,144000.0
+12,Residential House Civil & MEP,External plaster,Sq ft,1600.0,55.0,88000.0
+13,Residential House Civil & MEP,Ceiling plaster,Sq ft,1200.0,40.0,48000.0
+14,Residential House Civil & MEP,Vitrified flooring,Sq ft,1200.0,115.0,138000.0
+15,Residential House Civil & MEP,Skirting,Rmt,540.0,140.0,75600.0
+16,Residential House Civil & MEP,Main door,No,1.0,32000.0,32000.0
+17,Residential House Civil & MEP,Internal doors,No,5.0,10000.0,50000.0
+18,Residential House Civil & MEP,Aluminium windows,Sq ft,72.0,650.0,46800.0
+19,Residential House Civil & MEP,Waterproofing,Sq ft,400.0,65.0,26000.0
+20,Residential House Civil & MEP,Septic tank,L.S,1.0,85000.0,85000.0
+21,Residential House Civil & MEP,Plumbing (complete),L.S,1.0,170000.0,170000.0
+22,Residential House Civil & MEP,Electrical (complete),L.S,1.0,150000.0,150000.0

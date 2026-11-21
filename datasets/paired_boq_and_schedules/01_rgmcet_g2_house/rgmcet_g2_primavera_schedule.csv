@@ -1,0 +1,20 @@
+Activity_ID,WBS,Activity_Name,Is_Milestone,Planned_Duration_Days,Start_Date,Finish_Date,Predecessors,Critical,Assigned_Resources,Notes
+A1000,p-100 bangla 1,project start,True,0,2022-06-01,,,True,,Start milestone
+A1010,p-100 bangla 1,Initial preparatory works,False,2,2022-06-01,2022-06-03,A1000,True,,
+A1020,p-100.2 sub structure works,Excavation,False,2,2022-06-06,2022-06-08,A1010,True,Labour: 15,Start-on constraint (*) shown in P6; 56.628 cub.m
+A1030,p-100.2 sub structure works,Foundation masonary,False,3,2022-06-09,2022-06-12,A1020,True,"Mason: 20, Labour: 35",Start-on constraint (*) shown in P6; 22.398 cub.m
+A1040,p-100.3.1 structural works,Plinth beam,False,3,2022-06-13,2022-06-16,A1030,True,"Mason: 8, Labour: 25",Start-on constraint (*) shown in P6; 30.12 cub.m
+A1050,p-100.3.1 structural works,Column Form work,False,1,2022-06-17,2022-06-18,A1040,True,Carpenter: 6,Start-on constraint (*) shown in P6; 115.128 sq.m
+A1060,p-100.3.1 structural works,Column Steel work,False,3,2022-06-20,2022-06-23,A1050,True,Steel fixer: 6,Start-on constraint (*) shown in P6; 1026 kgs
+A1070,p-100.3.1 structural works,Column Concrete Work With Curing,False,20,2022-06-24,2022-07-14,A1060,True,"Mason: 4, Labour: 14, Carpenter: 6 (P6 screenshot)",Start-on constraint (*) shown in P6; 7.82 cub.m
+A1080,p-100.3.1 structural works,Total brick work masonary & Curing,False,22,2022-07-15,2022-08-06,A1070,True,"Mason: 17, Labour: 28",Start-on constraint (*) shown in P6; 88.178 cub.m
+A1090,p-100.3.1 structural works,Slab & Beam Form work,False,3,2022-08-08,2022-08-11,A1080,True,Carpenter: 20,Start-on constraint (*) shown in P6; 9403.4 sq.m in Fig 8.2
+A1100,p-100.3.1 structural works,Slab & Beam Steel work,False,5,2022-08-12,2022-08-17,A1090,True,Steel fixer: 15,Start-on constraint (*) shown in P6; 561.11 kgs
+A1170,p-100.3.1 structural works,Slab & Beam Concrete Work,False,2,2022-08-18,2022-08-19,A1100,False,,Green (non-critical) bar in P6 Gantt; Ch 6.4 roof slab RCC 26.7 m3
+A1180,p-100.3.1 structural works,Curing for Slab & Beam,False,21,2022-08-22,2022-09-12,A1170,False,,Green (non-critical) bar in P6 Gantt; 21-day curing
+A1110,p-100.3.2 Architectural works,Plaster Work,False,3,2022-09-13,2022-09-16,A1180,True,"Mason: 80, Labour: 80",Start-on constraint (*) shown in P6; 1323.27 sq.m
+A1120,p-100.3.2 Architectural works,Flooring work,False,5,2022-09-17,2022-09-22,A1110,True,"Mason: 6, Labour: 26",Start-on constraint (*) shown in P6; 151.92 sq.m
+A1130,p-100.3.2 Architectural works,Window & Door fixing,False,2,2022-09-23,2022-09-25,A1120,True,Window & door fixer: 18,Start-on constraint (*) shown in P6; 9.3 sq.m
+A1140,p-100.3.2 Architectural works,Paint work,False,4,2022-09-26,2022-09-30,A1130,True,Painter: 48,Start-on constraint (*) shown in P6; 2460.244 sq.m
+A1150,p-100.4 final commisioning,final check list,False,1,2023-03-30,2023-03-31,A1140,True,,Start-on constraint 30-Mar-23* creates 304-day overall project span
+A1160,p-100.5 project close out,project hand over,True,0,,2023-04-01,A1150,True,,Finish milestone
