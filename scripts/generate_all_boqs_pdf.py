@@ -38,15 +38,15 @@ HTML_PATH = Path("/tmp/buildflow_all_boqs_report.html")
 OUT_PDF = ROOT / "report/All_BOQs_Results_Report.pdf"
 
 BOQ_META = {
-    "rgmcet_g2_residential_boq.csv": ("RGMCET G+2 House", "Andhra Pradesh · Primavera P6 paired", "A"),
-    "brickly_140m2_house_boq.csv": ("Brickly 140 m² House", "Poland · MS Project paired", "A"),
-    "brickly_55m2_apartment_renovation_boq.csv": ("Brickly 55 m² Renovation", "Poland · Apartment refurb paired", "A"),
-    "ufsc_florianopolis_morada_bosque_boq.csv": ("Morada do Bosque", "Brazil · Multi-unit residential paired", "A"),
-    "ufu_araguari_16unit_condo_boq.csv": ("Araguari 16-Unit Condo", "Brazil · Lump-sum stage BOQ paired", "A"),
-    "uajy_bali_ananti_apartment_boq.csv": ("Bali Ananti Apartment", "Indonesia · Multi-unit residential paired", "A"),
-    "iitk_type2_apartments_g10_boq.csv": ("IIT Kanpur Type-2 Civil", "Uttar Pradesh · G+10 CPWD + milestones", "B"),
-    "iitk_type2_apartments_g10_electrical_boq.csv": ("IIT Kanpur Type-2 Electrical", "Uttar Pradesh · E&M services BOQ", "B"),
-    "mizoram_mamit_deo_quarters_boq.csv": ("Mizoram Mamit DEO Quarters", "Mizoram · Govt quarters + milestones", "B"),
+    "RGMCET G+2 House (Andhra Pradesh) BOQ.csv": ("RGMCET G+2 House", "Andhra Pradesh · Primavera P6 paired", "A"),
+    "Brickly 140m2 House and Garage BOQ.csv": ("Brickly 140 m² House", "Poland · MS Project paired", "A"),
+    "Brickly 55m2 Apartment Renovation BOQ.csv": ("Brickly 55 m² Renovation", "Poland · Apartment refurb paired", "A"),
+    "Forest Residence - 5-Storey Building (Brazil) BOQ.csv": ("Morada do Bosque", "Brazil · Multi-unit residential paired", "A"),
+    "16-Unit Residential Condominium - Araguari (Brazil) BOQ.csv": ("Araguari 16-Unit Condo", "Brazil · Lump-sum stage BOQ paired", "A"),
+    "Bali Ananti Apartment (Indonesia) BOQ.csv": ("Bali Ananti Apartment", "Indonesia · Multi-unit residential paired", "A"),
+    "IIT Kanpur G+10 Apartments - Civil BOQ.csv": ("IIT Kanpur Type-2 Civil", "Uttar Pradesh · G+10 CPWD + milestones", "B"),
+    "IIT Kanpur G+10 Apartments - Electrical BOQ.csv": ("IIT Kanpur Type-2 Electrical", "Uttar Pradesh · E&M services BOQ", "B"),
+    "Govt Staff Quarters - Mamit (Mizoram) BOQ.csv": ("Mizoram Mamit DEO Quarters", "Mizoram · Govt quarters + milestones", "B"),
     "sitesetu_g1_house_boq.csv": ("SiteSetu G+1 House", "India · Independent residence BOQ", "B"),
     "pcbassam_nagaon_gr4_quarters_boq.csv": ("PCB Assam Nagaon Quarters", "Assam · Govt Grade-IV quarters", "B"),
     "pcbassam_nagaon_gr4_quarters_sanitary_boq.csv": ("PCB Assam Sanitary Works", "Assam · Plumbing & sanitary BOQ", "B"),
@@ -54,12 +54,12 @@ BOQ_META = {
     "houseyog_1200sqft_house_boq.csv": ("HouseYog 1200 sqft House", "India · Turnkey house BOQ", "B"),
     "lahore_5marla_house_boq.csv": ("Lahore 5-Marla House", "Pakistan · Residential BOQ", "B"),
     "hyvoid_riverside_residence_boq.csv": ("Hyvoid Riverside Residence", "India · Villa BOQ", "B"),
-    "uajy_yogyakarta_rusun_pathuk_4f_boq.csv": ("Yogyakarta Rusun Pathuk 4F", "Indonesia · Blank source quantities", "C"),
-    "ijarcset_cumbum_g2_residential_boq.csv": ("Cumbum G+2 Residence", "Tamil Nadu · Material resource summary", "D"),
-    "ijariit_indraprastha_g7_apartment_resources_boq.csv": ("Indraprastha Greens Block E", "Gujarat · Material resource summary", "D"),
-    "ijcrt_amravati_g1_bungalow_boq.csv": ("Amravati G+1 Bungalow", "Maharashtra · Material resource list", "D"),
-    "ijirt_chickballapur_g3_residential_boq.csv": ("Chickballapur G+3 Duplex", "Karnataka · Material resource list", "D"),
-    "ub_malang_batako_house_t36_boq.csv": ("Malang Type 36 House", "Indonesia · Material resource summary", "D"),
+    "Pathuk 4-Storey Flats - Yogyakarta (Indonesia) BOQ.csv": ("Yogyakarta Rusun Pathuk 4F", "Indonesia · Blank source quantities", "C"),
+    "G+2 House - Cumbum (Tamil Nadu) BOQ.csv": ("Cumbum G+2 Residence", "Tamil Nadu · Material resource summary", "D"),
+    "G+7 Apartment Block E - Gujarat BOQ.csv": ("Indraprastha Greens Block E", "Gujarat · Material resource summary", "D"),
+    "G+1 Bungalow - Amravati (Maharashtra) BOQ.csv": ("Amravati G+1 Bungalow", "Maharashtra · Material resource list", "D"),
+    "G+3 Duplex House - Chikkaballapur (Karnataka) BOQ.csv": ("Chickballapur G+3 Duplex", "Karnataka · Material resource list", "D"),
+    "Malang Type 36 House (Indonesia) BOQ.csv": ("Malang Type 36 House", "Indonesia · Material resource summary", "D"),
 }
 
 COHORT_TITLES = [
@@ -267,7 +267,7 @@ def collect_all_metrics() -> dict:
         )
 
     # 2. RGMCET detailed + Track 1 & 2
-    rg_boq = DATA / "residential_boqs/processed/rgmcet_g2_residential_boq.csv"
+    rg_boq = DATA / "residential_boqs/processed/RGMCET G+2 House (Andhra Pradesh) BOQ.csv"
     res_rg = predict(rg_boq.read_bytes(), rg_boq.name, DATA, "mixed", "rgmcet", standard_gates=True, dsr_defaults=True)
     rg_pert = dict(
         p50=res_rg["graph"].get("p50_span"),
@@ -425,8 +425,8 @@ def collect_all_metrics() -> dict:
         eval_boq[f]
         for f in (
             "houseyog_1200sqft_house_boq.csv",
-            "iitk_type2_apartments_g10_boq.csv",
-            "mizoram_mamit_deo_quarters_boq.csv",
+            "IIT Kanpur G+10 Apartments - Civil BOQ.csv",
+            "Govt Staff Quarters - Mamit (Mizoram) BOQ.csv",
         )
         if f in eval_boq
     ]

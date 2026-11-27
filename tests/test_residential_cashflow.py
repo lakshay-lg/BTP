@@ -105,7 +105,7 @@ def test_forecast_after_package_and_rate_review_via_http():
 
 
 def test_foreign_library_upload_recognised_even_in_india_pool():
-    path = ROOT / "datasets/residential_boqs/processed/brickly_140m2_house_boq.csv"
+    path = ROOT / "datasets/residential_boqs/processed/Brickly 140m2 House and Garage BOQ.csv"
     response = (
         create_app()
         .test_client()

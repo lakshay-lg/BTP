@@ -19,7 +19,7 @@ def predict_links(descriptions):
 
 def main():
     data = ROOT / "datasets"
-    rows = csv_rows(data / "residential_boqs/processed/rgmcet_g2_residential_boq.csv")
+    rows = csv_rows(data / "residential_boqs/processed/RGMCET G+2 House (Andhra Pradesh) BOQ.csv")
     predicted = predict_links([r["Description"] for r in rows])
     chart = published_schedule(data / "residential_schedules/processed", "rgmcet")
     tasks = {r["id"] for r in chart["rows"] if not r["summary"] and not r["milestone"]}

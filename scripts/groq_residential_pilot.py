@@ -20,8 +20,8 @@ MODEL = "openai/gpt-oss-120b"
 BATCH = 8
 PUBLIC_FILES = (
     "houseyog_1200sqft_house_boq.csv",
-    "mizoram_mamit_deo_quarters_boq.csv",
-    "iitk_type2_apartments_g10_boq.csv",
+    "Govt Staff Quarters - Mamit (Mizoram) BOQ.csv",
+    "IIT Kanpur G+10 Apartments - Civil BOQ.csv",
 )
 SYSTEM = """Classify each independent Indian residential bill-of-quantities row into one
 offered work_package, or REVIEW. Determine the operation being measured, using the

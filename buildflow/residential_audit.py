@@ -81,8 +81,8 @@ def freeze(files):
     sample = []
     for prefix, quota in [
         ("houseyog_", 30),
-        ("mizoram_", 50),
-        ("iitk_type2_apartments_g10_boq", 105),
+        ("Govt Staff Quarters - Mamit", 50),
+        ("IIT Kanpur G+10 Apartments - Civil", 105),
     ]:
         path = next(p for name, (p, _) in files.items() if name.startswith(prefix))
         strata = defaultdict(list)

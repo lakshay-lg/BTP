@@ -49,8 +49,9 @@ def catalogue(root, scope):
             ),
             None,
         )
-        for p in folder.glob("*boq.csv"):
-            pairs[p.name] = key
+        for p in folder.glob("*.csv"):
+            if p.name not in schedule_ids:
+                pairs[p.name] = key
     result = {}
     paths = [p for folder in ("residential_boqs/processed", "testing_boqs") for p in (root / folder).glob("*.csv")]
     for path in sorted(paths, key=lambda p: p.name):
@@ -59,7 +60,7 @@ def catalogue(root, scope):
             key in INDIAN
             if key
             else path.name.startswith(
-                ("iitk_", "mizoram_", "pcbassam_", "sitesetu_", "houseyog_", "dwss_")
+                ("IIT Kanpur ", "Govt Staff Quarters - Mamit", "pcbassam_", "sitesetu_", "houseyog_", "dwss_")
             )
         )
         if scope == "mixed" or domestic:
@@ -68,7 +69,7 @@ def catalogue(root, scope):
 
 
 # Keep complete projects out of training, including their BOQs and paired schedules.
-FROZEN = ("iitk_", "mizoram_", "houseyog_", "ijarcset_cumbum")
+FROZEN = ("IIT Kanpur ", "Govt Staff Quarters - Mamit", "houseyog_", "G+2 House - Cumbum")
 CONVERSIONS = {
     "t": ("kg", Decimal(1000)),
     "qtl": ("kg", Decimal(100)),
@@ -1208,7 +1209,7 @@ def predict(
     domestic_file = bool(
         same
         and same.startswith(
-            ("rgmcet_", "houseyog_", "dwss_", "iitk_", "mizoram_", "pcbassam_")
+            ("RGMCET ", "houseyog_", "dwss_", "IIT Kanpur ", "Govt Staff Quarters - Mamit", "pcbassam_")
         )
     )
     for group in groups.values():

@@ -550,7 +550,7 @@ def test_standard_gates_trigger_selectively_and_rgmcet_recall_exceeds_50_percent
     reno_pkgs = {g["package"] for g in r_reno["groups"]}
     assert "SITE_PREP" not in reno_pkgs and "SLAB_CURING" not in reno_pkgs
 
-    rgmcet_boq = ROOT / "residential_boqs/processed/rgmcet_g2_residential_boq.csv"
+    rgmcet_boq = ROOT / "residential_boqs/processed/RGMCET G+2 House (Andhra Pradesh) BOQ.csv"
     s_boq_only, _, _ = evaluate(rgmcet_boq, "rgmcet", standard_gates=False)
     s_with_gates, _, _ = evaluate(rgmcet_boq, "rgmcet", standard_gates=True)
     assert s_boq_only["id_hits"] >= 9 and s_boq_only["id_hits"] / 16 > 0.50
@@ -652,7 +652,7 @@ def test_cpwd_dsr_norms_schedule_coverage_and_general_precedence():
     assert by_desc["Providing and laying damp-proof course 40mm thick"]["norm_code"] == "4.10"
 
     # 2. RGMCET with dsr_defaults=True unlocks full schedule coverage without cycle/MAE blowup.
-    rgmcet_boq = ROOT / "residential_boqs/processed/rgmcet_g2_residential_boq.csv"
+    rgmcet_boq = ROOT / "residential_boqs/processed/RGMCET G+2 House (Andhra Pradesh) BOQ.csv"
     s_t, det_t, _ = evaluate(rgmcet_boq, "rgmcet", standard_gates=True, dsr_defaults=True)
     assert s_t["id_hits"] == 16 and s_t["id_pred"] == 16
     assert s_t["order_correct"] == s_t["order_asserted"] == 136
@@ -670,10 +670,10 @@ def test_cpwd_dsr_norms_schedule_coverage_and_general_precedence():
 
     # 4. Araguari LS sequencing & brickly-house MEP context isolation.
     files = catalogue(ROOT, "mixed")
-    ar_path, ar_key = files["ufu_araguari_16unit_condo_boq.csv"]
+    ar_path, ar_key = files["16-Unit Residential Condominium - Araguari (Brazil) BOQ.csv"]
     res_ar = predict(ar_path.read_bytes(), ar_path.name, ROOT, "mixed", ar_key, dsr_defaults=True)
     assert res_ar["sequence_matched"] >= 20
-    bh_path, bh_key = files["brickly_140m2_house_boq.csv"]
+    bh_path, bh_key = files["Brickly 140m2 House and Garage BOQ.csv"]
     res_bh = predict(bh_path.read_bytes(), bh_path.name, ROOT, "mixed", bh_key, dsr_defaults=True)
     elec_row = next(r for r in res_bh["rows"] if "Electrical installation with distribution board" in r["name"])
     assert elec_row.get("sequence_package") == "ELECTRICAL_ROUGHIN"
@@ -685,12 +685,12 @@ def test_cpwd_dsr_norms_schedule_coverage_and_general_precedence():
 
     # 6. Balanced DAR crews lower RGMCET all-group MAE < 9.0 d at 17/17 dated; unit fallbacks boost Bali & Mizoram.
     assert s_t["dated"] == 17 and (sum(durs_t) / len(durs_t)) < 9.0
-    ba_path, ba_key = files["uajy_bali_ananti_apartment_boq.csv"]
+    ba_path, ba_key = files["Bali Ananti Apartment (Indonesia) BOQ.csv"]
     res_ba = predict(ba_path.read_bytes(), ba_path.name, ROOT, "mixed", ba_key, standard_gates=True, dsr_defaults=True)
     # Orphan fixtures, railings and septic work stay undated without sequence evidence.
     assert len(res_ba["groups"]) == 9 and len(res_ba["graph"]["nodes"]) >= 3
     assert_undated_explained(res_ba)
-    mz_path, mz_key = files["mizoram_mamit_deo_quarters_boq.csv"]
+    mz_path, mz_key = files["Govt Staff Quarters - Mamit (Mizoram) BOQ.csv"]
     res_mz = predict(mz_path.read_bytes(), mz_path.name, ROOT, "mixed", mz_key, standard_gates=True, dsr_defaults=True)
     assert len(res_mz["groups"]) == 15 and len(res_mz["graph"]["nodes"]) >= 5
     assert_undated_explained(res_mz)
@@ -729,30 +729,30 @@ def test_industrial_planner_integrations_splits_imperial_bua_crews_and_pert():
     res_pc = predict(pc_path.read_bytes(), pc_path.name, ROOT, "mixed", pc_key, standard_gates=True, dsr_defaults=True)
     assert len(res_pc["groups"]) == 28 and len(res_pc["graph"]["nodes"]) >= 22
     assert_undated_explained(res_pc)
-    mo_path, mo_key = files["ufsc_florianopolis_morada_bosque_boq.csv"]
+    mo_path, mo_key = files["Forest Residence - 5-Storey Building (Brazil) BOQ.csv"]
     res_mo = predict(mo_path.read_bytes(), mo_path.name, ROOT, "mixed", mo_key, standard_gates=True, dsr_defaults=True)
     assert len(res_mo["groups"]) == 26 and len(res_mo["graph"]["nodes"]) >= 17
     assert_undated_explained(res_mo)
 
     # 5. Dominant physical work rule unblocks Brickly 140m2 finishes.
-    bh_path, bh_key = files["brickly_140m2_house_boq.csv"]
+    bh_path, bh_key = files["Brickly 140m2 House and Garage BOQ.csv"]
     res_bh = predict(bh_path.read_bytes(), bh_path.name, ROOT, "mixed", bh_key, standard_gates=True, dsr_defaults=True)
     # Its site-preparation package has no duration, so nothing after it is dated.
     assert len(res_bh["groups"]) == 18
     assert_undated_explained(res_bh)
 
     # 6. Dynamic BUA work-front crew scaling prevents multi-year serial spans on IITK Electrical & unblocks IITK Civil.
-    ie_path, ie_key = files["iitk_type2_apartments_g10_electrical_boq.csv"]
+    ie_path, ie_key = files["IIT Kanpur G+10 Apartments - Electrical BOQ.csv"]
     res_ie = predict(ie_path.read_bytes(), ie_path.name, ROOT, "mixed", ie_key, standard_gates=True, dsr_defaults=True)
     ie_span = max(n["ef"] for n in res_ie["graph"]["nodes"].values())
     assert ie_span < 400
-    ic_path, ic_key = files["iitk_type2_apartments_g10_boq.csv"]
+    ic_path, ic_key = files["IIT Kanpur G+10 Apartments - Civil BOQ.csv"]
     res_ic = predict(ic_path.read_bytes(), ic_path.name, ROOT, "mixed", ic_key, standard_gates=True, dsr_defaults=True)
     assert len(res_ic["groups"]) == 36 and len(res_ic["graph"]["nodes"]) >= 20
     assert_undated_explained(res_ic)
 
     # 7. RGMCET exact benchmarks preserved + PERT bounds + 0 cycles across all 22 BOQs (both modes).
-    rg_boq = ROOT / "residential_boqs/processed/rgmcet_g2_residential_boq.csv"
+    rg_boq = ROOT / "residential_boqs/processed/RGMCET G+2 House (Andhra Pradesh) BOQ.csv"
     s_rg, det_rg, _ = evaluate(rg_boq, "rgmcet", standard_gates=True, dsr_defaults=True)
     assert s_rg["id_hits"] == 16 and s_rg["id_pred"] == 16 and s_rg["dated"] == 17
     durs_rg = [abs(float(d["predicted_days"]) - float(d["source_duration"])) for d in det_rg if d["predicted_days"] and d["source_duration"]]
