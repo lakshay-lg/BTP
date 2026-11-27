@@ -14,7 +14,7 @@ ZONES = {
     "PRECON",
     "UNSPECIFIED",
 }
-ELEMENTS = {"footing", "column", "beam/slab", "wall", "stairs"}
+ELEMENTS = {"footing", "column", "beam/slab", "lintel", "wall", "stairs"}
 
 
 def allocations(text, quantity, rid):

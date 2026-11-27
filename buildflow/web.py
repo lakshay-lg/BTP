@@ -206,6 +206,7 @@ def create_app():
                     building=building,
                     outputs=outputs,
                     splits=splits,
+                    dsr_defaults=True,
                 )
                 if (rates or fingerprint) and fingerprint != result["fingerprint"]:
                     raise ValueError(
@@ -247,7 +248,12 @@ def create_app():
                 ):
                     try:
                         baseline = predict(
-                            content, filename, root, scope, building=building
+                            content,
+                            filename,
+                            root,
+                            scope,
+                            building=building,
+                            dsr_defaults=True,
                         )
                     except (ValueError, OSError, ArithmeticError):
                         pass

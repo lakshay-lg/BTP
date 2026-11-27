@@ -106,7 +106,7 @@ def suggest(description, context, unit, clarification=""):
     ):
         return review("The suggested package or evidence quote could not be verified.")
     side_markers = {
-        "INTERNAL_PLASTER": r"\b(internal|interior|inside)\b",
+        "INTERNAL_PLASTER": r"\b(internal|interior|inside|ceiling|soffit)\b",
         "EXTERNAL_PLASTER": r"\b(external|exterior|outside|facade)\b",
     }
     if pkg in side_markers and not re.search(side_markers[pkg], quote, re.I):

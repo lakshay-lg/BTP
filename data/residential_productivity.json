@@ -132,6 +132,231 @@
       },
       "output_per_gang_day": 50.0,
       "note": "Amended: 0.22 mazdoor for 25 m lead + 0.12 per extra 25 m. DAR 2.25 gives about 0.18 labour-day/cum, but that parse looked unreliable."
+    },
+    {
+      "activity_class": "EXCAVATION_MANUAL_DSR",
+      "unit": "cum",
+      "source": "State PWD CSR / DSR (ordinary soil up to 1.5m)",
+      "multi_crew": true,
+      "output_per_gang_day": 16.25,
+      "note": "5 mazdoors x 3.25 cum/day in ordinary soil."
+    },
+    {
+      "activity_class": "SHUTTERING_SLAB_BEAM",
+      "unit": "sqm",
+      "source": "CPWD DAR 5.9.3/5.9.5 & State PWD CSR (slab/beam shuttering)",
+      "multi_crew": true,
+      "output_per_gang_day": 18.0,
+      "note": "4 carpenters + 4 beldars x 4.5 sqm/day."
+    },
+    {
+      "activity_class": "SHUTTERING_WALL_GENERAL",
+      "unit": "sqm",
+      "source": "CPWD DAR 5.9.2 & State PWD CSR (wall/general formwork)",
+      "multi_crew": true,
+      "output_per_gang_day": 16.0,
+      "note": "4 carpenters + 4 beldars x 4.0 sqm/day."
+    },
+    {
+      "activity_class": "PLINTH_BEAM_CONCRETE",
+      "unit": "cum",
+      "source": "CPWD DAR 5.33.1.2 & State PWD CSR (plinth beam/filling)",
+      "multi_crew": true,
+      "output_per_gang_day": 7.5,
+      "note": "Standard plinth concrete/filling gang."
+    },
+    {
+      "activity_class": "ELECTRICAL_POINT_WIRING",
+      "unit": "point",
+      "source": "CPWD E&M DAR / State CSR Ch. 31 (point wiring)",
+      "single_artisan": true,
+      "output_per_gang_day": 6.0,
+      "note": "Wireman + helper crew: 6 points/day."
+    },
+    {
+      "activity_class": "ELECTRICAL_CONDUIT_M",
+      "unit": "m",
+      "source": "CPWD E&M DAR / State CSR Ch. 31 (PVC/MS conduit)",
+      "single_artisan": true,
+      "output_per_gang_day": 25.0,
+      "note": "Wireman + helper crew: 25 m/day."
+    },
+    {
+      "activity_class": "ELECTRICAL_FIXTURE_NO",
+      "unit": "no",
+      "source": "CPWD E&M DAR / State CSR Ch. 31 (switch/box/fixture/MCB)",
+      "single_artisan": true,
+      "output_per_gang_day": 10.0,
+      "note": "Wireman + helper crew: 10 units/day."
+    },
+    {
+      "activity_class": "ELECTRICAL_DB_NO",
+      "unit": "no",
+      "source": "CPWD E&M DAR (MCB distribution board)",
+      "single_artisan": true,
+      "output_per_gang_day": 1.0,
+      "note": "Electrician + helper crew: 1.0 DB/day."
+    },
+    {
+      "activity_class": "SANITARY_COCK_VALVE_NO",
+      "unit": "no",
+      "source": "CPWD DAR 18.49-18.55 & State CSR Ch. 28 (CP brass cocks/valves)",
+      "single_artisan": true,
+      "output_per_gang_day": 8.0,
+      "note": "Plumber + helper crew: 8 cocks/valves/day."
+    },
+    {
+      "activity_class": "SANITARY_FIXTURE_CSR_NO",
+      "unit": "no",
+      "source": "State PWD CSR Ch. 28 (sanitary fixtures)",
+      "single_artisan": true,
+      "output_per_gang_day": 2.5,
+      "note": "Plumber + helper crew: 2.5 fixtures/day."
+    },
+    {
+      "activity_class": "PLUMBING_FITTING_NO",
+      "unit": "no",
+      "source": "State PWD CSR Ch. 28-30 (pipe bends/tees/traps)",
+      "single_artisan": true,
+      "output_per_gang_day": 10.0,
+      "note": "Plumber + helper crew: 10 fittings/day."
+    },
+    {
+      "activity_class": "FLOORING_SKIRTING_M",
+      "unit": "m",
+      "source": "CPWD DAR 11.22 / State CSR (linear skirting)",
+      "single_artisan": true,
+      "output_per_gang_day": 12.0,
+      "note": "Tile mason + helper: 12 m/day."
+    },
+    {
+      "activity_class": "FLOORING_WOOD_LAMINATE",
+      "unit": "sqm",
+      "source": "State CSR / commercial laminate & wood flooring",
+      "single_artisan": true,
+      "output_per_gang_day": 10.0,
+      "note": "Flooring installer crew: 10 sqm/day."
+    },
+    {
+      "activity_class": "RAILING_LINEAR_M",
+      "unit": "m",
+      "source": "CPWD DAR Ch. 10 / State CSR (MS/wood railing)",
+      "single_artisan": true,
+      "output_per_gang_day": 6.0,
+      "note": "Metal/carpenter fitter crew: 6 m/day."
+    },
+    {
+      "activity_class": "ANTI_TERMITE_SQM",
+      "unit": "sqm",
+      "source": "CPWD DAR 2.35 / State CSR (pre-construction anti-termite)",
+      "output_per_gang_day": 50.0,
+      "note": "Chemical spray crew: 50 sqm/day."
+    },
+    {
+      "activity_class": "WOOD_FRAME_CUM",
+      "unit": "cum",
+      "source": "CPWD DAR 9.1 / State CSR (timber door/window frames)",
+      "single_artisan": true,
+      "output_per_gang_day": 0.15,
+      "note": "Carpenter crew: 0.15 cum/day."
+    },
+    {
+      "activity_class": "MS_DOOR_FRAME_NO",
+      "unit": "no",
+      "source": "CPWD DAR 10.14/10.31 & State CSR (metal door/window frames)",
+      "single_artisan": true,
+      "output_per_gang_day": 3.0,
+      "note": "Fitter + helper crew: 3 frames/day."
+    },
+    {
+      "activity_class": "MANHOLE_NO",
+      "unit": "no",
+      "source": "State PWD CSR Ch. 29 (brick masonry manhole/chamber)",
+      "output_per_gang_day": 0.5,
+      "note": "2 days per brick masonry manhole."
+    },
+    {
+      "activity_class": "SHORING_TIMBERING_SQM",
+      "unit": "sqm",
+      "source": "CPWD DAR 2.20.1 / State CSR (open timbering & shoring)",
+      "output_per_gang_day": 15.0,
+      "note": "Carpenter + beldar crew: 15 sqm/day."
+    },
+    {
+      "activity_class": "LINTEL_LINEAR_M",
+      "unit": "m",
+      "source": "State PWD CSR (precast/cast-in-situ lintel)",
+      "single_artisan": true,
+      "output_per_gang_day": 8.0,
+      "note": "Mason crew: 8 m/day."
+    },
+    {
+      "activity_class": "EXTERNAL_PAVING_SQM",
+      "unit": "sqm",
+      "source": "State PWD CSR (interlocking pavers / external paving)",
+      "single_artisan": true,
+      "output_per_gang_day": 15.0,
+      "note": "Paving mason crew: 15 sqm/day."
+    },
+    {
+      "activity_class": "SITE_PREP_LS",
+      "unit": "ls",
+      "source": "State PWD CSR (lump-sum residential site prep & layout)",
+      "output_per_gang_day": 0.5,
+      "note": "2 days lump-sum site prep and setting-out."
+    },
+    {
+      "activity_class": "MEP_AREA_SQM",
+      "unit": "sqm",
+      "source": "State CSR / area-billed MEP rough-in installation",
+      "output_per_gang_day": 20.0,
+      "note": "Composite MEP gang: 20 sqm served area/day."
+    },
+    {
+      "activity_class": "SITE_PREP_LINEAR_M",
+      "unit": "m",
+      "source": "CPWD DAR / State PWD CSR (setting-out & batter-board layout)",
+      "output_per_gang_day": 50.0,
+      "note": "Surveyor + 2 helpers: 50 m/day perimeter layout/bouwplank."
+    },
+    {
+      "activity_class": "PILING_CONCRETE_CUM",
+      "unit": "m3",
+      "source": "CPWD DAR Ch. 20 / State CSR (bored/CFA cast-in-situ piling)",
+      "multi_crew": true,
+      "output_per_gang_day": 12.0,
+      "note": "Piling rig + concreting crew: 12 cum/rig-day."
+    },
+    {
+      "activity_class": "FORMWORK_LINEAR_M",
+      "unit": "m",
+      "source": "CPWD DAR 5.9 / State CSR (edge/cornice/beam-side formwork)",
+      "multi_crew": true,
+      "output_per_gang_day": 25.0,
+      "note": "Carpenter + beldar crew: 25 m/day linear edge shuttering."
+    },
+    {
+      "activity_class": "RAILING_SQM",
+      "unit": "sqm",
+      "source": "CPWD DAR Ch. 10 / State CSR (MS grill/railing panels)",
+      "single_artisan": true,
+      "output_per_gang_day": 5.0,
+      "note": "Metal fitter + helper crew: 5 sqm/day."
+    },
+    {
+      "activity_class": "REINFORCEMENT_LINEAR_M",
+      "unit": "m",
+      "source": "State CSR / linear-bar rebar placement (~1.5-2 kg/m)",
+      "single_artisan": true,
+      "output_per_gang_day": 250.0,
+      "note": "Bar bender + helper crew: 250 m (~400-500 kg) linear bar/day."
+    },
+    {
+      "activity_class": "SEPTIC_TANK_LS",
+      "unit": "ls",
+      "source": "State PWD CSR (residential brick/RCC septic tank & soak pit)",
+      "output_per_gang_day": 0.1667,
+      "note": "Standard 6 working days for domestic septic tank + soak pit."
     }
   ]
 }

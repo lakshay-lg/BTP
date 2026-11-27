@@ -29,7 +29,7 @@
           {% if r.quantity and r.quantity > 0 and r.unit %}<details><summary>Planner assumptions</summary>
           <label>Approved crew output ({{ r.unit }}/gang-day)<input type="number" min="0" step="any" name="output:{{ r.id }}" value="{{ outputs.get(r.id,'') }}"></label>
           <label>Quantity split (source units)<textarea name="split:{{ r.id }}" rows="3" placeholder="4 | SUBSTRUCTURE | footing | F1">{{ splits.get(r.id,'') }}</textarea></label>
-          <small>One line per allocation: quantity | zone | element | work area. Together they must equal {{ r.quantity }}. Elements: footing, column, beam/slab, wall, stairs. Element and area can be blank. Zones: FLOOR_0, FLOOR_1, …, SUBSTRUCTURE, PLINTH, SUPERSTRUCTURE, ROOF_TERRACE, EXTERNAL, PRECON, UNSPECIFIED.</small></details>{% endif %}</td>
+          <small>One line per allocation: quantity | zone | element | work area. Together they must equal {{ r.quantity }}. Elements: footing, column, beam/slab, lintel, wall, stairs. Element and area can be blank. Zones: FLOOR_0, FLOOR_1, …, SUBSTRUCTURE, PLINTH, SUPERSTRUCTURE, ROOF_TERRACE, EXTERNAL, PRECON, UNSPECIFIED.</small></details>{% endif %}</td>
       </tr>{% endfor %}</tbody></table></div>
     <datalist id="package-choices">{% for p in result.packages %}<option value="{{ p }}">{% endfor %}</datalist>
     <div class="save-row"><button type="button" id="preview-decisions">Preview date changes</button>

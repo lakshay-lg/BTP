@@ -1,33 +1,33 @@
 package	units	operation or element phrases
-SITE_PREP	m2 ls no m	site clearing|site clearance|site preparation|clearing jungle|site layout|setting out|bouwplank|anti termite|limpeza de terreno|initial preparatory works|land clearing|site cleaning|perimeter fencing|locacao da obra|tapume
+SITE_PREP	m2 ls no m	site clearing|site clearance|site preparation|clearing jungle|site layout|setting out|bouwplank|anti termite|limpeza de terreno|initial preparatory works|land clearing|site cleaning|perimeter fencing|locacao da obra|tapume|site survey|surveying|clearing plot|surface dressing|footing marking
 DEMOLITION	m m2 m3 no kg ls	demolition|dismantling|demolishing
-EXCAVATION	m3	excavation|excavating|earthwork excavation|earth work in excavation|digging trenches|escavacao|galian tanah
+EXCAVATION	m3	excavation|excavating|trimming dressing|trimming and dressing|earthwork excavation|earth work in excavation|digging trenches|escavacao|galian tanah
 DEWATERING_SHORING	h day ls m2 m	dewatering|shoring|strutting
-PILING	m m3 no	piling|bored piles|bored pile|driven pile|estacas
-PCC_BLINDING	m3	pcc|lean concrete|plain cement concrete|concrete blinding|blinding concrete|1 4 8|1 5 10
-FOUNDATION_RCC_MASONRY	m3	rcc footing|foundation concrete|foundation masonry|stone foundation|footings|raft foundation|footing|sapata|foundation masonary|rubble stone foundation|concreto em fundacao
+PILING	m m3 no	piling|bored piles|bored pile|driven pile|estacas|cfa piles|continuous flight auger
+PCC_BLINDING	m3	pcc|lean concrete|plain cement concrete|concrete blinding|blinding concrete|1 4 8|1 5 10|p c c
+FOUNDATION_RCC_MASONRY	m3	rcc footing|foundation concrete|foundation masonry|stone foundation|footings|raft foundation|footing|sapata|foundation masonary|rubble stone foundation|concreto em fundacao|pile caps
 BACKFILL_COMPACTION	m3	backfill|backfilling|earth filling|filling with earth|sand filling|compacting earth|reaterro
 PLINTH_BEAM_DPC	m m2 m3	plinth beam|damp proof course|dpc
 RCC_COLUMNS	m3	rcc column|rcc columns|concrete columns|casting columns|column casting|column concreting|concretagem de pilares|column concrete|column casting|casting of columns
 RCC_BEAMS_SLABS	m3	rcc slab|rcc beams|roof slab casting|slab casting|slab concreting|concrete slab|concrete beams|concretagem de lajes|slab concrete|beam concrete|casting of slab
 RCC_STAIRCASE	m3	rcc staircase|concrete staircase|staircase casting|rc stairs
-FORMWORK	m2	formwork|form work|shuttering|centering and shuttering|bekisting|formas de madeira|forma para|forma de madeira|formas para
+FORMWORK	m2 m	formwork|form work|shuttering|centering and shuttering|bekisting|formas de madeira|forma para|forma de madeira|formas para
 REINFORCEMENT	kg t	reinforcement|reinforcing steel|tmt bars|tmt steel|bar bending|steel reinforcement|armacao de aco|column steel work|beam steel work|slab steel work|armadura de aco|barbending
 ROOF_TRUSS_COVERING	m m2 kg t	roof truss|roof covering|roof sheeting|roof tiles|roofing sheets|telhamento|sheet roofing|galvalume sheet
-MASONRY_WALLS	m2 m3	brickwork|brick work|brick masonry|brick wall|block masonry|blockwork|aac block|aac blocks|batako|alvenaria|brick walling|fly ash bricks|brick masonry work|half brick masonry|alvenaria de vedacao
+MASONRY_WALLS	m2 m3	brickwork|brick work|brick masonry|brick wall|block masonry|blockwork|aac block|aac blocks|batako|alvenaria|brick walling|fly ash bricks|brick masonry work|half brick masonry|alvenaria de vedacao|block work|perforated clay blocks|concrete masonry blocks
 LINTELS_CHAJJAS	m3 m2 m	lintel|lintels|chajja|chajjas
 WATERPROOFING	m2	waterproofing|water proofing|waterproof treatment|impermeabilizacao|water proof treatment|water proofing treatment
-DOOR_WINDOW_FRAMES	m m2 m3 no kg	door frame|door frames|window frame|window frames|chaukhat|chowkhat|frames of doors|frames for doors|window chowkhats
+DOOR_WINDOW_FRAMES	m m2 m3 no kg	door frame|door frames|window frame|window frames|chaukhat|chowkhat|frames of doors|frames for doors|window chowkhats|chaukat
 PLUMBING_ROUGHIN	m no set point	soil pipe|waste pipe|swr pipe|cpvc pipe|cpvc pipes|water supply pipe|pvc pipes|plumbing rough in|polypropylene pipes|ppr pipe|gi pipes|g i pipes|c p v c pipes|chlorinated polyvinyl chloride|swrpvc
-ELECTRICAL_ROUGHIN	m no point set	electrical conduit|conduit|conduits|point wiring|wiring for|concealed wiring|cable laying|electrical wiring
-FIRE_HVAC_ROUGHIN	m m2 no set kg	fire fighting pipe|sprinkler piping|hvac duct|ductwork
-INTERNAL_PLASTER	m2	internal plaster|internal plastering|interior plaster|plastering internal|inside plaster|interior plastering|plastering inside|ceiling plastering
-EXTERNAL_PLASTER	m2	external plaster|external plastering|exterior plaster|outside plaster|plastering external|exterior plastering
+ELECTRICAL_ROUGHIN	m no point set	electrical conduit|conduit|conduits|point wiring|wiring for|concealed wiring|cable laying|electrical wiring|electrical conduiting
+FIRE_HVAC_ROUGHIN	m m2 no set kg	fire fighting pipe|sprinkler piping|hvac duct|ductwork|hvac ducting|fire fighting piping|hydronic heating|mvhr
+INTERNAL_PLASTER	m2	internal plaster|internal plastering|interior plaster|plastering internal|inside plaster|interior plastering|plastering inside|ceiling plastering|ceiling plaster|gypsum plaster
+EXTERNAL_PLASTER	m2	external plaster|external plastering|exterior plaster|outside plaster|plastering external|exterior plastering|outer plaster
 FLOORING_TILING	m2 m	flooring|vitrified tiles|ceramic tiles|floor tiles|wall tiles|skirting|dado|tiling|floor tile|vitrified tile|ceramic tile|tile work|porcelanato|kota stone|granite flooring|granite slabs|granite tiles|marble flooring|marble slabs|marble tiles|marble skirting|granite skirting
-FALSE_CEILING	m2	false ceiling|suspended ceiling|gypsum ceiling|forro de gesso|gypboard ceiling
+FALSE_CEILING	m2	false ceiling|suspended ceiling|gypsum ceiling|forro de gesso|gypboard ceiling|drywall ceiling|drywall ceilings|gypsum plasterboard false ceiling
 DOOR_WINDOW_SHUTTERS_GLAZING	m2 m3 no	door shutter|door shutters|flush door|flush doors|window glazing|glazing|panelled shutters|glazed shutters|flush shutters|tower bolt|tower bolts|aldrop|aldrops
 PAINTING_PUTTY	m2	painting|emulsion paint|wall putty|birla putti|distempering|priming coat|white washing|pintura|cement based putty|cement putty|acrylic distemper|plastic emulsion|synthetic enamel paint|cement primer|water proofing cement paint|waterproofing cement paint
 SANITARY_FIXTURES	no set	wash basin|wash basins|water closet|urinal|urinals|sink|bib cock|pillar cock|sanitary fixtures|washbasin|bib tap|water closets|flushing cistern|shower rose
 ELECTRICAL_FIXTURES	no set point	light fixture|light fixtures|ceiling fan|distribution board|socket outlet|led luminaire|mcb|miniature circuit breaker|switch socket|led fitting|exhaust fan|circuit breakers
 RAILINGS_METALWORK	kg t m m2	handrail|railing|railings|grill work|grille work|m s grill|grills
-EXTERNAL_WORKS_SEPTIC	m2 m3 m no ls	septic tank|manhole|inspection chamber|external paving|site drainage
+EXTERNAL_WORKS_SEPTIC	m2 m3 m no ls	septic tank|manhole|inspection chamber|external paving|site drainage|interlocking concrete paver

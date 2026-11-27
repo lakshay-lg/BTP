@@ -19,6 +19,52 @@ DATASET = ROOT / "datasets"
 OUT = ROOT / "docs" / "residential-evaluation"
 
 
+def reachable(links):
+    """Every ordered pair joined by a directed path."""
+    after = defaultdict(set)
+    for p, s in links:
+        after[p].add(s)
+    pairs = set()
+    for start in list(after):
+        stack, seen = list(after[start]), set()
+        while stack:
+            node = stack.pop()
+            if node not in seen:
+                seen.add(node)
+                pairs.add((start, node))
+                stack.extend(after[node])
+    return pairs
+
+
+def order_agreement(published, predicted, task_of):
+    """Score predicted order between published tasks, including order through paths.
+
+    published holds (predecessor, successor) task links and predicted holds group
+    links. task_of maps each group with one published task to that task. A pair
+    counts when the published links order it. A predicted order is correct only
+    when it matches the published direction and does not also assert the reverse.
+    """
+    before = reachable(published)
+    model = {
+        (task_of[p], task_of[s])
+        for p, s in reachable(predicted)
+        if p in task_of and s in task_of and task_of[p] != task_of[s]
+    }
+    mapped = sorted(set(task_of.values()))
+    pairs = [
+        (u, v)
+        for i, u in enumerate(mapped)
+        for v in mapped[i + 1 :]
+        if (u, v) in before or (v, u) in before
+    ]
+    asserted = [(u, v) for u, v in pairs if (u, v) in model or (v, u) in model]
+    correct = sum(
+        ((u, v) in model) == ((u, v) in before) and ((v, u) in model) == ((v, u) in before)
+        for u, v in asserted
+    )
+    return dict(order_pairs=len(pairs), order_asserted=len(asserted), order_correct=correct)
+
+
 def write(name, rows):
     with (OUT / name).open("w", newline="") as f:
         writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
@@ -77,7 +123,7 @@ def main():
     for name, (path, key) in files.items():
         content = path.read_bytes()
         rules = predict(content, name, DATASET, "mixed", key, rules_only=True)
-        full = predict(content, name, DATASET, "mixed", key)
+        full = predict(content, name, DATASET, "mixed", key, dsr_defaults=True)
         try:
             baseline = predict_dice(content, name, DATASET, "mixed", key)["matched"]
         except ValueError as exc:
