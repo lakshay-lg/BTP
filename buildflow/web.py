@@ -19,12 +19,18 @@ LIBRARY_TITLES = {
     SAMPLE_BOQ: "HouseYog 1,200 sq ft house",
     "iitk_type2_apartments_g10_boq.csv": "IIT Kanpur G+10 apartments · Civil",
     "iitk_type2_apartments_g10_electrical_boq.csv": "IIT Kanpur G+10 apartments · Electrical",
-    "mizoram_mamit_deo_quarters_boq.csv": "Mamit DEO quarters, Mizoram",
+    "mizoram_mamit_deo_quarters_boq.csv": "Govt. Staff Quarters, Mamit (Mizoram)",
     "pcbassam_nagaon_gr4_quarters_boq.csv": "Nagaon Grade IV quarters · Civil",
     "pcbassam_nagaon_gr4_quarters_sanitary_boq.csv": "Nagaon Grade IV quarters · Sanitary",
     "sitesetu_g1_house_boq.csv": "SiteSetu G+1 house",
     "lahore_5marla_house_boq.csv": "Lahore 5-marla house",
     "hyvoid_riverside_residence_boq.csv": "Riverside residence",
+    "ijarcset_cumbum_g2_residential_boq.csv": "G+2 House, Cumbum (Tamil Nadu)",
+    "ijariit_indraprastha_g7_apartment_resources_boq.csv": "G+7 Apartment Block E, Gujarat",
+    "ijcrt_amravati_g1_bungalow_boq.csv": "G+1 Bungalow, Amravati (Maharashtra)",
+    "ijirt_chickballapur_g3_residential_boq.csv": "G+3 Duplex House, Chikkaballapur (Karnataka)",
+    "ufsc_florianopolis_morada_bosque_boq.csv": "Forest Residence · 5-Storey Building (Brazil)",
+    "ufu_araguari_16unit_condo_boq.csv": "16-Unit Residential Condominium, Araguari (Brazil)",
 }
 
 
@@ -151,12 +157,11 @@ def create_app():
             building=building,
             testing_files={name for name, (path, _) in library.items() if path.parent.name == "testing_boqs"},
             titles={
-                file: (
+                file: LIBRARY_TITLES.get(
+                    file,
                     projects[key][0]
                     if key
-                    else LIBRARY_TITLES.get(
-                        file, Path(file).stem.removesuffix("_boq").replace("_", " ")
-                    )
+                    else Path(file).stem.removesuffix("_boq").replace("_", " "),
                 )
                 for file, (_, key) in library.items()
             },

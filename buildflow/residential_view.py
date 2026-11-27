@@ -20,8 +20,8 @@ for key, title, country, filename in [
     ("malang", "Malang Type 36 house", "Indonesia", "ub_malang_batako_house_t36"),
     ("bali", "Bali Ananti apartment", "Indonesia", "uajy_bali_ananti_apartment"),
     ("pathuk", "Pathuk flats", "Indonesia", "uajy_yogyakarta_rusun_pathuk_4f"),
-    ("morada", "Morada do Bosque", "Brazil", "ufsc_florianopolis_morada_bosque"),
-    ("araguari", "Araguari condominium", "Brazil", "ufu_araguari_16unit_condo"),
+    ("morada", "Forest Residence (5-storey)", "Brazil", "ufsc_florianopolis_morada_bosque"),
+    ("araguari", "16-Unit Condominium, Araguari", "Brazil", "ufu_araguari_16unit_condo"),
 ]:
     PROJECTS[key] = (title, filename + "_schedule.csv", "%Y-%m-%d", country)
 
